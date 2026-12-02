@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29T09:03:09.008763",
-  "menu_hash": "9dc0ab2b87f07fff53f98373be28471e",
+  "updated_at": "2026-12-02T11:00:27.682730",
+  "menu_hash": "57f0ff9cde00360ecb7e4313aa05ef2a",
   "week_start": "2026-11-30",
   "week_data": {
     "Monday": {
@@ -15,12 +15,12 @@
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
               "verdict": "WORTH IT",
-              "main_dish": "Braised Chicken with Sweet Potatoes",
+              "main_dish": "Spicy Braised Chicken with Sweet Potato",
               "main_dish_ko": "고구마닭볶음탕",
               "safe_items": [
                 "Mixed grain rice",
-                "Braised chicken with sweet potatoes",
-                "Sweet and sour pork alternative (skip if pork)",
+                "Spicy braised chicken with sweet potato",
+                "Sweet and sour pork",
                 "Seasoned green laver",
                 "Pineapple salad",
                 "Baechu kimchi"
@@ -29,7 +29,7 @@
                 "Spicy soft tofu stew",
                 "Sweet and sour pork"
               ],
-              "reason": "Main dish is braised chicken (pork-free), but the stew is marked as containing pork and sweet & sour pork (tangsuyuk) typically contains pork."
+              "reason": "Main dish is chicken and safe, but spicy soft tofu stew contains pork (site-marked) and sweet and sour pork typically contains pork."
             }
           ],
           "fixed_menu": false
@@ -43,7 +43,7 @@
             "verdict": "NOT WORTH",
             "main_dish": "Christmas Hamburg Steak Bento",
             "main_dish_ko": "크리스마스함박정식도시락",
-            "reason": "Hamburg steak patties in Korean cafeterias typically contain pork or pork-beef mix."
+            "reason": "Hamburg steak commonly contains ground pork or minced pork blend."
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -54,7 +54,7 @@
               "ko": "돼지김치찌개"
             },
             {
-              "en": "Pork Rice Bowl (Butadon)",
+              "en": "Butadon (Pork Rice Bowl)",
               "ko": "부타동"
             }
           ],
@@ -102,20 +102,20 @@
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
               "verdict": "NOT WORTH",
-              "main_dish": "Boiled Pork Belly & Kimjang Kimchi",
+              "main_dish": "Boiled Pork Belly Slices & Fresh Kimchi",
               "main_dish_ko": "삼겹수육&김장김치",
               "safe_items": [
                 "Mixed grain rice",
-                "Octopus soup",
-                "Pickled onions",
-                "Lettuce, green chili & garlic",
-                "Soybean donut"
+                "Octopus clear soup",
+                "Pickled onion",
+                "Lettuce & green chili & garlic",
+                "Stir-fried anchovies with nuts"
               ],
               "skip_items": [
-                "Boiled pork belly & kimjang kimchi",
+                "Boiled pork belly slices & fresh kimchi",
                 "Salted shrimp sauce & ssamjang"
               ],
-              "reason": "The main protein dish is pork belly (samgyeop-suyeok), marked with pork."
+              "reason": "Main dish is pork belly slices (site-marked pork)."
             }
           ],
           "fixed_menu": false
@@ -127,9 +127,9 @@
             "price": "1000 won",
             "selling_time": "08:00~10:00",
             "verdict": "SAFE",
-            "main_dish": "Crunchy Beef Bibim Gimbap & Whole Chicken Burger",
+            "main_dish": "Crunchy Beef Bibim Gimbap & Original Whole Chicken Burger",
             "main_dish_ko": "와그작소고기비빔김밥",
-            "reason": "Beef gimbap and whole chicken burger are pork-free."
+            "reason": "Features beef gimbap, chicken burger, and chocolate/strawberry milk."
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -189,13 +189,14 @@
               "safe_items": [
                 "Egg jjamppong soup",
                 "Kkakdugi",
-                "Thick French toast"
+                "Pickled tomatoes",
+                "Honey butter bread"
               ],
               "skip_items": [
                 "Japchae rice bowl & jjajang sauce",
-                "Bibim mandu (dumplings)"
+                "Bibim dumplings"
               ],
-              "reason": "The main dish japchae rice bowl is marked with pork, and dumplings also contain pork."
+              "reason": "Main dish is japchae rice bowl marked with pork, and dumplings also contain pork."
             }
           ],
           "fixed_menu": false
@@ -209,7 +210,7 @@
             "verdict": "NOT WORTH",
             "main_dish": "Spam & Chicken Bento",
             "main_dish_ko": "스팸&치킨도시락",
-            "reason": "Spam contains pork."
+            "reason": "Spam is made of pork."
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -278,10 +279,10 @@
                 "Warm tofu with stir-fried kimchi",
                 "Braised lotus root with peanuts",
                 "Green salad",
-                "Baechu kimchi"
+                "Altari kimchi"
               ],
               "skip_items": [],
-              "reason": "All dishes are chicken, tofu, and vegetable based, completely pork-free."
+              "reason": "All dishes are pork-free; main protein is chicken soup."
             }
           ],
           "fixed_menu": false
@@ -293,9 +294,9 @@
             "price": "1000 won",
             "selling_time": "08:00~10:00",
             "verdict": "NOT WORTH",
-            "main_dish": "Charcoal Rib Flavor Triangular Gimbap & BLT Sandwich",
-            "main_dish_ko": "비이엘티샌드위치",
-            "reason": "BLT sandwich contains bacon (pork)."
+            "main_dish": "Charcoal Grilled Galbi-flavored Triangle Gimbap & BLT Sandwich",
+            "main_dish_ko": "더빅숯불갈비맛삼각김밥",
+            "reason": "BLT sandwich contains bacon (pork) and galbi patty typically contains mixed pork."
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -361,11 +362,11 @@
                 "Young radish soybean paste soup",
                 "Squid bulgogi",
                 "Soup tteokbokki",
-                "Chicken yuringi salad",
+                "Chicken youlingji salad",
                 "Kkakdugi"
               ],
               "skip_items": [],
-              "reason": "Dishes consist of squid (seafood), chicken, and vegetables with no pork ingredients."
+              "reason": "All dishes are pork-free; proteins are squid and chicken."
             }
           ],
           "fixed_menu": false
@@ -377,9 +378,9 @@
             "price": "1000 won",
             "selling_time": "08:00~10:00",
             "verdict": "SAFE",
-            "main_dish": "Bulgogi Soft-Boiled Egg Bibimbap",
+            "main_dish": "Bulgogi Soft-boiled Egg Bibimbap",
             "main_dish_ko": "불고기반숙비빔밥",
-            "reason": "Bibimbap with beef bulgogi and soft-boiled egg."
+            "reason": "Bulgogi bibimbap served with fried tofu broth and yogurt."
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
