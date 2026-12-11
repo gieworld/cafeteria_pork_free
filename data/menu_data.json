@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-11T08:01:02.463312",
-  "menu_hash": "01931da19f8c1faab20a60f67e27999b",
+  "updated_at": "2026-12-12T08:01:41.614215",
+  "menu_hash": "586acd8f4955b97f2d2aa2b381b7c1fa",
   "week_start": "2026-12-07",
   "week_data": {
     "Monday": {
@@ -15,20 +15,20 @@
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
               "verdict": "NOT WORTH",
-              "main_dish": "Stir-fried Thin Pork Belly with Bean Sprouts",
+              "main_dish": "Stir-fried Pork Belly with Bean Sprouts",
               "main_dish_ko": "대패숙주볶음",
               "safe_items": [
-                "Mixed Grain Rice",
-                "Barley Shrimp Soybean Paste Soup",
-                "Soft Tofu Caprese",
-                "Radish Salad",
-                "Peach Yogurt Salad",
-                "Baechu Kimchi"
+                "Mixed grain rice",
+                "Barley shrimp soybean paste soup",
+                "Soft tofu caprese",
+                "Yoon Joo mother style radish salad",
+                "Peach yogurt salad",
+                "Kimchi"
               ],
               "skip_items": [
-                "Stir-fried Thin Pork Belly with Bean Sprouts"
+                "Stir-fried pork belly with bean sprouts"
               ],
-              "reason": "Main dish contains pork."
+              "reason": "The main dish contains pork."
             }
           ],
           "fixed_menu": false
@@ -40,16 +40,16 @@
             "price": "1000 won",
             "selling_time": "08:00~10:00",
             "verdict": "NOT WORTH",
-            "main_dish": "Hearty Spicy Pork and Pork Cutlet Lunch Box",
+            "main_dish": "Spicy Pork & Pork Cutlet Bento",
             "main_dish_ko": "든든한제육&돈가스정식도시락",
-            "reason": "Breakfast contains spicy pork (jeyuk) and pork cutlet."
+            "reason": "Contains spicy pork and pork cutlet."
           },
-          "selling_time": "11:00~14:00 16:00~18:30",
+          "selling_time": "11:00~14:00, 16:00~18:30",
           "note": "",
           "safe_options": [],
           "avoid": [
             {
-              "en": "Curry Cutlet",
+              "en": "Curry Katsu",
               "ko": "카레카츠"
             },
             {
@@ -70,7 +70,7 @@
               "ko": "우동"
             },
             {
-              "en": "Sweet and Sour Chicken",
+              "en": "Sweet and Sour Crispy Chicken",
               "ko": "닭강정"
             }
           ],
@@ -104,17 +104,17 @@
               "main_dish": "Stir-fried Beef and Cabbage",
               "main_dish_ko": "소고기배추볶음",
               "safe_items": [
-                "Mixed Grain Rice",
-                "Pollack Soup",
-                "Stir-fried Beef and Cabbage",
-                "Udon Tteokbokki",
-                "Ricotta Cheese Salad",
-                "Baechu Kimchi"
+                "Mixed grain rice",
+                "Pollack soup",
+                "Stir-fried beef and cabbage",
+                "Udon tteokbokki",
+                "Ricotta cheese salad",
+                "Kimchi"
               ],
               "skip_items": [
-                "Crispy Flat Dumplings"
+                "Crispy flat dumplings"
               ],
-              "reason": "Main dish is pork-free beef, but side dumplings typically contain pork filling."
+              "reason": "The main dish is beef, but the flat dumplings likely contain pork and should be skipped."
             }
           ],
           "fixed_menu": false
@@ -130,7 +130,7 @@
             "main_dish_ko": "올바른참치&유부불고기김밥",
             "reason": "Cafeteria bulgogi may be mixed with pork."
           },
-          "selling_time": "11:00~14:00 16:00~18:30",
+          "selling_time": "11:00~14:00, 16:00~18:30",
           "note": "",
           "safe_options": [],
           "avoid": [
@@ -139,7 +139,7 @@
               "ko": "제육돈까스"
             },
             {
-              "en": "Spicy Seafood Noodle Soup",
+              "en": "Spicy Jjamppong",
               "ko": "얼큰짬뽕"
             }
           ],
@@ -156,7 +156,7 @@
               "ko": "우동"
             },
             {
-              "en": "Sweet and Sour Chicken",
+              "en": "Sweet and Sour Crispy Chicken",
               "ko": "닭강정"
             }
           ],
@@ -187,20 +187,20 @@
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
               "verdict": "WORTH IT",
-              "main_dish": "Braised Radish and Chicken Stew",
+              "main_dish": "Spicy Braised Chicken with Radish",
               "main_dish_ko": "무도리탕",
               "safe_items": [
-                "Bean Sprout Rice",
-                "Braised Radish and Chicken Stew",
-                "Stir-fried Button Mushrooms and Vegetables",
-                "Pomegranate Salad",
-                "Kkakdugi"
+                "Bean sprout rice",
+                "Spicy braised chicken with radish",
+                "Tuna kimchi stew",
+                "Stir-fried button mushrooms with five-colored vegetables",
+                "Pomegranate salad",
+                "Radish kimchi"
               ],
               "skip_items": [
-                "Wild Chive Sauce",
-                "Tuna Kimchi Stew"
+                "Wild chive sauce"
               ],
-              "reason": "Main dish is chicken; wild chive sauce is marked with pork, and kimchi stew may contain pork."
+              "reason": "The main dish is chicken, but the marked wild chive sauce contains pork."
             }
           ],
           "fixed_menu": false
@@ -212,25 +212,20 @@
             "price": "1000 won",
             "selling_time": "08:00~10:00",
             "verdict": "NOT WORTH",
-            "main_dish": "Red Pepper Paste Spicy Pork Bibimbap",
+            "main_dish": "Gochujang Spicy Pork Bibimbap",
             "main_dish_ko": "고추장제육비빔밥",
-            "reason": "Breakfast contains spicy pork (jeyuk)."
+            "reason": "Contains spicy pork (jeyuk)."
           },
-          "selling_time": "11:00~14:00 16:00~18:30",
+          "selling_time": "11:00~14:00, 16:00~18:30",
           "note": "",
-          "safe_options": [
-            {
-              "en": "Half Chicken Soup (without spicy seasoning paste)",
-              "ko": "닭반마리탕"
-            }
-          ],
+          "safe_options": [],
           "avoid": [
             {
-              "en": "Spicy Seasoning Paste",
-              "ko": "매콤다대기"
+              "en": "Half Chicken Soup with Spicy Seasoning Paste",
+              "ko": "닭반마리탕*매콤다대기"
             },
             {
-              "en": "Spicy Short Rib Patty Rice Bowl",
+              "en": "Hot Tteokgalbi Rice Bowl",
               "ko": "핫떡갈비덮밥"
             }
           ],
@@ -247,7 +242,7 @@
               "ko": "우동"
             },
             {
-              "en": "Sweet and Sour Chicken",
+              "en": "Sweet and Sour Crispy Chicken",
               "ko": "닭강정"
             }
           ],
@@ -278,20 +273,20 @@
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
               "verdict": "NOT WORTH",
-              "main_dish": "Mala Xiang Guo",
+              "main_dish": "Mala Xiangguo",
               "main_dish_ko": "마라샹궈",
               "safe_items": [
-                "Mixed Grain Rice",
-                "Clear Mushroom Soup",
-                "Fried Tofu",
-                "Chicory Citron Dressing Salad",
-                "Baechu Kimchi"
+                "Mixed grain rice",
+                "Clear mushroom soup",
+                "Fried tofu",
+                "Chicory citron salad",
+                "Kimchi"
               ],
               "skip_items": [
-                "Mala Xiang Guo",
-                "Xiao Long Bao"
+                "Mala xiangguo",
+                "Xiaolongbao"
               ],
-              "reason": "Main dish Mala Xiang Guo and side Xiao Long Bao contain pork."
+              "reason": "The main dish mala xiangguo and side xiaolongbao contain pork."
             }
           ],
           "fixed_menu": false
@@ -303,11 +298,11 @@
             "price": "1000 won",
             "selling_time": "08:00~10:00",
             "verdict": "NOT WORTH",
-            "main_dish": "Tuna Mayo Kimchi Fried Rice & Bulgogi Cheese Burger",
-            "main_dish_ko": "더빅더블불고기치즈버거",
-            "reason": "Kimchi fried rice and cafeteria bulgogi burger may contain pork."
+            "main_dish": "Tuna Mayo Kimchi Fried Rice Rolled Omelet & Double Bulgogi Cheeseburger",
+            "main_dish_ko": "참치마요김치볶음밥계란말이+더빅더블불고기치즈버거",
+            "reason": "Bulgogi patty may contain pork."
           },
-          "selling_time": "11:00~14:00 16:00~18:30",
+          "selling_time": "11:00~14:00, 16:00~18:30",
           "note": "",
           "safe_options": [
             {
@@ -317,7 +312,7 @@
           ],
           "avoid": [
             {
-              "en": "Army Base Stew",
+              "en": "Budae Jjigae (Army Stew)",
               "ko": "부대찌개"
             }
           ],
@@ -334,7 +329,7 @@
               "ko": "우동"
             },
             {
-              "en": "Sweet and Sour Chicken",
+              "en": "Sweet and Sour Crispy Chicken",
               "ko": "닭강정"
             }
           ],
@@ -365,20 +360,20 @@
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
               "verdict": "NOT WORTH",
-              "main_dish": "Braised Pork Back-Bone Kimchi",
+              "main_dish": "Braised Pork Back Ribs with Kimchi",
               "main_dish_ko": "등뼈김치찜",
               "safe_items": [
-                "Extra Rice",
-                "Banquet Noodles",
-                "Skewered Fish Cake Gangjeong",
-                "Cucumber Chili Seasoned with Soybean Paste",
-                "Kkakdugi",
-                "Roasted Sweet Potato"
+                "Extra rice",
+                "Banquet noodles",
+                "Skewered fish cake gangjeong",
+                "Seasoned chili with soybean paste",
+                "Radish kimchi",
+                "Roasted sweet potato"
               ],
               "skip_items": [
-                "Braised Pork Back-Bone Kimchi"
+                "Braised pork back ribs with kimchi"
               ],
-              "reason": "Main dish braised pork back-bone kimchi contains pork."
+              "reason": "The main dish contains pork back ribs."
             }
           ],
           "fixed_menu": false
@@ -390,21 +385,21 @@
             "price": "1000 won",
             "selling_time": "08:00~10:00",
             "verdict": "NOT WORTH",
-            "main_dish": "Christmas Hamburger Steak Set",
+            "main_dish": "Christmas Hamburg Steak Set",
             "main_dish_ko": "크리스마스함박정식",
-            "reason": "Hamburger steak (hambak) patties typically contain minced pork."
+            "reason": "Hamburg steak commonly contains ground pork."
           },
-          "selling_time": "11:00~14:00 16:00~18:30",
+          "selling_time": "11:00~14:00, 16:00~18:30",
           "note": "",
           "safe_options": [],
           "avoid": [
             {
-              "en": "Spicy Chewy Noodle Soft Tofu Stew",
+              "en": "Chewy Noodle Soft Tofu Stew",
               "ko": "쫄순두부찌개"
             },
             {
-              "en": "Spicy Stir-fried Pork Rice Bowl",
-              "ko": "제육덮밥"
+              "en": "Ham Kimchi Rice Bowl",
+              "ko": "햄김치덮밥"
             }
           ],
           "fixed_menu": false
@@ -420,7 +415,7 @@
               "ko": "우동"
             },
             {
-              "en": "Sweet and Sour Chicken",
+              "en": "Sweet and Sour Crispy Chicken",
               "ko": "닭강정"
             }
           ],
