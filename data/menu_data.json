@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-14T12:01:13.155574",
-  "menu_hash": "14359590cfe1f1ce576838be49a2d19e",
+  "updated_at": "2026-12-15T08:00:38.012118",
+  "menu_hash": "094d776742886f693384972ca536e3b9",
   "week_start": "2026-12-14",
   "week_data": {
     "Monday": {
@@ -18,18 +18,18 @@
               "main_dish": "Perilla Seed White Bulgogi",
               "main_dish_ko": "들깨백불고기",
               "safe_items": [
-                "Multigrain rice",
+                "Multi-grain rice",
                 "Fried eggplant",
-                "Baby leaf radish wrap",
+                "Baby leaf radish wraps",
                 "Baechu kimchi"
               ],
               "skip_items": [
                 "Marsh snail hangover soup",
                 "Perilla seed white bulgogi",
-                "Charcoal grilled vienna sausage stir-fry",
+                "Charcoal-grilled Vienna sausage stir-fry",
                 "Chili sauce"
               ],
-              "reason": "Main dish and several sides contain pork."
+              "reason": "Main protein bulgogi, marsh snail soup, Vienna sausage, and chili sauce are marked with pork."
             }
           ],
           "fixed_menu": false
@@ -41,22 +41,21 @@
             "price": "1000 won",
             "selling_time": "08:00~10:00",
             "verdict": "NOT WORTH",
-            "main_dish": "Market Beef and Cabbage Soup",
+            "main_dish": "Market Style Hangover Soup",
             "main_dish_ko": "장터국밥",
-            "reason": "Main soup and sides contain pork."
+            "reason": "Soup, shrimp cutlet, sundae, and bacon potatoes all contain or are marked with pork."
           },
-          "selling_time": "11:00~14:00, 16:00~18:30",
+          "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
-          "safe_options": [
-            {
-              "en": "Cream Stew Udon & Hotbar",
-              "ko": "크림스튜우동&핫바"
-            }
-          ],
+          "safe_options": [],
           "avoid": [
             {
-              "en": "Spicy Pork and Blood Sausage Soup",
-              "ko": "얼큰순대돼지국밥"
+              "en": "Spicy Sundae Hangover Soup",
+              "ko": "얼큰순대해장국"
+            },
+            {
+              "en": "Chicken Cream Stew Udon & Hot Bar",
+              "ko": "치킨크림스튜우동*핫바"
             }
           ],
           "fixed_menu": false
@@ -64,7 +63,7 @@
         {
           "name": "Snack Bar",
           "type": "individual",
-          "selling_time": "11:00~14:00, 16:00~18:30",
+          "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
           "safe_options": [
             {
@@ -82,7 +81,7 @@
               "ko": "돈가스류"
             },
             {
-              "en": "Fried Skewer Varieties",
+              "en": "Fried Skewer",
               "ko": "후라이드꼬치"
             }
           ],
@@ -106,17 +105,17 @@
               "main_dish": "Braised Pollack and Radish",
               "main_dish_ko": "동태무조림",
               "safe_items": [
-                "Multigrain rice",
+                "Multi-grain rice",
                 "Seasoned spinach",
-                "Flower crab meat salad",
+                "Crab meat salad",
                 "Baechu kimchi"
               ],
               "skip_items": [
-                "Pork gochujang stew",
+                "Pork red pepper paste stew",
                 "Braised pollack and radish",
                 "Curry croquette"
               ],
-              "reason": "Main dishes and stew contain pork."
+              "reason": "Braised pollack and red pepper paste stew are marked with pork; curry croquette contains curry."
             }
           ],
           "fixed_menu": false
@@ -130,19 +129,20 @@
             "verdict": "NOT WORTH",
             "main_dish": "Bean Sprout Bulgogi Bibimbap",
             "main_dish_ko": "콩나물불고기비빔밥",
-            "reason": "Main bibimbap contains pork."
+            "reason": "Bibimbap and tuna salad are marked with pork."
           },
-          "selling_time": "11:00~14:00, 16:00~18:30",
+          "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
-          "safe_options": [],
+          "safe_options": [
+            {
+              "en": "Kkanpung Chicken Rice Bowl",
+              "ko": "깐풍치킨덮밥"
+            }
+          ],
           "avoid": [
             {
               "en": "Tonkotsu Ramen",
               "ko": "돈코츠라멘"
-            },
-            {
-              "en": "Spicy Garlic Fried Chicken Rice Bowl",
-              "ko": "깐풍치킨덮밥"
             }
           ],
           "fixed_menu": false
@@ -150,7 +150,7 @@
         {
           "name": "Snack Bar",
           "type": "individual",
-          "selling_time": "11:00~14:00, 16:00~18:30",
+          "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
           "safe_options": [
             {
@@ -168,7 +168,7 @@
               "ko": "돈가스류"
             },
             {
-              "en": "Fried Skewer Varieties",
+              "en": "Fried Skewer",
               "ko": "후라이드꼬치"
             }
           ],
@@ -188,21 +188,21 @@
               "time": "Lunch",
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
-              "verdict": "NOT WORTH",
-              "main_dish": "Spicy Rosé Chicken Galbi",
-              "main_dish_ko": "매콤로제닭갈비",
+              "verdict": "WORTH IT",
+              "main_dish": "Beef Bulgogi",
+              "main_dish_ko": "소불고기",
               "safe_items": [
-                "Multigrain rice",
+                "Multi-grain rice",
                 "Seasoned bean sprouts with seaweed",
-                "Seasoned sweet potato sticks",
-                "Stir-fried anchovies with cranberries",
+                "Beef bulgogi",
+                "Stir-fried cranberries and anchovies",
                 "Baechu kimchi"
               ],
               "skip_items": [
                 "Dried pollack hangover soup",
-                "Spicy rosé chicken galbi"
+                "Spicy rose dakgalbi"
               ],
-              "reason": "Main chicken dish and soup contain pork."
+              "reason": "Main dish beef bulgogi is served, but skip the dried pollack soup and rose chicken which are marked with pork."
             }
           ],
           "fixed_menu": false
@@ -214,17 +214,17 @@
             "price": "1000 won",
             "selling_time": "08:00~10:00",
             "verdict": "NOT WORTH",
-            "main_dish": "Short Rib Soup",
+            "main_dish": "Galbitang",
             "main_dish_ko": "갈비탕",
-            "reason": "Main soup and sides contain pork."
+            "reason": "Galbitang, spam braised tofu, and fried squid rings are marked with pork."
           },
-          "selling_time": "11:00~14:00, 16:00~18:30",
+          "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
           "safe_options": [],
           "avoid": [
             {
               "en": "Sliced Pork Belly Rice Bowl",
-              "ko": "대패삼겹살덮밥"
+              "ko": "대패삼겹덮밥"
             },
             {
               "en": "Pork Kimchi Stew",
@@ -236,7 +236,7 @@
         {
           "name": "Snack Bar",
           "type": "individual",
-          "selling_time": "11:00~14:00, 16:00~18:30",
+          "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
           "safe_options": [
             {
@@ -254,7 +254,7 @@
               "ko": "돈가스류"
             },
             {
-              "en": "Fried Skewer Varieties",
+              "en": "Fried Skewer",
               "ko": "후라이드꼬치"
             }
           ],
@@ -275,20 +275,20 @@
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
               "verdict": "NOT WORTH",
-              "main_dish": "Pork and Rice Soup with Seasoning",
+              "main_dish": "Pork Soup & Seasoning",
               "main_dish_ko": "돼지국밥&다대기",
               "safe_items": [
                 "White rice",
-                "Vegetable fritters",
-                "Spicy freshwater snail salad",
-                "Radish kimchi"
+                "Fried vegetables",
+                "Seasoned marsh snails",
+                "Kkakdugi"
               ],
               "skip_items": [
-                "Pork and rice soup with seasoning",
-                "Steamed blood sausage with chives",
+                "Pork soup & seasoning",
+                "Steamed sundae and chives",
                 "Ssamjang"
               ],
-              "reason": "Main soup and steamed blood sausage contain pork."
+              "reason": "Main soup contains pork, and sundae and ssamjang contain pork."
             }
           ],
           "fixed_menu": false
@@ -300,22 +300,21 @@
             "price": "1000 won",
             "selling_time": "08:00~10:00",
             "verdict": "NOT WORTH",
-            "main_dish": "Black Pork Sirloin Cutlet",
+            "main_dish": "Black Pork Loin Cutlet",
             "main_dish_ko": "블랙등심돈까스",
-            "reason": "Main cutlet contains pork."
+            "reason": "Cutlet and fish cake tteokbokki are marked with pork."
           },
-          "selling_time": "11:00~14:00, 16:00~18:30",
+          "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
-          "safe_options": [
-            {
-              "en": "Soybean Paste Stew & Mini Bibimbap",
-              "ko": "된장찌개&미니비빔밥"
-            }
-          ],
+          "safe_options": [],
           "avoid": [
             {
-              "en": "Jjigo-style Fried Rice",
-              "ko": "지지고st볶음밥"
+              "en": "Soybean Paste Stew & Mini Bibimbap",
+              "ko": "된장찌개*미니비빔밥"
+            },
+            {
+              "en": "Jjigigo-style Rice Bowl",
+              "ko": "지지고st덮밥"
             }
           ],
           "fixed_menu": false
@@ -323,7 +322,7 @@
         {
           "name": "Snack Bar",
           "type": "individual",
-          "selling_time": "11:00~14:00, 16:00~18:30",
+          "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
           "safe_options": [
             {
@@ -341,7 +340,7 @@
               "ko": "돈가스류"
             },
             {
-              "en": "Fried Skewer Varieties",
+              "en": "Fried Skewer",
               "ko": "후라이드꼬치"
             }
           ],
@@ -362,19 +361,19 @@
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
               "verdict": "NOT WORTH",
-              "main_dish": "Steamed Smoked Duck with Vegetables",
+              "main_dish": "Steamed Smoked Duck and Vegetables",
               "main_dish_ko": "훈제오리야채찜",
               "safe_items": [
-                "Spicy mussel soup",
+                "Cheongyang mussel soup",
                 "Honey cheese tomato",
                 "Baechu kimchi",
-                "Donut"
+                "Spicy konjac noodles"
               ],
               "skip_items": [
-                "Steamed smoked duck with vegetables",
-                "Grilled minced meat patties with spergularia salad"
+                "Steamed smoked duck and vegetables",
+                "Neobiani & chives salad"
               ],
-              "reason": "Main meat dishes contain pork."
+              "reason": "Duck dish and neobiani are marked with pork."
             }
           ],
           "fixed_menu": false
@@ -388,9 +387,9 @@
             "verdict": "NOT WORTH",
             "main_dish": "Pork Neck Kimchi Stew",
             "main_dish_ko": "목살김치찌개",
-            "reason": "Main stew and sides contain pork."
+            "reason": "Kimchi stew, meat pancakes, and seaweed roll rice cakes are marked with pork."
           },
-          "selling_time": "11:00~14:00, 16:00~18:30",
+          "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
           "safe_options": [],
           "avoid": [
@@ -408,7 +407,7 @@
         {
           "name": "Snack Bar",
           "type": "individual",
-          "selling_time": "11:00~14:00, 16:00~18:30",
+          "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
           "safe_options": [
             {
@@ -426,7 +425,7 @@
               "ko": "돈가스류"
             },
             {
-              "en": "Fried Skewer Varieties",
+              "en": "Fried Skewer",
               "ko": "후라이드꼬치"
             }
           ],
