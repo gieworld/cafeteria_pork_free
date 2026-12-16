@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T08:00:38.012118",
-  "menu_hash": "094d776742886f693384972ca536e3b9",
+  "updated_at": "2026-12-16T09:01:35.368255",
+  "menu_hash": "2becd6bd31208e45be50a5645eb6fac3",
   "week_start": "2026-12-14",
   "week_data": {
     "Monday": {
@@ -18,18 +18,17 @@
               "main_dish": "Perilla Seed White Bulgogi",
               "main_dish_ko": "들깨백불고기",
               "safe_items": [
-                "Multi-grain rice",
-                "Fried eggplant",
-                "Baby leaf radish wraps",
-                "Baechu kimchi"
+                "Mixed grain rice",
+                "Eggplant fries with sweet chili sauce",
+                "Baby leaf pickled radish wrap",
+                "Napa cabbage kimchi"
               ],
               "skip_items": [
                 "Marsh snail hangover soup",
                 "Perilla seed white bulgogi",
-                "Charcoal-grilled Vienna sausage stir-fry",
-                "Chili sauce"
+                "Charcoal grilled vienna sausage stir-fry"
               ],
-              "reason": "Main protein bulgogi, marsh snail soup, Vienna sausage, and chili sauce are marked with pork."
+              "reason": "Main dish Perilla Seed White Bulgogi is site-marked with an asterisk containing pork, along with the soup and sausage."
             }
           ],
           "fixed_menu": false
@@ -41,20 +40,20 @@
             "price": "1000 won",
             "selling_time": "08:00~10:00",
             "verdict": "NOT WORTH",
-            "main_dish": "Market Style Hangover Soup",
+            "main_dish": "Market Hangover Soup",
             "main_dish_ko": "장터국밥",
-            "reason": "Soup, shrimp cutlet, sundae, and bacon potatoes all contain or are marked with pork."
+            "reason": "Market Hangover Soup, whole shrimp cutlet, and bacon potato stir-fry contain pork."
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
           "safe_options": [],
           "avoid": [
             {
-              "en": "Spicy Sundae Hangover Soup",
+              "en": "Spicy Blood Sausage Hangover Soup",
               "ko": "얼큰순대해장국"
             },
             {
-              "en": "Chicken Cream Stew Udon & Hot Bar",
+              "en": "Chicken Cream Stew Udon & Hotbar",
               "ko": "치킨크림스튜우동*핫바"
             }
           ],
@@ -102,20 +101,20 @@
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
               "verdict": "NOT WORTH",
-              "main_dish": "Braised Pollack and Radish",
+              "main_dish": "Braised Pollock and Radish",
               "main_dish_ko": "동태무조림",
               "safe_items": [
-                "Multi-grain rice",
-                "Seasoned spinach",
-                "Crab meat salad",
-                "Baechu kimchi"
+                "Mixed grain rice",
+                "Spinach namul",
+                "Crab salad",
+                "Napa cabbage kimchi"
               ],
               "skip_items": [
                 "Pork red pepper paste stew",
-                "Braised pollack and radish",
+                "Braised pollock and radish",
                 "Curry croquette"
               ],
-              "reason": "Braised pollack and red pepper paste stew are marked with pork; curry croquette contains curry."
+              "reason": "Braised Pollock and Radish is site-marked as containing pork, and the stew contains pork."
             }
           ],
           "fixed_menu": false
@@ -129,7 +128,7 @@
             "verdict": "NOT WORTH",
             "main_dish": "Bean Sprout Bulgogi Bibimbap",
             "main_dish_ko": "콩나물불고기비빔밥",
-            "reason": "Bibimbap and tuna salad are marked with pork."
+            "reason": "Main dish Bean Sprout Bulgogi Bibimbap is site-marked with an asterisk containing pork."
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -188,21 +187,20 @@
               "time": "Lunch",
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
-              "verdict": "WORTH IT",
+              "verdict": "SAFE",
               "main_dish": "Beef Bulgogi",
               "main_dish_ko": "소불고기",
               "safe_items": [
-                "Multi-grain rice",
-                "Seasoned bean sprouts with seaweed",
-                "Beef bulgogi",
-                "Stir-fried cranberries and anchovies",
-                "Baechu kimchi"
-              ],
-              "skip_items": [
+                "Mixed grain rice",
                 "Dried pollack hangover soup",
-                "Spicy rose dakgalbi"
+                "Beef bulgogi",
+                "Chicken yuringi",
+                "Seasoned bean sprouts with seaweed",
+                "Stir-fried cranberry anchovies",
+                "Napa cabbage kimchi"
               ],
-              "reason": "Main dish beef bulgogi is served, but skip the dried pollack soup and rose chicken which are marked with pork."
+              "skip_items": [],
+              "reason": "All items are free of pork; beef bulgogi is explicitly beef and chicken yuringi is chicken."
             }
           ],
           "fixed_menu": false
@@ -216,14 +214,14 @@
             "verdict": "NOT WORTH",
             "main_dish": "Galbitang",
             "main_dish_ko": "갈비탕",
-            "reason": "Galbitang, spam braised tofu, and fried squid rings are marked with pork."
+            "reason": "Galbitang, spam braised tofu, and fried squid rings are site-marked with asterisks as containing pork."
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
           "safe_options": [],
           "avoid": [
             {
-              "en": "Sliced Pork Belly Rice Bowl",
+              "en": "Thin Pork Belly Rice Bowl",
               "ko": "대패삼겹덮밥"
             },
             {
@@ -279,16 +277,16 @@
               "main_dish_ko": "돼지국밥&다대기",
               "safe_items": [
                 "White rice",
-                "Fried vegetables",
+                "Vegetable tempura",
                 "Seasoned marsh snails",
                 "Kkakdugi"
               ],
               "skip_items": [
                 "Pork soup & seasoning",
-                "Steamed sundae and chives",
-                "Ssamjang"
+                "Steamed blood sausage with chives",
+                "Pepper & onion with ssamjang"
               ],
-              "reason": "Main soup contains pork, and sundae and ssamjang contain pork."
+              "reason": "Main dish Pork Soup contains pork, as does the blood sausage."
             }
           ],
           "fixed_menu": false
@@ -300,9 +298,9 @@
             "price": "1000 won",
             "selling_time": "08:00~10:00",
             "verdict": "NOT WORTH",
-            "main_dish": "Black Pork Loin Cutlet",
+            "main_dish": "Black Pork Sirloin Cutlet",
             "main_dish_ko": "블랙등심돈까스",
-            "reason": "Cutlet and fish cake tteokbokki are marked with pork."
+            "reason": "Black pork sirloin cutlet and fish cake tteokbokki are site-marked with asterisks as containing pork."
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -361,19 +359,19 @@
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
               "verdict": "NOT WORTH",
-              "main_dish": "Steamed Smoked Duck and Vegetables",
+              "main_dish": "Steamed Smoked Duck with Vegetables",
               "main_dish_ko": "훈제오리야채찜",
               "safe_items": [
                 "Cheongyang mussel soup",
                 "Honey cheese tomato",
-                "Baechu kimchi",
-                "Spicy konjac noodles"
+                "Napa cabbage kimchi",
+                "Spicy shirataki noodles"
               ],
               "skip_items": [
-                "Steamed smoked duck and vegetables",
-                "Neobiani & chives salad"
+                "Steamed smoked duck with vegetables",
+                "Neobiani & seasoned chives"
               ],
-              "reason": "Duck dish and neobiani are marked with pork."
+              "reason": "Both main meat dishes (Steamed Smoked Duck with Vegetables and Neobiani) are site-marked as containing pork."
             }
           ],
           "fixed_menu": false
@@ -387,7 +385,7 @@
             "verdict": "NOT WORTH",
             "main_dish": "Pork Neck Kimchi Stew",
             "main_dish_ko": "목살김치찌개",
-            "reason": "Kimchi stew, meat pancakes, and seaweed roll rice cakes are marked with pork."
+            "reason": "Pork neck kimchi stew, meat pancake, and seaweed roll tteokgangjeong are site-marked with asterisks as containing pork."
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
