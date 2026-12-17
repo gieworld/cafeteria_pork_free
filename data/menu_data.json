@@ -28,7 +28,8 @@
                 "Perilla seed white bulgogi",
                 "Charcoal grilled vienna sausage stir-fry"
               ],
-              "reason": "Main dish Perilla Seed White Bulgogi is site-marked with an asterisk containing pork, along with the soup and sausage."
+              "reason": "Main dish Perilla Seed White Bulgogi is site-marked with an asterisk containing pork, along with the soup and sausage.",
+              "site_marked": true
             }
           ],
           "fixed_menu": false
@@ -42,7 +43,8 @@
             "verdict": "NOT WORTH",
             "main_dish": "Market Hangover Soup",
             "main_dish_ko": "장터국밥",
-            "reason": "Market Hangover Soup, whole shrimp cutlet, and bacon potato stir-fry contain pork."
+            "reason": "Market Hangover Soup, whole shrimp cutlet, and bacon potato stir-fry contain pork.",
+            "site_marked": true
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -50,11 +52,13 @@
           "avoid": [
             {
               "en": "Spicy Blood Sausage Hangover Soup",
-              "ko": "얼큰순대해장국"
+              "ko": "얼큰순대해장국",
+              "site_marked": true
             },
             {
               "en": "Chicken Cream Stew Udon & Hotbar",
-              "ko": "치킨크림스튜우동*핫바"
+              "ko": "치킨크림스튜우동*핫바",
+              "site_marked": true
             }
           ],
           "fixed_menu": false
@@ -67,21 +71,25 @@
           "safe_options": [
             {
               "en": "Cup Tteokbokki",
-              "ko": "컵떡볶이"
+              "ko": "컵떡볶이",
+              "site_marked": false
             }
           ],
           "avoid": [
             {
               "en": "Ramen Varieties",
-              "ko": "라면류"
+              "ko": "라면류",
+              "site_marked": false
             },
             {
               "en": "Pork Cutlet Varieties",
-              "ko": "돈가스류"
+              "ko": "돈가스류",
+              "site_marked": true
             },
             {
               "en": "Fried Skewer",
-              "ko": "후라이드꼬치"
+              "ko": "후라이드꼬치",
+              "site_marked": true
             }
           ],
           "fixed_menu": true
@@ -114,7 +122,8 @@
                 "Braised pollock and radish",
                 "Curry croquette"
               ],
-              "reason": "Braised Pollock and Radish is site-marked as containing pork, and the stew contains pork."
+              "reason": "Braised Pollock and Radish is site-marked as containing pork, and the stew contains pork.",
+              "site_marked": true
             }
           ],
           "fixed_menu": false
@@ -128,20 +137,23 @@
             "verdict": "NOT WORTH",
             "main_dish": "Bean Sprout Bulgogi Bibimbap",
             "main_dish_ko": "콩나물불고기비빔밥",
-            "reason": "Main dish Bean Sprout Bulgogi Bibimbap is site-marked with an asterisk containing pork."
+            "reason": "Main dish Bean Sprout Bulgogi Bibimbap is site-marked with an asterisk containing pork.",
+            "site_marked": true
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
           "safe_options": [
             {
               "en": "Kkanpung Chicken Rice Bowl",
-              "ko": "깐풍치킨덮밥"
+              "ko": "깐풍치킨덮밥",
+              "site_marked": false
             }
           ],
           "avoid": [
             {
               "en": "Tonkotsu Ramen",
-              "ko": "돈코츠라멘"
+              "ko": "돈코츠라멘",
+              "site_marked": true
             }
           ],
           "fixed_menu": false
@@ -154,21 +166,25 @@
           "safe_options": [
             {
               "en": "Cup Tteokbokki",
-              "ko": "컵떡볶이"
+              "ko": "컵떡볶이",
+              "site_marked": false
             }
           ],
           "avoid": [
             {
               "en": "Ramen Varieties",
-              "ko": "라면류"
+              "ko": "라면류",
+              "site_marked": false
             },
             {
               "en": "Pork Cutlet Varieties",
-              "ko": "돈가스류"
+              "ko": "돈가스류",
+              "site_marked": true
             },
             {
               "en": "Fried Skewer",
-              "ko": "후라이드꼬치"
+              "ko": "후라이드꼬치",
+              "site_marked": true
             }
           ],
           "fixed_menu": true
@@ -200,7 +216,8 @@
                 "Napa cabbage kimchi"
               ],
               "skip_items": [],
-              "reason": "All items are free of pork; beef bulgogi is explicitly beef and chicken yuringi is chicken."
+              "reason": "All items are free of pork; beef bulgogi is explicitly beef and chicken yuringi is chicken.",
+              "site_marked": false
             }
           ],
           "fixed_menu": false
@@ -214,7 +231,8 @@
             "verdict": "NOT WORTH",
             "main_dish": "Galbitang",
             "main_dish_ko": "갈비탕",
-            "reason": "Galbitang, spam braised tofu, and fried squid rings are site-marked with asterisks as containing pork."
+            "reason": "Galbitang, spam braised tofu, and fried squid rings are site-marked with asterisks as containing pork.",
+            "site_marked": true
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -222,11 +240,13 @@
           "avoid": [
             {
               "en": "Thin Pork Belly Rice Bowl",
-              "ko": "대패삼겹덮밥"
+              "ko": "대패삼겹덮밥",
+              "site_marked": true
             },
             {
               "en": "Pork Kimchi Stew",
-              "ko": "돼지김치찌개"
+              "ko": "돼지김치찌개",
+              "site_marked": true
             }
           ],
           "fixed_menu": false
@@ -239,21 +259,25 @@
           "safe_options": [
             {
               "en": "Cup Tteokbokki",
-              "ko": "컵떡볶이"
+              "ko": "컵떡볶이",
+              "site_marked": false
             }
           ],
           "avoid": [
             {
               "en": "Ramen Varieties",
-              "ko": "라면류"
+              "ko": "라면류",
+              "site_marked": false
             },
             {
               "en": "Pork Cutlet Varieties",
-              "ko": "돈가스류"
+              "ko": "돈가스류",
+              "site_marked": true
             },
             {
               "en": "Fried Skewer",
-              "ko": "후라이드꼬치"
+              "ko": "후라이드꼬치",
+              "site_marked": true
             }
           ],
           "fixed_menu": true
@@ -286,7 +310,8 @@
                 "Steamed blood sausage with chives",
                 "Pepper & onion with ssamjang"
               ],
-              "reason": "Main dish Pork Soup contains pork, as does the blood sausage."
+              "reason": "Main dish Pork Soup contains pork, as does the blood sausage.",
+              "site_marked": true
             }
           ],
           "fixed_menu": false
@@ -300,7 +325,8 @@
             "verdict": "NOT WORTH",
             "main_dish": "Black Pork Sirloin Cutlet",
             "main_dish_ko": "블랙등심돈까스",
-            "reason": "Black pork sirloin cutlet and fish cake tteokbokki are site-marked with asterisks as containing pork."
+            "reason": "Black pork sirloin cutlet and fish cake tteokbokki are site-marked with asterisks as containing pork.",
+            "site_marked": true
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -308,11 +334,13 @@
           "avoid": [
             {
               "en": "Soybean Paste Stew & Mini Bibimbap",
-              "ko": "된장찌개*미니비빔밥"
+              "ko": "된장찌개*미니비빔밥",
+              "site_marked": true
             },
             {
               "en": "Jjigigo-style Rice Bowl",
-              "ko": "지지고st덮밥"
+              "ko": "지지고st덮밥",
+              "site_marked": true
             }
           ],
           "fixed_menu": false
@@ -325,21 +353,25 @@
           "safe_options": [
             {
               "en": "Cup Tteokbokki",
-              "ko": "컵떡볶이"
+              "ko": "컵떡볶이",
+              "site_marked": false
             }
           ],
           "avoid": [
             {
               "en": "Ramen Varieties",
-              "ko": "라면류"
+              "ko": "라면류",
+              "site_marked": false
             },
             {
               "en": "Pork Cutlet Varieties",
-              "ko": "돈가스류"
+              "ko": "돈가스류",
+              "site_marked": true
             },
             {
               "en": "Fried Skewer",
-              "ko": "후라이드꼬치"
+              "ko": "후라이드꼬치",
+              "site_marked": true
             }
           ],
           "fixed_menu": true
@@ -371,7 +403,8 @@
                 "Steamed smoked duck with vegetables",
                 "Neobiani & seasoned chives"
               ],
-              "reason": "Both main meat dishes (Steamed Smoked Duck with Vegetables and Neobiani) are site-marked as containing pork."
+              "reason": "Both main meat dishes (Steamed Smoked Duck with Vegetables and Neobiani) are site-marked as containing pork.",
+              "site_marked": true
             }
           ],
           "fixed_menu": false
@@ -385,7 +418,8 @@
             "verdict": "NOT WORTH",
             "main_dish": "Pork Neck Kimchi Stew",
             "main_dish_ko": "목살김치찌개",
-            "reason": "Pork neck kimchi stew, meat pancake, and seaweed roll tteokgangjeong are site-marked with asterisks as containing pork."
+            "reason": "Pork neck kimchi stew, meat pancake, and seaweed roll tteokgangjeong are site-marked with asterisks as containing pork.",
+            "site_marked": true
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -393,11 +427,13 @@
           "avoid": [
             {
               "en": "King Dumpling Hot Pot",
-              "ko": "왕만두전골"
+              "ko": "왕만두전골",
+              "site_marked": false
             },
             {
               "en": "Spicy Stir-fried Pork Rice Bowl",
-              "ko": "제육덮밥"
+              "ko": "제육덮밥",
+              "site_marked": true
             }
           ],
           "fixed_menu": false
@@ -410,21 +446,25 @@
           "safe_options": [
             {
               "en": "Cup Tteokbokki",
-              "ko": "컵떡볶이"
+              "ko": "컵떡볶이",
+              "site_marked": false
             }
           ],
           "avoid": [
             {
               "en": "Ramen Varieties",
-              "ko": "라면류"
+              "ko": "라면류",
+              "site_marked": false
             },
             {
               "en": "Pork Cutlet Varieties",
-              "ko": "돈가스류"
+              "ko": "돈가스류",
+              "site_marked": true
             },
             {
               "en": "Fried Skewer",
-              "ko": "후라이드꼬치"
+              "ko": "후라이드꼬치",
+              "site_marked": true
             }
           ],
           "fixed_menu": true
