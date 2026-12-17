@@ -120,6 +120,13 @@
             display: none;
         }
 
+        .mark {
+            font-size: 0.75rem;
+            border: 1px solid #000;
+            padding: 0 4px;
+            white-space: nowrap;
+        }
+
         /* The Korean original - this is the line you point at, at the counter.
            VT323 has no Hangul, so name the fallback stack instead of leaving it to chance. */
         .ko {
@@ -286,15 +293,42 @@
 
         // A dish is {en, ko}; older data files stored a bare string.
         function dish(item) {
-            if (item && typeof item === 'object') return { en: item.en || '', ko: item.ko || '' };
-            return { en: String(item || ''), ko: '' };
+            if (item && typeof item === 'object') return {
+                en: item.en || '', ko: item.ko || '', marked: !!item.site_marked,
+                why: item.why || '', sources: item.sources || [],
+                likely: item.level === 'pork' && !item.certain
+            };
+            return { en: String(item || ''), ko: '', marked: false, why: '', sources: [], likely: false };
         }
 
         // English to understand it, Korean to point at it on the counter sign.
         function dishLine(item, tag) {
             const d = dish(item);
             if (!d.en) return '';
-            return `<${tag}>${esc(d.en)}${d.ko ? `<div class="ko">${esc(d.ko)}</div>` : ''}</${tag}>`;
+            return `<${tag}>${esc(d.en)}${d.likely ? ' <span class="mark">LIKELY</span>' : ''}${markTag(d.marked)}${d.ko ? `<div class="ko">${esc(d.ko)}</div>` : ''}${evidence(d.why, d.sources)}</${tag}>`;
+        }
+
+        // Why the judge placed it, plus the blog posts it read. Links only if http(s).
+        function evidence(why, sources) {
+            const links = (sources || []).filter(u => /^https?:\/\//.test(u))
+                .map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener" class="underline">search ${i + 1}</a>`);
+            if (!why && !links.length) return '';
+            return `<div class="text-xs text-gray-600">${esc(why)}${links.length ? ` ${links.join(' ')}` : ''}</div>`;
+        }
+
+        // The cafeteria's own "*" (돈육 포함) is certain; anything else is the AI's
+        // read of a dish name. Students should know which one they're looking at.
+        function markTag(marked) {
+            return marked ? ' <span class="mark">* MARKED BY CAFETERIA</span>' : '';
+        }
+        const MARK_LEGEND = `<div class="text-xs text-gray-600 mb-2">AI estimate, from web search results when available. * = the cafeteria marks it as pork; those never show as safe.</div>`;
+
+        // Set Meal / breakfast verdict -> badge. ASK = the main dish might contain pork.
+        function verdictBadge(v) {
+            if (v === 'SAFE') return ['badge-safe', 'SAFE'];
+            if (v === 'WORTH IT') return ['badge-warn', 'MAYBE'];
+            if (v === 'ASK') return ['badge-warn', 'ASK ?'];
+            return ['badge-danger', 'PORK !!'];
         }
 
         // VT323 draws "~" high and thin, so "11:00~14:00" reads as "11:00*14:00".
@@ -331,8 +365,13 @@
             eq(openNow('11:00~14:00 16:00~18:30', 15 * 60), false, 'closed at 15:00');
             eq(openNow('11:00~14:00 16:00~18:30', 17 * 60), true, 'open at 17:00');
             eq(fmtTime('11:00~14:00'), '11:00-14:00', 'tilde becomes hyphen');
-            eq(dish({ en: 'Udon', ko: '우동' }), { en: 'Udon', ko: '우동' }, 'object dish');
-            eq(dish('Legacy String'), { en: 'Legacy String', ko: '' }, 'legacy string dish');
+            eq(dish({ en: 'Udon', ko: '우동' }), { en: 'Udon', ko: '우동', marked: false, why: '', sources: [], likely: false }, 'object dish');
+            eq(dish({ en: 'Mandu', level: 'pork' }).likely, true, 'judged pork is only likely');
+            eq(dish({ en: 'Jeyuk', level: 'pork', certain: true }).likely, false, 'named pork is certain');
+            eq(verdictBadge('ASK'), ['badge-warn', 'ASK ?'], 'ask verdict badge');
+            if (/javascript:/.test(evidence('x', ['javascript:alert(1)']))) throw new Error('only http(s) source links');
+            eq(dish({ en: 'Ramen', ko: '돈코츠라멘', site_marked: true }).marked, true, 'site mark kept');
+            eq(dish('Legacy String'), { en: 'Legacy String', ko: '', marked: false, why: '', sources: [], likely: false }, 'legacy string dish');
             eq(esc('Ham & <b>Eggs</b>'), 'Ham &amp; &lt;b&gt;Eggs&lt;/b&gt;', 'markup escaped');
 
             // nowBox is where the new logic risk actually lives, so cover it too
@@ -370,22 +409,25 @@
                         // renderMenu already skips these; this used to contradict it.
                         if (meal.verdict === 'NONE' || !openNow(meal.selling_time, mins)) return;
                         const ok = meal.verdict === 'SAFE' || meal.verdict === 'WORTH IT';
-                        line(cafe.name, ok ? (meal.main_dish || '') : 'contains pork, skip');
+                        line(cafe.name, ok ? (meal.main_dish || '')
+                            : meal.verdict === 'ASK' ? `${meal.main_dish || ''} (ask at counter)` : 'contains pork, skip');
                     });
                     return;
                 }
                 const bkf = cafe.breakfast;
                 if (bkf && bkf.verdict !== 'NONE' && openNow(bkf.selling_time, mins)) {
                     line(`${cafe.name} breakfast`,
-                        bkf.verdict === 'SAFE' ? bkf.main_dish : 'contains pork, skip');
+                        bkf.verdict === 'SAFE' ? bkf.main_dish
+                            : bkf.verdict === 'ASK' ? `${bkf.main_dish} (ask at counter)` : 'contains pork, skip');
                 }
                 if (openNow(cafe.selling_time, mins)) {
                     const safe = (cafe.safe_options || []).map(dish).filter(d => d.en);
+                    const ask = (cafe.ask || []).map(dish).filter(d => d.en);
                     // A counter that is closed or has moved is not "open with no
                     // options" - sending someone to a shut counter is worse than silence.
                     line(cafe.name, cafe.note || (safe.length
                         ? safe.map(d => d.en).join(', ')
-                        : 'nothing pork-free'));
+                        : ask.length ? `ask at counter: ${ask.map(d => d.en).join(', ')}` : 'nothing pork-free'));
                 }
             });
 
@@ -425,8 +467,7 @@
                     // A La Carte — show breakfast block first if present
                     if (cafe.breakfast && cafe.breakfast.verdict !== 'NONE') {
                         const bkf = cafe.breakfast;
-                        let bBadgeClass = bkf.verdict === 'SAFE' ? 'badge-safe' : 'badge-danger';
-                        let bBadgeText = bkf.verdict === 'SAFE' ? 'SAFE' : 'PORK !!';
+                        const [bBadgeClass, bBadgeText] = verdictBadge(bkf.verdict);
                         html += `
                         <div class="mb-4 border-b-2 border-dashed border-black pb-4">
                             <div class="flex justify-between items-start mb-1">
@@ -437,8 +478,9 @@
                                 ${bkf.price ? `<span class="mr-2">💰 ${esc(bkf.price)}</span>` : ''}
                                 ${bkf.selling_time ? `<span>🕒 ${fmtTime(bkf.selling_time)}</span>` : ''}
                             </div>
-                            <div class="text-xl mb-1">${esc(bkf.main_dish || 'N/A')}</div>
+                            <div class="text-xl mb-1">${esc(bkf.main_dish || 'N/A')}${markTag(bkf.site_marked)}</div>
                             ${bkf.main_dish_ko ? `<div class="ko mb-1">${esc(bkf.main_dish_ko)}</div>` : ''}
+                            ${evidence(bkf.main_why, bkf.main_sources)}
                             ${bkf.reason ? `<div class="text-sm text-gray-600">${esc(bkf.reason)}</div>` : ''}
                         </div>`;
                         hasContent = true;
@@ -462,8 +504,17 @@
                         html += `</ul>`;
                         hasContent = true;
                     }
+                    if (cafe.ask && cafe.ask.length > 0) {
+                        html += `<div class="mb-3"><span class="badge badge-warn">ASK AT COUNTER</span></div>`;
+                        html += `<ul class="list-square ml-5 space-y-2 mb-4">`;
+                        cafe.ask.forEach(item => {
+                            html += dishLine(item, 'li');
+                        });
+                        html += `</ul>`;
+                        hasContent = true;
+                    }
                     if (cafe.avoid && cafe.avoid.length > 0) {
-                        html += `<div class="mb-3"><span class="badge badge-danger">CONTAINS PORK</span></div>`;
+                        html += `<div class="mb-3"><span class="badge badge-danger">CONTAINS PORK</span></div>${MARK_LEGEND}`;
                         html += `<ul class="list-square ml-5 space-y-2">`;
                         cafe.avoid.forEach(item => {
                             html += dishLine(item, 'li');
@@ -474,18 +525,8 @@
                 } else {
                     // Package Meals
                     cafe.meals.forEach(meal => {
-                        let badgeClass = 'badge-danger';
-                        let badgeText = 'PORK !!';
-
-                        if (meal.verdict === 'SAFE') {
-                            badgeClass = 'badge-safe';
-                            badgeText = 'SAFE';
-                        } else if (meal.verdict === 'WORTH IT') {
-                            badgeClass = 'badge-warn';
-                            badgeText = 'MAYBE';
-                        } else if (meal.verdict === 'NONE') {
-                            return; // Skip empty meals
-                        }
+                        if (meal.verdict === 'NONE') return; // Skip empty meals
+                        const [badgeClass, badgeText] = verdictBadge(meal.verdict);
 
                         hasContent = true;
                         html += `
@@ -502,8 +543,9 @@
                                     ${meal.selling_time ? `<span>🕒 ${fmtTime(meal.selling_time)}</span>` : ''}
                                  </div>` : ''}
 
-                            <div class="text-xl mb-1">${esc(meal.main_dish || 'No info')}</div>
+                            <div class="text-xl mb-1">${esc(meal.main_dish || 'No info')}${markTag(meal.site_marked)}</div>
                             ${meal.main_dish_ko ? `<div class="ko mb-2">${esc(meal.main_dish_ko)}</div>` : ''}
+                            ${evidence(meal.main_why, meal.main_sources)}
 
                             ${meal.safe_items && meal.safe_items.length ?
                                 `<div class="text-sm mt-1">👍 ${meal.safe_items.map(esc).join(', ')}</div>` : ''}

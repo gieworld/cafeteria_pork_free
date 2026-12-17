@@ -115,7 +115,7 @@ for model in MODELS:
         starred_in_safe = sum(  # model ignored the site's own marker (enforcement then fixed it)
             1 for d in DAYS if isinstance(parsed.get(d), dict)
             for c in parsed[d].get("cafeterias", []) for it in c.get("safe_options", [])
-            if isinstance(it, dict) and h._clean_ko(it.get("ko")) in pork)
+            if isinstance(it, dict) and h._site_marked(it.get("ko"), pork))
         week = {d: h._coerce_day_result(d, parsed[d], pork) for d in DAYS if isinstance(parsed.get(d), dict)}
     except Exception as e:  # noqa: BLE001
         results[model] = {"error": f"parse: {e}", "secs": secs}

@@ -6,6 +6,8 @@ import json
 import os
 import re
 import hashlib
+import time
+import html
 from datetime import date
 from dotenv import load_dotenv
 
@@ -14,6 +16,11 @@ load_dotenv()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+# Tavily web search feeds the pork judge (assess_pork). Optional: without it the judge
+# runs on general knowledge alone. Free plan: 1,000 searches/month, ~25 used per week.
+# (Naver's search API was not offered for this account; Gemini search grounding 429s
+# on a free key.)
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
 
 URLS = {
     "Set Meal": "https://www.kumoh.ac.kr/ko/restaurant02.do",       # 정찬식당
@@ -131,15 +138,21 @@ def extract_pork_items(menu_text):
     return items
 
 
-# primary, fallback. Different PROVIDERS on purpose: both Gemini models go 503
-# ("high demand") at the same moments, so a same-provider fallback fails with the
-# primary. A "gemini-*" id goes to Google; anything else is an OpenRouter id.
-# Fallback chosen by eval on 2026-09-14 (production prompt, real menus):
-#   nemotron-3-super   passed the hand-judged Aug 31 week (all 5 Set Meal verdicts),
-#                      0 pork dishes listed safe on the live week
-#   dots-3-note-preview  ran out of tokens reasoning, and called a duck set NOT WORTH
-#   gemma-4-31b-it       429 rate-limited every time; nex-n2.5-pro mangled Korean
-MODELS = ["gemini-3.8-flash", "nvidia/nemotron-3-super-120b-a12b:free"]
+# Tried in order, each twice (ATTEMPTS_PER_MODEL). A "gemini-*" id goes to Google;
+# anything else is an OpenRouter id.
+# 2026-12-17: nvidia/nemotron-3-super-120b-a12b:free was withdrawn from the free tier
+# (OpenRouter 404), which left no working fallback. The chain is now all Gemini, so a
+# Google-wide 503 spike still fails every model at once; an OpenRouter :free model at
+# the end would cover that, but run eval_models.py on it first.
+# Free Gemini tier: ~5 RPM and ~20 requests/day PER MODEL. A changed menu costs one
+# week call + one pork-judge call, so a normal day stays far below that.
+MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash"]
+ATTEMPTS_PER_MODEL = 2
+
+
+def _attempt_plan(models):
+    """[m0, m0, m1, m1, ...]: a transient 503/429 gets a second try before moving on."""
+    return [m for m in models for _ in range(ATTEMPTS_PER_MODEL)]
 
 
 def _has_key(model):
@@ -219,6 +232,17 @@ def _coerce_dish(item):
     return {"en": str(item).strip(), "ko": ""}
 
 
+def _site_marked(ko, pork):
+    """True when a site-"*"-marked dish is part of this Korean name.
+
+    Substring, not equality: the model copies combos and set meals whole, e.g.
+    "치킨크림스튜우동*핫바" (marked item: 핫바) or "일품정식(*돈사태찜)" (돈사태찜).
+    Exact match let those through. Over-matching only moves a dish toward avoid.
+    """
+    ko = str(ko or "").replace("*", "")
+    return bool(ko) and any(p in ko for p in pork)
+
+
 def _coerce_day_result(day, result, pork_items=()):
     """Normalize one day's result and ENFORCE the site's own pork markers.
 
@@ -234,13 +258,18 @@ def _coerce_day_result(day, result, pork_items=()):
     for cafe in result["cafeterias"]:
         cafe["fixed_menu"] = cafe.get("name") in FIXED_MENU_CAFES
 
-        # main_dish_ko never went through _coerce_dish, so it kept its leading "*"
-        for meal in cafe.get("meals", []):
-            if isinstance(meal, dict) and meal.get("main_dish_ko"):
-                meal["main_dish_ko"] = _clean_ko(meal["main_dish_ko"])
+        # main_dish_ko never went through _coerce_dish, so it kept its leading "*".
+        # Set Meal and breakfast verdicts used to skip the marker check entirely.
         breakfast = cafe.get("breakfast")
-        if isinstance(breakfast, dict) and breakfast.get("main_dish_ko"):
-            breakfast["main_dish_ko"] = _clean_ko(breakfast["main_dish_ko"])
+        for meal in cafe.get("meals", []) + ([breakfast] if isinstance(breakfast, dict) else []):
+            if not isinstance(meal, dict) or not meal.get("main_dish_ko"):
+                continue
+            marked = _site_marked(meal["main_dish_ko"], pork)
+            meal["main_dish_ko"] = _clean_ko(meal["main_dish_ko"])
+            meal["site_marked"] = marked
+            if marked and meal.get("verdict") in ("SAFE", "WORTH IT"):
+                print(f"   🛑 Override: {meal.get('main_dish')} ({meal['main_dish_ko']}) is site-marked pork")
+                meal["verdict"] = "NOT WORTH"
 
         if cafe.get("type") != "individual":
             continue
@@ -250,7 +279,8 @@ def _coerce_day_result(day, result, pork_items=()):
             for d in (_coerce_dish(it) for it in cafe.get(key, [])):
                 if not d["en"]:
                     continue
-                if d["ko"] and d["ko"] in pork:
+                d["site_marked"] = _site_marked(d["ko"], pork)
+                if d["site_marked"]:
                     if key == "safe_options":
                         print(f"   🛑 Override: {d['en']} ({d['ko']}) is site-marked pork")
                     avoid.append(d)
@@ -418,15 +448,16 @@ def analyze_week(menu_data, days):
 
     prompt = _build_week_prompt(menu_data, days, corrections_text, pork_items)
 
-    max_retries = 4  # two attempts on the primary, then two on the fallback
+    plan = _attempt_plan(models)
+    max_retries = len(plan)
     retry_delay = 5  # seconds
     cleaned_text = ""
 
     for attempt in range(max_retries):
         # A single fallback attempt turned any transient OpenRouter 429 or timeout
         # into a failed run - in exactly the case the fallback exists for.
-        model = models[0] if attempt < 2 else models[-1]
-        if attempt == 2 and len(models) > 1:
+        model = plan[attempt]
+        if attempt and model != plan[attempt - 1]:
             print(f"   ↩️ Switching to fallback model: {model}")
         try:
             cleaned_text = _generate(model, prompt).replace("```json", "").replace("```", "").strip()
@@ -475,6 +506,186 @@ def analyze_week(menu_data, days):
     return None
 
 
+# --- PORK LIKELIHOOD (search, then judge) ---
+# The site's "*" is evidence, not truth: students report starred dishes with no pork
+# (갈비탕, 육전, 오징어링튀김 were starred), and the star is sometimes missing
+# (unstarred 순대 has been served). So each dish gets one of three levels:
+#   "pork" - likely contains pork        -> avoid
+#   "ask"  - recipes vary / evidence thin -> ask at the counter
+#   "ok"   - likely pork-free             -> safe
+# Hard rule, enforced in code: a dish the cafeteria starred, or that the first pass
+# called pork, can come down to "ask" at most, never "ok". A web recipe describes
+# recipes in general; the star describes this kitchen.
+LEVELS = ("pork", "ask", "ok")
+# Korean words that NAME pork: a dish carrying one is pork, whatever the judge says,
+# and is shown as certain rather than "likely". Kept narrow on purpose: 등심 / 대패
+# alone can be beef, and 만두 is only usually pork, so those stay with the judge.
+PORK_WORDS = ("돼지", "제육", "삼겹", "목살", "돈코츠", "돈가스", "돈까스", "순대",
+              "베이컨", "스팸", "소시지", "소세지", "비엔나", "족발", "보쌈", "돈육")
+
+
+def _search_snippets(name):
+    """Top web results for the dish's ingredients: [(title, link, text)], [] if no key.
+
+    One basic Tavily search = 1 credit.
+    """
+    if not TAVILY_API_KEY:
+        return []
+    r = requests.post(
+        "https://api.tavily.com/search",
+        headers={"Authorization": f"Bearer {TAVILY_API_KEY}"},
+        json={"query": f"{name} 재료 레시피", "max_results": 4, "search_depth": "basic"},
+        timeout=20,
+    )
+    r.raise_for_status()
+    plain = lambda s: " ".join(html.unescape(re.sub(r"<[^>]+>", "", s or "")).split())  # noqa: E731
+    return [(plain(i.get("title")), i.get("url", ""), plain(i.get("content"))[:300])
+            for i in r.json().get("results", [])]
+
+
+def _judge_prompt(dishes):
+    lines = []
+    for i, (name, (starred, snippets)) in enumerate(dishes.items(), 1):
+        lines.append(f"{i}. {name}" + (" (marked * by the cafeteria)" if starred else ""))
+        lines += [f"   - {t}: {d}" for t, _, d in snippets] or ["   - (no search results)"]
+    return f"""
+You judge whether dishes from a cheap Korean university cafeteria contain PORK
+(pork meat, minced pork, ham, bacon, sausage, spam, pork bone broth, lard).
+
+For each dish you get its Korean name, whether the cafeteria marked it with "*"
+(their legend says "* = contains pork", but students report the mark is sometimes wrong),
+and web search snippets about the dish's ingredients.
+
+Levels:
+- "pork": the dish is normally made with pork, or it is marked and there is a plausible way pork gets in
+  (processed patty, ham, pork broth, mixed meat, ...).
+- "ask": recipes commonly differ (some with pork, some without), or the evidence is thin or conflicting.
+- "ok": the dish is normally made without any pork.
+Judge the cheap cafeteria version, not a restaurant one. Use the snippets as evidence; when they are
+off-topic, use general knowledge and lean to "ask".
+
+"why": one short plain-English sentence saying what the evidence shows. No Korean.
+
+Return ONLY JSON, keyed by the Korean name exactly as given:
+{{"<name>": {{"level": "pork|ask|ok", "why": "..."}}}}
+
+DISHES:
+{chr(10).join(lines)}
+"""
+
+
+def _correction_for(en, ko, corrections):
+    """Most specific manual correction matching the English name or the Korean one.
+
+    English alone missed: the model wrote "King Dumpling Hot Pot" (no "mandu") and
+    "Pork Kimchi Stew" (no "jjigae"). The optional "ko" key matches the counter sign.
+    """
+    en, ko = (en or "").lower(), ko or ""
+    hits = [(len(c["dish"]), c) for c in corrections if c.get("dish") and c["dish"].lower() in en]
+    hits += [(len(c["ko"]) * 3, c) for c in corrections if c.get("ko") and c["ko"] in ko]  # ~ same specificity
+    return max(hits, key=lambda h: h[0], default=(0, None))[1]
+
+
+def _final_level(starred, prior_pork, judged, correction=None):
+    """Combine the evidence. Order: judge -> manual correction -> the star/first-pass cap."""
+    level = judged if judged in LEVELS else ("pork" if starred or prior_pork else "ok")
+    if correction:
+        status = correction.get("status")
+        if status == "unsafe":
+            level = "pork"
+        elif status == "suspicious" and level == "ok":
+            level = "ask"
+        elif status == "safe":
+            level = "ok"
+        elif status == "ask":  # genuinely depends on the version, e.g. 야채만두
+            level = "ask"
+    if (starred or prior_pork) and level == "ok":
+        level = "ask"
+    return level
+
+
+def assess_pork(week, pork_items):
+    """Search each dish, judge its pork likelihood, and regroup the week by level.
+
+    Returns False when the judge was expected but failed, so the caller can withhold
+    the menu hash and retry next hour. Without TAVILY_API_KEY the judge still runs on
+    general knowledge; without any working model every dish keeps its first-pass
+    verdict (starred / first-pass-pork -> "pork").
+    """
+    pork = set(pork_items)
+    corrections = load_corrections()
+    cafes = [c for day in week.values() for c in day.get("cafeterias", [])]
+    mains = [m for c in cafes for m in c.get("meals", []) + [c.get("breakfast")]
+             if isinstance(m, dict) and m.get("verdict") not in (None, "NONE") and m.get("main_dish_ko")]
+    names = {d["ko"] for c in cafes if c.get("type") == "individual"
+             for key in ("safe_options", "ask", "avoid") for d in c.get(key, []) if d.get("ko")}
+    names |= {m["main_dish_ko"] for m in mains}
+
+    dishes = {}
+    for name in sorted(names):
+        if any(w in name for w in PORK_WORDS):
+            continue  # the name settles it: no search credit, no judge tokens
+        try:
+            snippets = _search_snippets(name.replace("*", " "))
+        except Exception as e:  # noqa: BLE001 - a dead search still leaves the judge
+            print(f"   ⚠️ Web search failed for {name}: {e}")
+            snippets = []
+        dishes[name] = (_site_marked(name, pork), snippets)
+    if not TAVILY_API_KEY:
+        print("   ⚠️ No TAVILY_API_KEY: judging dishes without web search")
+
+    judged, ok = {}, False
+    for n, model in enumerate(_attempt_plan([m for m in MODELS if _has_key(m)])):
+        if n:
+            time.sleep(5)
+        try:
+            raw = _generate(model, _judge_prompt(dishes))
+            judged = json.loads(raw[raw.find("{"): raw.rfind("}") + 1])
+            ok = isinstance(judged, dict)
+            if ok:
+                break
+        except Exception as e:  # noqa: BLE001
+            print(f"   ⚠️ Pork judge failed on {model}: {e}")
+    if not ok:
+        judged = {}
+        print("   ❌ Pork judge failed on every model: keeping first-pass verdicts")
+
+    def verdict_for(name, en, prior_pork):
+        j = judged.get(name) if isinstance(judged.get(name), dict) else {}
+        starred = dishes.get(name, (False, []))[0]
+        if any(w in (name or "") for w in PORK_WORDS):
+            return "pork", "The name itself says pork.", [], True
+        level = _final_level(starred, prior_pork, j.get("level"), _correction_for(en, name, corrections))
+        why = str(j.get("why") or "")
+        if starred and level != "pork":
+            why += " The cafeteria marks it * (pork); ask to be sure."
+        elif j.get("level") == "ok" and level != "ok":
+            why += " Our name check or a manual correction flags it; ask to be sure."
+        return level, why.strip(), [link for _, link, _ in dishes.get(name, (False, []))[1][:2] if link], False
+
+    for c in cafes:
+        if c.get("type") == "individual":
+            groups = {lvl: [] for lvl in LEVELS}
+            for key in ("safe_options", "ask", "avoid"):
+                for d in c.get(key, []):
+                    d["level"], d["why"], d["sources"], d["certain"] = verdict_for(
+                        d.get("ko"), d.get("en"), key != "safe_options")
+                    groups[d["level"]].append(d)
+            c["safe_options"], c["ask"], c["avoid"] = groups["ok"], groups["ask"], groups["pork"]
+    for m in mains:
+        level, m["main_why"], m["main_sources"], m["main_certain"] = verdict_for(
+            m["main_dish_ko"], m.get("main_dish"), m.get("verdict") in ("NOT WORTH", "ASK"))
+        m["main_level"] = level
+        if level == "pork":
+            m["verdict"] = "NOT WORTH"
+        elif level == "ask":
+            m["verdict"] = "ASK"
+            main = str(m.get("main_dish") or "").lower()
+            m["skip_items"] = [x for x in m.get("skip_items", []) if str(x).lower() != main]
+        # "ok" keeps SAFE / WORTH IT: the first pass judged the sides, the judge only the main
+    return ok
+
+
 if __name__ == "__main__":
     # Self-check for the two bits of real parsing logic: `python scripts/halal_lib.py`
     sample = """월(08.31) | 화(09.01) | 수(09.02)
@@ -511,6 +722,64 @@ if __name__ == "__main__":
     assert [d["en"] for d in cafe["avoid"]] == ["Tonkotsu Ramen"], cafe["avoid"]
     assert _coerce_day_result("Monday", {})["cafeterias"] == [], "missing cafeterias must default"
 
+    # Combo / set-meal names hold the marked item inside them: still caught
+    day = _coerce_day_result("Thursday", {"cafeterias": [
+        {"name": "A La Carte", "type": "individual",
+         "breakfast": {"verdict": "SAFE", "main_dish": "Spam Tofu", "main_dish_ko": "*스팸두부조림"},
+         "safe_options": [{"en": "Udon & Hotbar", "ko": "치킨크림스튜우동*핫바"},
+                          {"en": "Pork Shank Set", "ko": "일품정식(*돈사태찜)"},
+                          {"en": "Udon", "ko": "우동"}]},
+        {"name": "Set Meal", "type": "package",
+         "meals": [{"verdict": "SAFE", "main_dish": "Pork Soup", "main_dish_ko": "*돼지국밥&다대기"}]},
+    ]}, ["핫바", "돈사태찜", "스팸두부조림", "돼지국밥&다대기"])
+    alc, setm = day["cafeterias"]
+    assert [d["en"] for d in alc["safe_options"]] == ["Udon"], alc["safe_options"]
+    assert all(d["site_marked"] for d in alc["avoid"]) and len(alc["avoid"]) == 2, alc["avoid"]
+    assert alc["breakfast"]["verdict"] == "NOT WORTH" and alc["breakfast"]["site_marked"]
+    assert setm["meals"][0]["verdict"] == "NOT WORTH", setm["meals"][0]
+    assert setm["meals"][0]["main_dish_ko"] == "돼지국밥&다대기"
+
+    # Pork judge: the star caps at "ask", search can't clear it to "ok"
+    real_generate, real_keys = _generate, (GEMINI_API_KEY, OPENROUTER_API_KEY)
+    real_tavily = TAVILY_API_KEY
+    def _judge(model, prompt):
+        return json.dumps({"지지고st덮밥": {"level": "ok", "why": "Usually chicken."},
+                           "갈비탕": {"level": "pork", "why": "Pork ribs here."},
+                           "깐풍치킨덮밥": {"level": "ok", "why": "Chicken."},
+                           "라면류": {"level": "ok", "why": "Instant noodles."},
+                           "불고기": {"level": "ok", "why": "Beef."}})
+    globals().update(_generate=_judge, GEMINI_API_KEY="k", TAVILY_API_KEY=None)
+    try:
+        assert _correction_for("King Dumpling Hot Pot", "왕만두전골", load_corrections())["dish"] == "wang mandu"
+        assert _correction_for("Beef Bulgogi", "소불고기", load_corrections())["status"] == "safe", "소 = beef"
+        cs = load_corrections()
+        assert _final_level(False, False, "pork", _correction_for("Veg Dumplings", "야채만두", cs)) == "ask"
+        assert _final_level(False, False, "ok", _correction_for("King Dumpling Hot Pot", "왕만두전골", cs)) == "pork"
+        assert _correction_for("Perilla White Bulgogi", "들깨백불고기", load_corrections())["status"] == "suspicious"
+        week = {"Thursday": {"cafeterias": [
+            {"name": "A La Carte", "type": "individual",
+             "breakfast": {"verdict": "NOT WORTH", "main_dish": "Galbitang", "main_dish_ko": "갈비탕"},
+             "safe_options": [{"en": "Kkanpung Chicken Rice Bowl", "ko": "깐풍치킨덮밥"}],
+             "avoid": [{"en": "Jijigo-style Rice Bowl", "ko": "지지고st덮밥", "site_marked": True},
+                       {"en": "Ramen Varieties", "ko": "라면류"},
+                       {"en": "Bulgogi Bowl", "ko": "왕불고기덮밥"},  # judge silent -> stays pork
+                       {"en": "Spicy Pork Bowl", "ko": "제육덮밥"}],
+             "ask": []},
+            {"name": "Set Meal", "type": "package",
+             "meals": [{"verdict": "SAFE", "main_dish": "Bulgogi", "main_dish_ko": "불고기"}]}]}}
+        assert assess_pork(week, ["지지고st덮밥", "갈비탕"]) is True
+    finally:
+        globals().update(_generate=real_generate, GEMINI_API_KEY=real_keys[0], TAVILY_API_KEY=real_tavily)
+    alc, setm = week["Thursday"]["cafeterias"]
+    lv = lambda key: {d["ko"]: d["level"] for d in alc[key]}  # noqa: E731
+    assert lv("safe_options") == {"깐풍치킨덮밥": "ok"}, alc["safe_options"]
+    assert lv("ask") == {"지지고st덮밥": "ask"}, "starred + judge ok -> ask, never ok"
+    assert lv("avoid") == {"라면류": "pork", "왕불고기덮밥": "pork", "제육덮밥": "pork"}, "'ramen' correction (unsafe) beats the judge"
+    assert [d["certain"] for d in alc["avoid"] if d["ko"] == "제육덮밥"] == [True], "a pork word in the name is certain"
+    assert alc["breakfast"]["verdict"] == "NOT WORTH" and alc["breakfast"]["main_level"] == "pork"
+    assert setm["meals"][0]["verdict"] == "ASK", "'bulgogi' correction is suspicious -> ask"
+    assert _final_level(False, False, None) == "ok" and _final_level(True, False, None) == "pork"
+
     # Retry order: primary twice, then fallback twice (the fallback used to get one shot)
     import time as _time
     tried, real_generate, real_sleep = [], _generate, _time.sleep
@@ -527,7 +796,7 @@ if __name__ == "__main__":
     finally:
         globals().update(_generate=real_generate, GEMINI_API_KEY=real_keys[0], OPENROUTER_API_KEY=real_keys[1])
         _time.sleep = real_sleep
-    assert tried == [MODELS[0], MODELS[0], MODELS[-1], MODELS[-1]], tried
+    assert tried == [m for m in MODELS for _ in range(ATTEMPTS_PER_MODEL)], tried
 
     # ASCII-only output so this runs on a bare Windows console (no PYTHONIOENCODING).
     print(f"halal_lib self-check OK ({len(pork)} pork items, {len(dates)} dates)")

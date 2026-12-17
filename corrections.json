@@ -2,6 +2,7 @@
     "corrections": [
         {
             "dish": "curry rice",
+            "ko": "카레라이스",
             "cafeteria": "all",
             "status": "unsafe",
             "reason": "Korean curry often contains pork pieces or pork broth",
@@ -10,6 +11,7 @@
         },
         {
             "dish": "curry",
+            "ko": "카레",
             "cafeteria": "all",
             "status": "unsafe",
             "reason": "Korean curry often contains pork",
@@ -18,6 +20,7 @@
         },
         {
             "dish": "ramen",
+            "ko": "라면",
             "cafeteria": "all",
             "status": "unsafe",
             "reason": "Korean ramen uses pork bone broth (tonkotsu)",
@@ -26,6 +29,7 @@
         },
         {
             "dish": "jjigae",
+            "ko": "찌개",
             "cafeteria": "all",
             "status": "suspicious",
             "reason": "Korean stews often contain minced pork",
@@ -34,6 +38,7 @@
         },
         {
             "dish": "kimchi jjigae",
+            "ko": "김치찌개",
             "cafeteria": "all",
             "status": "unsafe",
             "reason": "Kimchi stew traditionally made with pork",
@@ -42,6 +47,7 @@
         },
         {
             "dish": "sundubu",
+            "ko": "순두부",
             "cafeteria": "all",
             "status": "unsafe",
             "reason": "Soft tofu stew typically contains minced pork",
@@ -50,6 +56,7 @@
         },
         {
             "dish": "mandu",
+            "ko": "만두",
             "cafeteria": "all",
             "status": "unsafe",
             "reason": "Korean dumplings almost always contain ground pork",
@@ -58,6 +65,7 @@
         },
         {
             "dish": "wang mandu",
+            "ko": "왕만두",
             "cafeteria": "all",
             "status": "unsafe",
             "reason": "King dumplings contain pork filling",
@@ -66,6 +74,7 @@
         },
         {
             "dish": "gyoza",
+            "ko": "교자",
             "cafeteria": "all",
             "status": "unsafe",
             "reason": "Japanese dumplings contain pork",
@@ -74,6 +83,7 @@
         },
         {
             "dish": "jjamppong",
+            "ko": "짬뽕",
             "cafeteria": "all",
             "status": "suspicious",
             "reason": "Spicy seafood noodle soup may use pork broth",
@@ -82,6 +92,7 @@
         },
         {
             "dish": "japchae",
+            "ko": "잡채",
             "cafeteria": "all",
             "status": "suspicious",
             "reason": "Glass noodles may be stir-fried with pork",
@@ -90,6 +101,7 @@
         },
         {
             "dish": "bulgogi",
+            "ko": "불고기",
             "cafeteria": "all",
             "status": "suspicious",
             "reason": "In cafeterias, bulgogi may be mixed with pork to reduce costs. Hotels/expensive places use pure beef, but cheap cafeterias often mix. Always verify before eating.",
@@ -98,11 +110,57 @@
         },
         {
             "dish": "ttukbaegi bulgogi",
+            "ko": "뚝배기불고기",
             "cafeteria": "all",
             "status": "safe",
             "reason": "Ttukbaegi Bulgogi (hot pot bulgogi) is specifically made with pure beef",
             "added_by": "user_feedback",
             "date": "2026-03-13"
+        },
+        {
+            "dish": "beef bulgogi",
+            "ko": "소불고기",
+            "cafeteria": "all",
+            "status": "safe",
+            "reason": "소 = beef: 소불고기 is named as beef bulgogi",
+            "added_by": "admin",
+            "date": "2026-12-17"
+        },
+        {
+            "dish": "hotbar",
+            "ko": "핫바",
+            "cafeteria": "all",
+            "status": "safe",
+            "reason": "핫바 is usually a fish cake (어묵) bar; sausage versions exist, so a starred one still shows as ask",
+            "added_by": "admin",
+            "date": "2026-12-17"
+        },
+        {
+            "dish": "vegetable mandu",
+            "ko": "야채만두",
+            "cafeteria": "all",
+            "status": "ask",
+            "reason": "Plain mandu is usually pork; vegetable mandu can be pork-free, but many still mix in some pork. Ask.",
+            "added_by": "admin",
+            "date": "2026-12-17"
+        },
+        {
+            "dish": "duck",
+            "ko": "훈제오리",
+            "cafeteria": "all",
+            "status": "safe",
+            "reason": "Duck is not pork (bare 오리 is not used as a key: it also matches 오리지널)",
+            "added_by": "admin",
+            "date": "2026-12-17"
+        },
+        {
+            "dish": "duck bulgogi",
+            "ko": "오리불고기",
+            "cafeteria": "all",
+            "status": "safe",
+            "reason": "Duck is not pork (bare 오리 is not used as a key: it also matches 오리지널)",
+            "added_by": "admin",
+            "date": "2026-12-17"
         }
     ],
     "notes": [

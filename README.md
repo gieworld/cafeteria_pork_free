@@ -23,10 +23,12 @@ A "SERVING NOW" box on today's tab shows what is open right now.
 1. **Windows Task Scheduler** on the maintainer's PC runs `update_menu.bat` every hour from 08:00 to 12:00. The kumoh.ac.kr site posts each new week at no fixed hour, so one early run can miss it.
 2. `scripts/gen_menu.py` scrapes the three pages. **If the menu hasn't changed, it stops there** — no AI call. A week the AI answered only partly is saved but not marked done, so the next hourly run tries again.
 3. If it has changed, it makes one AI call for the whole week:
-   - **Primary:** `gemini-3.8-flash` (Google) — 2 attempts
-   - **Fallback:** `nvidia/nemotron-3-super-120b-a12b:free` (OpenRouter) — 2 attempts. A different company on purpose: Gemini's "high demand" 503s hit all Gemini models at once.
-4. The result is checked in code before it is saved. Dishes the cafeteria itself marks with `*` (돈육 포함) are always moved out of the safe lists, whatever the AI said. `corrections.json` holds manual overrides.
-5. `data/menu_data.json` is committed and pushed, and GitHub Pages publishes `index.html`.
+   - `gemini-4-hydrogen`, then `gemini-3.8-flash`, then `gemini-3.6-flash` — 2 attempts each (`MODELS` in `scripts/halal_lib.py`).
+   - The old OpenRouter fallback (`nemotron-3-super:free`) left the free tier in Dec 2026. Gemini's "high demand" 503s can hit every Gemini model at once, so a tested OpenRouter `:free` model at the end of `MODELS` is still worth adding.
+   - Free Gemini tier: about 5 requests/minute and 20/day **per model**. An unchanged menu makes no AI call; a changed one makes two (the week, then the pork check).
+4. The result is checked in code before it is saved. Dishes the cafeteria itself marks with `*` (돈육 포함) are moved out of the safe lists, whatever the AI said.
+5. **Pork check per dish:** every orderable dish and every Set Meal / breakfast main dish is searched on the web with Tavily (`TAVILY_API_KEY`, optional, free 1,000 searches/month), then one AI call grades it `pork` / `ask` / `ok` with a one-line reason. Code then applies the hard rules: a name that says pork (돼지, 제육, 삼겹, 돈가스, 순대, ...) is certain pork and skips the search; `corrections.json` overrides the AI (`status`: `unsafe` = pork, `suspicious` = never safe, `ask` = always ask, `safe` = pork-free; matched on the English name or the optional `ko` Korean name, most specific wins); and a dish the cafeteria starred (or the first pass called pork) never comes down further than `ask` — the `*` is sometimes wrong, but a web recipe can't prove this kitchen's version is pork-free. The dashboard shows SAFE OPTIONS / ASK AT COUNTER / CONTAINS PORK (judged-only ones tagged LIKELY), and a Set Meal whose main is `ask` gets verdict `ASK`.
+6. `data/menu_data.json` is committed and pushed, and GitHub Pages publishes `index.html`.
 
 Output of scheduled runs goes to `update.log`. Note that the batch file pushes **every** local commit on `main`, so anything committed locally goes live on the next run.
 
@@ -41,7 +43,9 @@ Output of scheduled runs goes to `update.log`. Note that the batch file pushes *
    - `GEMINI_API_KEY` — https://aistudio.google.com/app/apikey
    - `OPENROUTER_API_KEY` — https://openrouter.ai/keys. Free models may also need *free-model providers* allowed at https://openrouter.ai/settings/privacy, or calls fail with "No endpoints found matching your data policy".
 
-   Either key alone works; models without a key are skipped.
+   - `TAVILY_API_KEY` (optional) — https://app.tavily.com. Without it the pork check runs on the AI's general knowledge only.
+
+   Either AI key alone works; models without a key are skipped.
 3. Right-click `setup_auto_update.bat` → **Run as administrator** → choose **1**.
 
 The task only runs while you are logged in to Windows. To update by hand, run `update_menu.bat`.

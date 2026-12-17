@@ -120,6 +120,10 @@ def main():
         print("\n❌ AI analysis failed. Keeping existing menu_data.json untouched.")
         sys.exit(1)
 
+    # 3c. Second pass: search each dish and grade it pork / ask / ok
+    print("\n🔎 Checking each dish's pork likelihood (web search + AI judge)...")
+    judged = halal_lib.assess_pork(analysis, halal_lib.extract_pork_items(full_menu))
+
     week_data = {}
     success_count = 0
     for day in days:
@@ -141,7 +145,8 @@ def main():
         # Only a complete week earns the hash. A partial one is still saved (better
         # than last week's data), but without the hash the next hourly run retries
         # instead of skipping and leaving placeholder days up until the menu changes.
-        "menu_hash": menu_hash if success_count == len(days) else None,
+        # Same for a week the pork judge never graded: it would stay ungraded all week.
+        "menu_hash": menu_hash if success_count == len(days) and judged else None,
         # Earliest date we parsed, not specifically Monday's: a week whose 월 column
         # is missing still knows when it starts.
         "week_start": min(menu_dates.values()) if menu_dates else None,

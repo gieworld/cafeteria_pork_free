@@ -29,7 +29,14 @@
                 "Charcoal grilled vienna sausage stir-fry"
               ],
               "reason": "Main dish Perilla Seed White Bulgogi is site-marked with an asterisk containing pork, along with the soup and sausage.",
-              "site_marked": true
+              "site_marked": true,
+              "main_why": "Snippets include both beef and pork bulgogi, and cheap cafeteria bulgogi marked for pork commonly uses pork.",
+              "main_sources": [
+                "https://universe140322053106.tistory.com/21",
+                "https://www.10000recipe.com/recipe/6842620"
+              ],
+              "main_level": "pork",
+              "main_certain": false
             }
           ],
           "fixed_menu": false
@@ -40,11 +47,19 @@
           "breakfast": {
             "price": "1000 won",
             "selling_time": "08:00~10:00",
-            "verdict": "NOT WORTH",
+            "verdict": "ASK",
             "main_dish": "Market Hangover Soup",
             "main_dish_ko": "장터국밥",
             "reason": "Market Hangover Soup, whole shrimp cutlet, and bacon potato stir-fry contain pork.",
-            "site_marked": true
+            "site_marked": true,
+            "main_why": "On-topic recipes use beef and vegetables without pork, conflicting with the cafeteria's pork mark. The cafeteria marks it * (pork); ask to be sure.",
+            "main_sources": [
+              "https://m.blog.naver.com/dasomammy/224025325931",
+              "https://m.blog.naver.com/PostView.naver?blogId=keum9261&logNo=223534903573"
+            ],
+            "main_level": "ask",
+            "skip_items": [],
+            "main_certain": false
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -53,15 +68,28 @@
             {
               "en": "Spicy Blood Sausage Hangover Soup",
               "ko": "얼큰순대해장국",
-              "site_marked": true
-            },
+              "site_marked": true,
+              "level": "pork",
+              "why": "The name itself says pork.",
+              "sources": [],
+              "certain": true
+            }
+          ],
+          "fixed_menu": false,
+          "ask": [
             {
               "en": "Chicken Cream Stew Udon & Hotbar",
               "ko": "치킨크림스튜우동*핫바",
-              "site_marked": true
+              "site_marked": true,
+              "level": "ask",
+              "why": "Hotbar is usually a fish cake bar, but sausage versions exist. The cafeteria marks it * (pork); ask to be sure.",
+              "sources": [
+                "https://ko.wikipedia.org/wiki/%ED%95%AB%EB%B0%94",
+                "https://www.10000recipe.com/recipe/6906583"
+              ],
+              "certain": false
             }
-          ],
-          "fixed_menu": false
+          ]
         },
         {
           "name": "Snack Bar",
@@ -72,27 +100,54 @@
             {
               "en": "Cup Tteokbokki",
               "ko": "컵떡볶이",
-              "site_marked": false
+              "site_marked": false,
+              "level": "ok",
+              "why": "Snippets list rice cakes, fishcake, chili paste, sugar, and seasoning with no pork ingredients.",
+              "sources": [
+                "https://www.threads.com/@iosono_kanana/post/DXOotcHAcMW/video-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EC%98%A4%EB%9E%9C%EB%A7%8C%EC%9D%B4%EC%A3%A0-%ED%95%99%EA%B5%90-%EC%95%9E%EC%97%90%EC%84%9C-%EC%82%AC%EB%A8%B9%EB%8D%98%EA%B7%B8-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EB%A7%9B%EC%9D%B4%EC%97%90%EC%9A%94%EC%A0%80%EB%8A%94-84%EB%85%84%EC%83%9D%EC%9D%B4%EB%9D%BC-100%EC%9B%90-%EC%A3%BC%EA%B3%A0-%EB%A8%B9%EC%97%88%EB%8A%94%EB%8D%B0%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EC%96%BC%EB%A7%88%EC%97%90-%EB%93%9C%EC%85%A8%EC%96%B4%EC%9A%94%EC%9D%B4%EA%B1%B0-%EA%B0%80%EA%B2%A9-%EC%96%98%EA%B8%B0%ED%95%98%EB%A9%B4%EB%82%98%EC%9D%B4-",
+                "https://www.instagram.com/popular/%E1%84%8F%E1%85%A5%E1%86%B8-%E1%84%84%E1%85%A5%E1%86%A8%E1%84%87%E1%85%A9%E1%86%A9%E1%84%8B%E1%85%B5"
+              ],
+              "certain": false
             }
           ],
           "avoid": [
             {
               "en": "Ramen Varieties",
               "ko": "라면류",
-              "site_marked": false
+              "site_marked": false,
+              "level": "pork",
+              "why": "Snippets only show basic ramyeon recipes, while commercial soup bases and toppings can sometimes include pork.",
+              "sources": [
+                "https://www.youtube.com/watch?v=6IfHvpcVEII",
+                "https://food.yorida.com/entry/집에서도-맛집처럼-기본-라면-레시피-완벽-정리"
+              ],
+              "certain": false
             },
             {
               "en": "Pork Cutlet Varieties",
               "ko": "돈가스류",
-              "site_marked": true
-            },
+              "site_marked": true,
+              "level": "pork",
+              "why": "The name itself says pork.",
+              "sources": [],
+              "certain": true
+            }
+          ],
+          "fixed_menu": true,
+          "ask": [
             {
               "en": "Fried Skewer",
               "ko": "후라이드꼬치",
-              "site_marked": true
+              "site_marked": true,
+              "level": "ask",
+              "why": "Snippets conflict between fried chicken skewers and skewer dishes containing ham, while the cafeteria marked it for pork. The cafeteria marks it * (pork); ask to be sure.",
+              "sources": [
+                "https://cafe.daum.net/subdued20club/WI6v/7163",
+                "https://cookpick.kr/kkochigui-recipe"
+              ],
+              "certain": false
             }
-          ],
-          "fixed_menu": true
+          ]
         }
       ],
       "date": "2026-12-14"
@@ -108,7 +163,7 @@
               "time": "Lunch",
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
-              "verdict": "NOT WORTH",
+              "verdict": "ASK",
               "main_dish": "Braised Pollock and Radish",
               "main_dish_ko": "동태무조림",
               "safe_items": [
@@ -119,11 +174,17 @@
               ],
               "skip_items": [
                 "Pork red pepper paste stew",
-                "Braised pollock and radish",
                 "Curry croquette"
               ],
               "reason": "Braised Pollock and Radish is site-marked as containing pork, and the stew contains pork.",
-              "site_marked": true
+              "site_marked": true,
+              "main_why": "All recipes show pollock braised with radish in an anchovy-kelp soy sauce without any pork despite the mark. The cafeteria marks it * (pork); ask to be sure.",
+              "main_sources": [
+                "https://wtable.co.kr/recipes/JcbpU86SDaPVUCwuet9QsTCq",
+                "https://www.youtube.com/watch?v=RLCp-WO7SL0"
+              ],
+              "main_level": "ask",
+              "main_certain": false
             }
           ],
           "fixed_menu": false
@@ -138,7 +199,14 @@
             "main_dish": "Bean Sprout Bulgogi Bibimbap",
             "main_dish_ko": "콩나물불고기비빔밥",
             "reason": "Main dish Bean Sprout Bulgogi Bibimbap is site-marked with an asterisk containing pork.",
-            "site_marked": true
+            "site_marked": true,
+            "main_why": "One snippet notes adding thinly sliced pork belly, and cheap cafeteria bean-sprout bulgogi marked for pork typically uses pork.",
+            "main_sources": [
+              "https://www.82cook.com/entiz/read.php?bn=10&num=1735737",
+              "https://www.youtube.com/watch?v=WcUaglt8SZg"
+            ],
+            "main_level": "pork",
+            "main_certain": false
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -146,17 +214,29 @@
             {
               "en": "Kkanpung Chicken Rice Bowl",
               "ko": "깐풍치킨덮밥",
-              "site_marked": false
+              "site_marked": false,
+              "level": "ok",
+              "why": "Snippets show fried chicken in a soy-vinegar chili sauce over rice with no pork ingredients.",
+              "sources": [
+                "https://www.instagram.com/p/DYb0DIgzspW",
+                "https://m.blog.naver.com/narawh/222617960503"
+              ],
+              "certain": false
             }
           ],
           "avoid": [
             {
               "en": "Tonkotsu Ramen",
               "ko": "돈코츠라멘",
-              "site_marked": true
+              "site_marked": true,
+              "level": "pork",
+              "why": "The name itself says pork.",
+              "sources": [],
+              "certain": true
             }
           ],
-          "fixed_menu": false
+          "fixed_menu": false,
+          "ask": []
         },
         {
           "name": "Snack Bar",
@@ -167,27 +247,54 @@
             {
               "en": "Cup Tteokbokki",
               "ko": "컵떡볶이",
-              "site_marked": false
+              "site_marked": false,
+              "level": "ok",
+              "why": "Snippets list rice cakes, fishcake, chili paste, sugar, and seasoning with no pork ingredients.",
+              "sources": [
+                "https://www.threads.com/@iosono_kanana/post/DXOotcHAcMW/video-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EC%98%A4%EB%9E%9C%EB%A7%8C%EC%9D%B4%EC%A3%A0-%ED%95%99%EA%B5%90-%EC%95%9E%EC%97%90%EC%84%9C-%EC%82%AC%EB%A8%B9%EB%8D%98%EA%B7%B8-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EB%A7%9B%EC%9D%B4%EC%97%90%EC%9A%94%EC%A0%80%EB%8A%94-84%EB%85%84%EC%83%9D%EC%9D%B4%EB%9D%BC-100%EC%9B%90-%EC%A3%BC%EA%B3%A0-%EB%A8%B9%EC%97%88%EB%8A%94%EB%8D%B0%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EC%96%BC%EB%A7%88%EC%97%90-%EB%93%9C%EC%85%A8%EC%96%B4%EC%9A%94%EC%9D%B4%EA%B1%B0-%EA%B0%80%EA%B2%A9-%EC%96%98%EA%B8%B0%ED%95%98%EB%A9%B4%EB%82%98%EC%9D%B4-",
+                "https://www.instagram.com/popular/%E1%84%8F%E1%85%A5%E1%86%B8-%E1%84%84%E1%85%A5%E1%86%A8%E1%84%87%E1%85%A9%E1%86%A9%E1%84%8B%E1%85%B5"
+              ],
+              "certain": false
             }
           ],
           "avoid": [
             {
               "en": "Ramen Varieties",
               "ko": "라면류",
-              "site_marked": false
+              "site_marked": false,
+              "level": "pork",
+              "why": "Snippets only show basic ramyeon recipes, while commercial soup bases and toppings can sometimes include pork.",
+              "sources": [
+                "https://www.youtube.com/watch?v=6IfHvpcVEII",
+                "https://food.yorida.com/entry/집에서도-맛집처럼-기본-라면-레시피-완벽-정리"
+              ],
+              "certain": false
             },
             {
               "en": "Pork Cutlet Varieties",
               "ko": "돈가스류",
-              "site_marked": true
-            },
+              "site_marked": true,
+              "level": "pork",
+              "why": "The name itself says pork.",
+              "sources": [],
+              "certain": true
+            }
+          ],
+          "fixed_menu": true,
+          "ask": [
             {
               "en": "Fried Skewer",
               "ko": "후라이드꼬치",
-              "site_marked": true
+              "site_marked": true,
+              "level": "ask",
+              "why": "Snippets conflict between fried chicken skewers and skewer dishes containing ham, while the cafeteria marked it for pork. The cafeteria marks it * (pork); ask to be sure.",
+              "sources": [
+                "https://cafe.daum.net/subdued20club/WI6v/7163",
+                "https://cookpick.kr/kkochigui-recipe"
+              ],
+              "certain": false
             }
-          ],
-          "fixed_menu": true
+          ]
         }
       ],
       "date": "2026-12-15"
@@ -217,7 +324,14 @@
               ],
               "skip_items": [],
               "reason": "All items are free of pork; beef bulgogi is explicitly beef and chicken yuringi is chicken.",
-              "site_marked": false
+              "site_marked": false,
+              "main_why": "All recipes consistently use marinated beef with soy sauce and aromatics without any pork.",
+              "main_sources": [
+                "https://www.instagram.com/reel/DHTVhNqJ_rq",
+                "https://www.wikifoodie.co.kr/news/articleView.html?idxno=8984"
+              ],
+              "main_level": "ok",
+              "main_certain": false
             }
           ],
           "fixed_menu": false
@@ -228,11 +342,19 @@
           "breakfast": {
             "price": "1000 won",
             "selling_time": "08:00~10:00",
-            "verdict": "NOT WORTH",
+            "verdict": "ASK",
             "main_dish": "Galbitang",
             "main_dish_ko": "갈비탕",
             "reason": "Galbitang, spam braised tofu, and fried squid rings are site-marked with asterisks as containing pork.",
-            "site_marked": true
+            "site_marked": true,
+            "main_why": "All recipe snippets use beef short ribs without pork, which conflicts with the cafeteria's pork mark. The cafeteria marks it * (pork); ask to be sure.",
+            "main_sources": [
+              "https://www.instagram.com/reel/DIbO1hhpXtb",
+              "https://terms.naver.com/entry.naver?docId=5695807&categoryId=63045&cid=42701"
+            ],
+            "main_level": "ask",
+            "skip_items": [],
+            "main_certain": false
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -241,15 +363,24 @@
             {
               "en": "Thin Pork Belly Rice Bowl",
               "ko": "대패삼겹덮밥",
-              "site_marked": true
+              "site_marked": true,
+              "level": "pork",
+              "why": "The name itself says pork.",
+              "sources": [],
+              "certain": true
             },
             {
               "en": "Pork Kimchi Stew",
               "ko": "돼지김치찌개",
-              "site_marked": true
+              "site_marked": true,
+              "level": "pork",
+              "why": "The name itself says pork.",
+              "sources": [],
+              "certain": true
             }
           ],
-          "fixed_menu": false
+          "fixed_menu": false,
+          "ask": []
         },
         {
           "name": "Snack Bar",
@@ -260,27 +391,54 @@
             {
               "en": "Cup Tteokbokki",
               "ko": "컵떡볶이",
-              "site_marked": false
+              "site_marked": false,
+              "level": "ok",
+              "why": "Snippets list rice cakes, fishcake, chili paste, sugar, and seasoning with no pork ingredients.",
+              "sources": [
+                "https://www.threads.com/@iosono_kanana/post/DXOotcHAcMW/video-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EC%98%A4%EB%9E%9C%EB%A7%8C%EC%9D%B4%EC%A3%A0-%ED%95%99%EA%B5%90-%EC%95%9E%EC%97%90%EC%84%9C-%EC%82%AC%EB%A8%B9%EB%8D%98%EA%B7%B8-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EB%A7%9B%EC%9D%B4%EC%97%90%EC%9A%94%EC%A0%80%EB%8A%94-84%EB%85%84%EC%83%9D%EC%9D%B4%EB%9D%BC-100%EC%9B%90-%EC%A3%BC%EA%B3%A0-%EB%A8%B9%EC%97%88%EB%8A%94%EB%8D%B0%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EC%96%BC%EB%A7%88%EC%97%90-%EB%93%9C%EC%85%A8%EC%96%B4%EC%9A%94%EC%9D%B4%EA%B1%B0-%EA%B0%80%EA%B2%A9-%EC%96%98%EA%B8%B0%ED%95%98%EB%A9%B4%EB%82%98%EC%9D%B4-",
+                "https://www.instagram.com/popular/%E1%84%8F%E1%85%A5%E1%86%B8-%E1%84%84%E1%85%A5%E1%86%A8%E1%84%87%E1%85%A9%E1%86%A9%E1%84%8B%E1%85%B5"
+              ],
+              "certain": false
             }
           ],
           "avoid": [
             {
               "en": "Ramen Varieties",
               "ko": "라면류",
-              "site_marked": false
+              "site_marked": false,
+              "level": "pork",
+              "why": "Snippets only show basic ramyeon recipes, while commercial soup bases and toppings can sometimes include pork.",
+              "sources": [
+                "https://www.youtube.com/watch?v=6IfHvpcVEII",
+                "https://food.yorida.com/entry/집에서도-맛집처럼-기본-라면-레시피-완벽-정리"
+              ],
+              "certain": false
             },
             {
               "en": "Pork Cutlet Varieties",
               "ko": "돈가스류",
-              "site_marked": true
-            },
+              "site_marked": true,
+              "level": "pork",
+              "why": "The name itself says pork.",
+              "sources": [],
+              "certain": true
+            }
+          ],
+          "fixed_menu": true,
+          "ask": [
             {
               "en": "Fried Skewer",
               "ko": "후라이드꼬치",
-              "site_marked": true
+              "site_marked": true,
+              "level": "ask",
+              "why": "Snippets conflict between fried chicken skewers and skewer dishes containing ham, while the cafeteria marked it for pork. The cafeteria marks it * (pork); ask to be sure.",
+              "sources": [
+                "https://cafe.daum.net/subdued20club/WI6v/7163",
+                "https://cookpick.kr/kkochigui-recipe"
+              ],
+              "certain": false
             }
-          ],
-          "fixed_menu": true
+          ]
         }
       ],
       "date": "2026-12-16"
@@ -311,7 +469,11 @@
                 "Pepper & onion with ssamjang"
               ],
               "reason": "Main dish Pork Soup contains pork, as does the blood sausage.",
-              "site_marked": true
+              "site_marked": true,
+              "main_why": "The name itself says pork.",
+              "main_sources": [],
+              "main_level": "pork",
+              "main_certain": true
             }
           ],
           "fixed_menu": false
@@ -326,7 +488,11 @@
             "main_dish": "Black Pork Sirloin Cutlet",
             "main_dish_ko": "블랙등심돈까스",
             "reason": "Black pork sirloin cutlet and fish cake tteokbokki are site-marked with asterisks as containing pork.",
-            "site_marked": true
+            "site_marked": true,
+            "main_why": "The name itself says pork.",
+            "main_sources": [],
+            "main_level": "pork",
+            "main_certain": true
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -335,15 +501,31 @@
             {
               "en": "Soybean Paste Stew & Mini Bibimbap",
               "ko": "된장찌개*미니비빔밥",
-              "site_marked": true
-            },
+              "site_marked": true,
+              "level": "pork",
+              "why": "One snippet includes pork-stirred chili paste in the bibimbap, making pork plausible alongside the cafeteria mark.",
+              "sources": [
+                "https://www.10000recipe.com/recipe/133595",
+                "https://nyanyai.tistory.com/entry/%EA%B1%B4%EA%B0%95%ED%95%9C-%EC%9A%94%EB%A6%AC-%EB%90%9C%EC%9E%A5%EC%B0%8C%EA%B0%9C-%EB%B9%84%EB%B9%94%EB%B0%A5-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%B4%88%EC%9E%A5%EC%97%86%EC%9D%B4-%EC%A7%AD%EC%9E%98%ED%95%9C-%EB%B9%84%EB%B9%94%EB%A7%8C-%EB%A7%8C%EB%93%9C%EB%8A%94-%EB%B2%95"
+              ],
+              "certain": false
+            }
+          ],
+          "fixed_menu": false,
+          "ask": [
             {
               "en": "Jjigigo-style Rice Bowl",
               "ko": "지지고st덮밥",
-              "site_marked": true
+              "site_marked": true,
+              "level": "ask",
+              "why": "The search snippets are off-topic, and this style of cafeteria rice bowl can vary between pork, ham, chicken, or seafood. The cafeteria marks it * (pork); ask to be sure.",
+              "sources": [
+                "https://www.youtube.com/watch?v=h7q_jyCwtTg",
+                "https://m.health.chosun.com/mildang365/html/news/20260305175140.html"
+              ],
+              "certain": false
             }
-          ],
-          "fixed_menu": false
+          ]
         },
         {
           "name": "Snack Bar",
@@ -354,27 +536,54 @@
             {
               "en": "Cup Tteokbokki",
               "ko": "컵떡볶이",
-              "site_marked": false
+              "site_marked": false,
+              "level": "ok",
+              "why": "Snippets list rice cakes, fishcake, chili paste, sugar, and seasoning with no pork ingredients.",
+              "sources": [
+                "https://www.threads.com/@iosono_kanana/post/DXOotcHAcMW/video-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EC%98%A4%EB%9E%9C%EB%A7%8C%EC%9D%B4%EC%A3%A0-%ED%95%99%EA%B5%90-%EC%95%9E%EC%97%90%EC%84%9C-%EC%82%AC%EB%A8%B9%EB%8D%98%EA%B7%B8-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EB%A7%9B%EC%9D%B4%EC%97%90%EC%9A%94%EC%A0%80%EB%8A%94-84%EB%85%84%EC%83%9D%EC%9D%B4%EB%9D%BC-100%EC%9B%90-%EC%A3%BC%EA%B3%A0-%EB%A8%B9%EC%97%88%EB%8A%94%EB%8D%B0%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EC%96%BC%EB%A7%88%EC%97%90-%EB%93%9C%EC%85%A8%EC%96%B4%EC%9A%94%EC%9D%B4%EA%B1%B0-%EA%B0%80%EA%B2%A9-%EC%96%98%EA%B8%B0%ED%95%98%EB%A9%B4%EB%82%98%EC%9D%B4-",
+                "https://www.instagram.com/popular/%E1%84%8F%E1%85%A5%E1%86%B8-%E1%84%84%E1%85%A5%E1%86%A8%E1%84%87%E1%85%A9%E1%86%A9%E1%84%8B%E1%85%B5"
+              ],
+              "certain": false
             }
           ],
           "avoid": [
             {
               "en": "Ramen Varieties",
               "ko": "라면류",
-              "site_marked": false
+              "site_marked": false,
+              "level": "pork",
+              "why": "Snippets only show basic ramyeon recipes, while commercial soup bases and toppings can sometimes include pork.",
+              "sources": [
+                "https://www.youtube.com/watch?v=6IfHvpcVEII",
+                "https://food.yorida.com/entry/집에서도-맛집처럼-기본-라면-레시피-완벽-정리"
+              ],
+              "certain": false
             },
             {
               "en": "Pork Cutlet Varieties",
               "ko": "돈가스류",
-              "site_marked": true
-            },
+              "site_marked": true,
+              "level": "pork",
+              "why": "The name itself says pork.",
+              "sources": [],
+              "certain": true
+            }
+          ],
+          "fixed_menu": true,
+          "ask": [
             {
               "en": "Fried Skewer",
               "ko": "후라이드꼬치",
-              "site_marked": true
+              "site_marked": true,
+              "level": "ask",
+              "why": "Snippets conflict between fried chicken skewers and skewer dishes containing ham, while the cafeteria marked it for pork. The cafeteria marks it * (pork); ask to be sure.",
+              "sources": [
+                "https://cafe.daum.net/subdued20club/WI6v/7163",
+                "https://cookpick.kr/kkochigui-recipe"
+              ],
+              "certain": false
             }
-          ],
-          "fixed_menu": true
+          ]
         }
       ],
       "date": "2026-12-17"
@@ -390,7 +599,7 @@
               "time": "Lunch",
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
-              "verdict": "NOT WORTH",
+              "verdict": "ASK",
               "main_dish": "Steamed Smoked Duck with Vegetables",
               "main_dish_ko": "훈제오리야채찜",
               "safe_items": [
@@ -400,11 +609,17 @@
                 "Spicy shirataki noodles"
               ],
               "skip_items": [
-                "Steamed smoked duck with vegetables",
                 "Neobiani & seasoned chives"
               ],
               "reason": "Both main meat dishes (Steamed Smoked Duck with Vegetables and Neobiani) are site-marked as containing pork.",
-              "site_marked": true
+              "site_marked": true,
+              "main_why": "All recipes consist solely of steamed smoked duck and vegetables with soy dipping sauce, despite the cafeteria mark. The cafeteria marks it * (pork); ask to be sure.",
+              "main_sources": [
+                "https://www.tiktok.com/@healingcook/video/7365857295999307016",
+                "https://www.instagram.com/reel/DKzMlI_zsW8"
+              ],
+              "main_level": "ask",
+              "main_certain": false
             }
           ],
           "fixed_menu": false
@@ -419,7 +634,11 @@
             "main_dish": "Pork Neck Kimchi Stew",
             "main_dish_ko": "목살김치찌개",
             "reason": "Pork neck kimchi stew, meat pancake, and seaweed roll tteokgangjeong are site-marked with asterisks as containing pork.",
-            "site_marked": true
+            "site_marked": true,
+            "main_why": "The name itself says pork.",
+            "main_sources": [],
+            "main_level": "pork",
+            "main_certain": true
           },
           "selling_time": "11:00~14:00 16:00~18:30",
           "note": "",
@@ -428,15 +647,27 @@
             {
               "en": "King Dumpling Hot Pot",
               "ko": "왕만두전골",
-              "site_marked": false
+              "site_marked": false,
+              "level": "pork",
+              "why": "Snippets mention meat and kimchi dumplings in broth without specifying the filling, which often contains pork in commercial dumplings.",
+              "sources": [
+                "https://store.emart.com/detectLife/detectLife_detail.do?YY_MM=1711&FILE_NM=02_01",
+                "https://m.blog.naver.com/love_ull/223912261339"
+              ],
+              "certain": false
             },
             {
               "en": "Spicy Stir-fried Pork Rice Bowl",
               "ko": "제육덮밥",
-              "site_marked": true
+              "site_marked": true,
+              "level": "pork",
+              "why": "The name itself says pork.",
+              "sources": [],
+              "certain": true
             }
           ],
-          "fixed_menu": false
+          "fixed_menu": false,
+          "ask": []
         },
         {
           "name": "Snack Bar",
@@ -447,27 +678,54 @@
             {
               "en": "Cup Tteokbokki",
               "ko": "컵떡볶이",
-              "site_marked": false
+              "site_marked": false,
+              "level": "ok",
+              "why": "Snippets list rice cakes, fishcake, chili paste, sugar, and seasoning with no pork ingredients.",
+              "sources": [
+                "https://www.threads.com/@iosono_kanana/post/DXOotcHAcMW/video-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EC%98%A4%EB%9E%9C%EB%A7%8C%EC%9D%B4%EC%A3%A0-%ED%95%99%EA%B5%90-%EC%95%9E%EC%97%90%EC%84%9C-%EC%82%AC%EB%A8%B9%EB%8D%98%EA%B7%B8-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EB%A7%9B%EC%9D%B4%EC%97%90%EC%9A%94%EC%A0%80%EB%8A%94-84%EB%85%84%EC%83%9D%EC%9D%B4%EB%9D%BC-100%EC%9B%90-%EC%A3%BC%EA%B3%A0-%EB%A8%B9%EC%97%88%EB%8A%94%EB%8D%B0%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EC%96%BC%EB%A7%88%EC%97%90-%EB%93%9C%EC%85%A8%EC%96%B4%EC%9A%94%EC%9D%B4%EA%B1%B0-%EA%B0%80%EA%B2%A9-%EC%96%98%EA%B8%B0%ED%95%98%EB%A9%B4%EB%82%98%EC%9D%B4-",
+                "https://www.instagram.com/popular/%E1%84%8F%E1%85%A5%E1%86%B8-%E1%84%84%E1%85%A5%E1%86%A8%E1%84%87%E1%85%A9%E1%86%A9%E1%84%8B%E1%85%B5"
+              ],
+              "certain": false
             }
           ],
           "avoid": [
             {
               "en": "Ramen Varieties",
               "ko": "라면류",
-              "site_marked": false
+              "site_marked": false,
+              "level": "pork",
+              "why": "Snippets only show basic ramyeon recipes, while commercial soup bases and toppings can sometimes include pork.",
+              "sources": [
+                "https://www.youtube.com/watch?v=6IfHvpcVEII",
+                "https://food.yorida.com/entry/집에서도-맛집처럼-기본-라면-레시피-완벽-정리"
+              ],
+              "certain": false
             },
             {
               "en": "Pork Cutlet Varieties",
               "ko": "돈가스류",
-              "site_marked": true
-            },
+              "site_marked": true,
+              "level": "pork",
+              "why": "The name itself says pork.",
+              "sources": [],
+              "certain": true
+            }
+          ],
+          "fixed_menu": true,
+          "ask": [
             {
               "en": "Fried Skewer",
               "ko": "후라이드꼬치",
-              "site_marked": true
+              "site_marked": true,
+              "level": "ask",
+              "why": "Snippets conflict between fried chicken skewers and skewer dishes containing ham, while the cafeteria marked it for pork. The cafeteria marks it * (pork); ask to be sure.",
+              "sources": [
+                "https://cafe.daum.net/subdued20club/WI6v/7163",
+                "https://cookpick.kr/kkochigui-recipe"
+              ],
+              "certain": false
             }
-          ],
-          "fixed_menu": true
+          ]
         }
       ],
       "date": "2026-12-18"
