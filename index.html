@@ -308,6 +308,13 @@
             return `<${tag}>${esc(d.en)}${d.likely ? ' <span class="mark">LIKELY</span>' : ''}${markTag(d.marked)}${d.ko ? `<div class="ko">${esc(d.ko)}</div>` : ''}${evidence(d.why, d.sources)}</${tag}>`;
         }
 
+        // Set Meal sides: "Kimchi (배추김치), ..." - the Korean shows a mistranslation
+        // up against the original. Older data stored bare English strings.
+        function sideList(items) {
+            return (items || []).map(dish).filter(d => d.en)
+                .map(d => `${esc(d.en)}${d.ko ? ` <span class="ko">(${esc(d.ko)})</span>` : ''}`).join(', ');
+        }
+
         // Why the judge placed it, plus the blog posts it read. Links only if http(s).
         function evidence(why, sources) {
             const links = (sources || []).filter(u => /^https?:\/\//.test(u))
@@ -369,6 +376,8 @@
             eq(dish({ en: 'Mandu', level: 'pork' }).likely, true, 'judged pork is only likely');
             eq(dish({ en: 'Jeyuk', level: 'pork', certain: true }).likely, false, 'named pork is certain');
             eq(verdictBadge('ASK'), ['badge-warn', 'ASK ?'], 'ask verdict badge');
+            eq(sideList(['Kimchi', { en: 'Sea sandwort', ko: '세발무침' }]),
+                'Kimchi, Sea sandwort <span class="ko">(세발무침)</span>', 'sides: legacy strings and ko');
             if (/javascript:/.test(evidence('x', ['javascript:alert(1)']))) throw new Error('only http(s) source links');
             eq(dish({ en: 'Ramen', ko: '돈코츠라멘', site_marked: true }).marked, true, 'site mark kept');
             eq(dish('Legacy String'), { en: 'Legacy String', ko: '', marked: false, why: '', sources: [], likely: false }, 'legacy string dish');
@@ -548,10 +557,10 @@
                             ${evidence(meal.main_why, meal.main_sources)}
 
                             ${meal.safe_items && meal.safe_items.length ?
-                                `<div class="text-sm mt-1">👍 ${meal.safe_items.map(esc).join(', ')}</div>` : ''}
+                                `<div class="text-sm mt-1">👍 ${sideList(meal.safe_items)}</div>` : ''}
                             
                             ${meal.skip_items && meal.skip_items.length ?
-                                `<div class="text-sm mt-1 font-bold">🛑 SKIP: ${meal.skip_items.map(esc).join(', ')}</div>` : ''}
+                                `<div class="text-sm mt-1 font-bold">🛑 SKIP: ${sideList(meal.skip_items)}</div>` : ''}
                         </div>`;
                     });
                 }

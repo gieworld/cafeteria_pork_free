@@ -85,6 +85,22 @@ def load_corrections():
         print(f"Warning: Could not load corrections: {e}")
     return []
 
+def glossary_for(menu_text):
+    """glossary.json terms that occur in this menu: {korean: english}.
+
+    The AI mistranslated 세발무침 as "seasoned chives"; a term fixed here stays fixed.
+    Only the week's own terms go into the prompt, so the file can grow freely.
+    """
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "glossary.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            terms = json.load(f).get("terms", {})
+    except (OSError, ValueError) as e:
+        print(f"Warning: Could not load glossary: {e}")
+        return {}
+    return {ko: en for ko, en in terms.items() if ko in menu_text}
+
+
 _KO_DAY_NAMES = {"월": "Monday", "화": "Tuesday", "수": "Wednesday",
                  "목": "Thursday", "금": "Friday", "토": "Saturday", "일": "Sunday"}
 
@@ -274,6 +290,21 @@ def _coerce_day_result(day, result, pork_items=()):
                 print(f"   🛑 Override: {meal.get('main_dish')} ({meal['main_dish_ko']}) is site-marked pork")
                 meal["verdict"] = "NOT WORTH"
 
+        # Set Meal sides now carry their Korean name too, so a mistranslation shows
+        # next to the original, and a starred side can be checked like any dish.
+        for meal in cafe.get("meals", []):
+            if not isinstance(meal, dict):
+                continue
+            eat = [d for d in map(_coerce_dish, meal.get("safe_items", [])) if d["en"]]
+            skip = [d for d in map(_coerce_dish, meal.get("skip_items", [])) if d["en"]]
+            moved = [d for d in eat if _site_marked(d["ko"], pork)]
+            for d in moved:
+                print(f"   🛑 Override: side {d['en']} ({d['ko']}) is site-marked pork")
+            meal["safe_items"] = [d for d in eat if d not in moved]
+            meal["skip_items"] = skip + moved
+            if moved and meal.get("verdict") == "SAFE":
+                meal["verdict"] = "WORTH IT"
+
         if cafe.get("type") != "individual":
             continue
 
@@ -296,6 +327,9 @@ def _coerce_day_result(day, result, pork_items=()):
 
 def _build_week_prompt(menu_data, days, corrections_text, pork_items):
     day_list = ", ".join(days)
+    glossary = glossary_for(menu_data)
+    glossary_text = ("\nGLOSSARY (use exactly these English names for these Korean words):\n"
+                     + "".join(f"- {ko}: {en}\n" for ko, en in glossary.items())) if glossary else ""
     pork_list = "\n".join(f"- {i}" for i in pork_items) if pork_items else "(none marked this week)"
     # One JSON object per day, keyed by day name, each matching the original per-day schema.
     return f"""
@@ -336,7 +370,7 @@ PORK DETECTION RULES (apply by dish name, in addition to the * marker):
 - PORK-FREE: Chicken, Beef, Fish, Seafood, Tofu, Eggs, Vegetables
 - SUSPICIOUS (may contain pork): Ramen (pork broth), Kimchi Stew, Soft Tofu Stew, Curry (often contains pork in Korea)
 - "일품정식(...)" = a rotating set meal; judge it ENTIRELY by the dish named inside the parentheses (e.g. "일품정식(돈사태찜" = pork shank -> pork; "일품정식(낙지볶음" = stir-fried octopus -> pork-free).
-{corrections_text}
+{corrections_text}{glossary_text}
 PACKAGE MEAL WORTHINESS (for Set Meal only):
 - SAFE = All items are pork-free
 - WORTH IT = Main dish is pork-free, but some side dishes contain pork (can skip those sides)
@@ -351,12 +385,13 @@ PRICE & TIME RULE (the example values below are placeholders, NOT facts):
 - If a price or time is genuinely absent from the data, use "" (empty string). NEVER invent a number.
 
 LANGUAGE RULE (CRITICAL - the student has to order at a Korean counter):
-- `reason`, `safe_items`, `skip_items` and `time` MUST be English only. No Korean characters in those.
+- `reason` and `time` MUST be English only. No Korean characters in those.
 - A dish the student ORDERS BY NAME carries BOTH names, because the counter sign is in Korean:
-  - every `safe_options` / `avoid` entry is an OBJECT: {{"en": "English name", "ko": "exact Korean name"}}
+  - every `safe_options` / `avoid` / `safe_items` / `skip_items` entry is an OBJECT: {{"en": "English name", "ko": "exact Korean name"}}
   - `main_dish` stays English; add `main_dish_ko` next to it (on Set Meal meals AND on breakfast).
 - Every `ko` value MUST be copied VERBATIM from the MENU DATA above, minus any leading "*". Never transliterate, never invent Korean, never translate English back into Korean. If the data has no Korean source for that dish, use "".
-- `safe_items` / `skip_items` are Set Meal side dishes: plain English strings, no Korean. The tray comes as-is, so those are never ordered by name.
+- `safe_items` / `skip_items` are Set Meal side dishes. They carry `ko` too, so the student can check the English against the tray.
+- Translate what the dish IS, not a guess from one syllable. If unsure what a Korean word means, keep it romanized (e.g. "Sebal-namul") rather than inventing a meaning.
 
 NOT-SERVING NOTE:
 - Give each individual-order cafeteria a `note`: one short English line ONLY when it is not serving normally that day - e.g. "Not operating" for 미운영, "Order at the A La Carte hall" for 일품식당에서 주문 가능. Otherwise "".
@@ -380,8 +415,8 @@ Return ONLY this JSON (no markdown). Include an entry for EVERY target day:
             "verdict": "SAFE/WORTH IT/NOT WORTH/NONE",
             "main_dish": "the protein centerpiece per the MAIN DISH rule (never plain rice), in English",
             "main_dish_ko": "the same dish's exact Korean name from the data, or ''",
-            "safe_items": ["list items you can eat"],
-            "skip_items": ["list items with pork to skip"],
+            "safe_items": [{{"en": "Mixed grain rice", "ko": "잡곡밥"}}],
+            "skip_items": [{{"en": "Pork stew", "ko": "돼지고추장찌개"}}],
             "reason": "brief explanation"
           }}
         ]
@@ -417,7 +452,7 @@ Return ONLY this JSON (no markdown). Include an entry for EVERY target day:
 Repeat the SAME structure for EVERY target day, each keyed by its day name (Monday, Tuesday, ...).
 Output raw JSON only: no markdown, no code fences, no comments, and no text before or after the JSON object.
 
-IMPORTANT: For A La Carte and Snack Bar, EVERY safe_options / avoid entry MUST be an object with exactly the keys "en" and "ko". Never a bare string.
+IMPORTANT: EVERY safe_options / avoid / safe_items / skip_items entry MUST be an object with exactly the keys "en" and "ko". Never a bare string.
 """
 
 
@@ -682,7 +717,7 @@ def assess_pork(week, pork_items):
         elif level == "ask":
             m["verdict"] = "ASK"
             main = str(m.get("main_dish") or "").lower()
-            m["skip_items"] = [x for x in m.get("skip_items", []) if str(x).lower() != main]
+            m["skip_items"] = [x for x in m.get("skip_items", []) if _coerce_dish(x)["en"].lower() != main]
         # "ok" keeps SAFE / WORTH IT: the first pass judged the sides, the judge only the main
     return ok
 
@@ -722,6 +757,18 @@ if __name__ == "__main__":
     assert [d["en"] for d in cafe["safe_options"]] == ["Udon"], cafe["safe_options"]
     assert [d["en"] for d in cafe["avoid"]] == ["Tonkotsu Ramen"], cafe["avoid"]
     assert _coerce_day_result("Monday", {})["cafeterias"] == [], "missing cafeterias must default"
+
+    # Set Meal sides: objects with ko; a starred side leaves the eat list
+    day = _coerce_day_result("Friday", {"cafeterias": [{"name": "Set Meal", "type": "package", "meals": [{
+        "verdict": "SAFE", "main_dish": "Smoked Duck", "main_dish_ko": "훈제오리야채찜",
+        "safe_items": [{"en": "Neobiani", "ko": "너비아니&세발무침"}, "Kimchi"], "skip_items": []}]}]},
+        ["너비아니&세발무침"])
+    meal = day["cafeterias"][0]["meals"][0]
+    assert meal["safe_items"] == [{"en": "Kimchi", "ko": ""}], meal
+    assert meal["skip_items"][0]["ko"] == "너비아니&세발무침" and meal["verdict"] == "WORTH IT", meal
+    assert glossary_for("*너비아니&세발무침 배추김치")["세발무침"].startswith("seasoned sea sandwort")
+    assert "세발무침" not in glossary_for("세발낙지볶음"), "glossary keys must not hit unrelated dishes"
+    assert "GLOSSARY" in _build_week_prompt("세발무침", ["Friday"], "", [])
 
     # Combo / set-meal names hold the marked item inside them: still caught
     day = _coerce_day_result("Thursday", {"cafeterias": [

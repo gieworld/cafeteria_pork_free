@@ -1,0 +1,14 @@
+{
+    "_note": "Korean menu words the AI has translated wrong. Each entry whose key appears in the week's menu is given to the AI as the English name to use. Keep keys specific: a short key like 세발 would also hit 세발낙지 (small octopus).",
+    "terms": {
+        "세발나물": "sea sandwort greens (a coastal vegetable, not chives)",
+        "세발무침": "seasoned sea sandwort greens (not chives)",
+        "너비아니": "neobiani (seasoned meat patty; cheap processed ones often mix in pork)",
+        "다대기": "spicy seasoning paste",
+        "쌈무": "pickled radish wraps",
+        "우렁": "freshwater snail",
+        "유린기": "yuringi (fried chicken in soy-vinegar sauce)",
+        "핫바": "fish cake bar (hotbar)",
+        "장터국밥": "market-style rice soup"
+    }
+}

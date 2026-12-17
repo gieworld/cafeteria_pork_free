@@ -57,6 +57,10 @@ The task only runs while you are logged in to Windows. To update by hand, run `u
 - **Parsing and safety logic:** `python scripts/halal_lib.py` (self-check: pork markers, dates, enforcement, retry order)
 - **Dashboard logic:** open the dashboard, then run `selfCheck()` in the browser devtools console.
 
+## Fixing a wrong translation
+
+Every dish, Set Meal sides included, shows its Korean name next to the English, so a bad translation is visible. To stop one coming back, add the Korean word to `glossary.json` under `terms` with the English to use. Keep the key specific: `세발` alone would also match 세발낙지 (small octopus). The pork verdict never depends on the English: search and the pork judge read the Korean name.
+
 ## Changing the AI model
 
 Test before editing `MODELS` in `scripts/halal_lib.py`:
@@ -81,6 +85,7 @@ A model should PASS the ground truth, list **0** pork dishes as safe (`DANGEROUS
 | `scripts/halal_lib.py` | Scraper, prompt, model calls, pork-marker enforcement |
 | `scripts/eval_models.py` | Test a model before switching to it |
 | `corrections.json` | Manual food corrections fed to the AI |
+| `glossary.json` | Korean menu words the AI got wrong, with the English name to use (e.g. 세발무침 is sea sandwort, not chives). Only words in the week's menu are sent to the AI |
 | `update_menu.bat` | One update run, plus commit and push |
 | `setup_auto_update.bat` | Installs the hourly scheduled task |
 
