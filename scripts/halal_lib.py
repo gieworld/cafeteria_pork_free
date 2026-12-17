@@ -377,6 +377,7 @@ PACKAGE MEAL WORTHINESS (for Set Meal only):
 - NOT WORTH = Main dish contains pork (don't buy this package)
 - NONE = No meal available
 - MAIN DISH = the tray's protein centerpiece. It is NEVER plain rice (밥, 잡곡밥, 기장밥, 콩나물밥, 추가밥), NEVER kimchi, and never a small side; a rice bowl or bibimbap that carries the protein IS the main. Judge SAFE / WORTH IT / NOT WORTH from this dish and put it in `main_dish`.
+- A tray usually has TWO big items: a soup/stew (국, 탕, 찌개, 해장국, 국밥) and a main dish. The main dish is the non-soup protein dish (e.g. 동태무조림 next to 돼지고추장찌개). The soup goes in safe_items or skip_items like a side, so a pork soup with a pork-free main dish is WORTH IT (skip the soup), not NOT WORTH. Only when the tray has no other protein dish is the soup itself the main (e.g. 돼지국밥).
 
 PRICE & TIME RULE (the example values below are placeholders, NOT facts):
 - Read `price` and `selling_time` for each meal from the MENU DATA of that day. The cafeteria changes them.
@@ -560,13 +561,37 @@ PORK_WORDS = ("돼지", "제육", "삼겹", "목살", "돈코츠", "돈가스", 
               "베이컨", "스팸", "소시지", "소세지", "비엔나", "족발", "보쌈", "돈육")
 
 
+SEARCH_CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            ".cache", "search_cache.json")
+
+
 def _search_snippets(name):
     """Top web results for the dish's ingredients: [(title, link, text)], [] if no key.
 
-    One basic Tavily search = 1 credit.
+    One basic Tavily search = 1 credit, so results are cached per dish name on disk.
+    Without it, a run whose judge failed re-searched the whole week every hour; with
+    it, weekly staples (배추김치, 잡곡밥, the Snack Bar menu) cost one search ever.
+    ponytail: no expiry - a dish's recipe doesn't change week to week. Delete
+    .cache/search_cache.json to force fresh searches.
     """
     if not TAVILY_API_KEY:
         return []
+    try:
+        with open(SEARCH_CACHE, encoding="utf-8") as f:
+            cache = json.load(f)
+    except (OSError, ValueError):
+        cache = {}
+    if name in cache:
+        return [tuple(x) for x in cache[name]]
+    found = _tavily(name)
+    cache[name] = found
+    os.makedirs(os.path.dirname(SEARCH_CACHE), exist_ok=True)
+    with open(SEARCH_CACHE, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, indent=0)
+    return found
+
+
+def _tavily(name):
     r = requests.post(
         "https://api.tavily.com/search",
         headers={"Authorization": f"Bearer {TAVILY_API_KEY}"},
@@ -656,6 +681,10 @@ def assess_pork(week, pork_items):
     names = {d["ko"] for c in cafes if c.get("type") == "individual"
              for key in ("safe_options", "ask", "avoid") for d in c.get(key, []) if d.get("ko")}
     names |= {m["main_dish_ko"] for m in mains}
+    sides = lambda m: [d for key in ("safe_items", "ask_items", "skip_items")  # noqa: E731
+                       for d in m.get(key, []) if isinstance(d, dict) and d.get("ko")]
+    meals = [m for c in cafes for m in c.get("meals", []) if isinstance(m, dict) and m.get("verdict") != "NONE"]
+    names |= {d["ko"] for m in meals for d in sides(m)}
 
     dishes = {}
     for name in sorted(names):
@@ -716,9 +745,28 @@ def assess_pork(week, pork_items):
             m["verdict"] = "NOT WORTH"
         elif level == "ask":
             m["verdict"] = "ASK"
-            main = str(m.get("main_dish") or "").lower()
-            m["skip_items"] = [x for x in m.get("skip_items", []) if _coerce_dish(x)["en"].lower() != main]
-        # "ok" keeps SAFE / WORTH IT: the first pass judged the sides, the judge only the main
+
+    # Set Meal sides get the same three levels. The main shows on its own, so drop it
+    # from the side lists. Sides without a Korean name (old data) keep the first pass.
+    for m in meals:
+        if not sides(m):
+            continue
+        groups = {lvl: [] for lvl in LEVELS}
+        for key in ("safe_items", "ask_items", "skip_items"):
+            for d in m.get(key, []):
+                d = _coerce_dish(d) if not isinstance(d, dict) else d
+                if d.get("ko") and d["ko"] == m.get("main_dish_ko"):
+                    continue
+                if d.get("ko"):
+                    d["level"], d["why"], d["sources"], d["certain"] = verdict_for(
+                        d["ko"], d.get("en"), key != "safe_items")
+                else:
+                    d["level"] = "ok" if key == "safe_items" else "pork"
+                groups[d["level"]].append(d)
+        m["safe_items"], m["ask_items"], m["skip_items"] = groups["ok"], groups["ask"], groups["pork"]
+        # Main edible: SAFE only if every side is too, otherwise WORTH IT (skip/ask some sides)
+        if m.get("verdict") in ("SAFE", "WORTH IT"):
+            m["verdict"] = "SAFE" if not (groups["ask"] or groups["pork"]) else "WORTH IT"
     return ok
 
 
@@ -826,6 +874,24 @@ if __name__ == "__main__":
     assert [d["certain"] for d in alc["avoid"] if d["ko"] == "제육덮밥"] == [True], "a pork word in the name is certain"
     assert alc["breakfast"]["verdict"] == "NOT WORTH" and alc["breakfast"]["main_level"] == "pork"
     assert setm["meals"][0]["verdict"] == "ASK", "'bulgogi' correction is suspicious -> ask"
+
+    # Sides: a starred side the judge clears becomes "ask", and the tray is WORTH IT
+    globals().update(_generate=lambda model, prompt: json.dumps({
+        "다슬기해장국": {"level": "ok", "why": "Snail soup, anchovy broth."},
+        "훈제오리": {"level": "ok", "why": "Duck."}, "배추김치": {"level": "ok", "why": "Kimchi."}}),
+        GEMINI_API_KEY="k", TAVILY_API_KEY=None)
+    try:
+        tray = {"verdict": "SAFE", "main_dish": "Smoked Duck", "main_dish_ko": "훈제오리",
+                "safe_items": [{"en": "Kimchi", "ko": "배추김치"}, {"en": "Smoked Duck", "ko": "훈제오리"}],
+                "skip_items": [{"en": "Snail Soup", "ko": "다슬기해장국"}, {"en": "Pork Stew", "ko": "돼지찌개"}]}
+        assess_pork({"Monday": {"cafeterias": [{"name": "Set Meal", "type": "package", "meals": [tray]}]}},
+                    ["다슬기해장국"])
+    finally:
+        globals().update(_generate=real_generate, GEMINI_API_KEY=real_keys[0], TAVILY_API_KEY=real_tavily)
+    names = lambda key: [d["ko"] for d in tray[key]]  # noqa: E731
+    assert names("safe_items") == ["배추김치"], "main is shown on its own, not as a side"
+    assert names("ask_items") == ["다슬기해장국"], tray["ask_items"]
+    assert names("skip_items") == ["돼지찌개"] and tray["verdict"] == "WORTH IT", tray
     assert _final_level(False, False, None) == "ok" and _final_level(True, False, None) == "pork"
 
     # Retry order: primary twice, then fallback twice (the fallback used to get one shot)

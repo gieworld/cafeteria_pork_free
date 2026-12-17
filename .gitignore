@@ -7,6 +7,9 @@ update.log
 # Raw model outputs from scripts/eval_models.py
 .eval/
 
+# Tavily search results per dish (saves search credits)
+.cache/
+
 # Note: data/menu_data.json is TRACKED (GitHub Pages serves it)
 
 # Python

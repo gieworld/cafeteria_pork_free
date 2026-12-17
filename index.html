@@ -315,6 +315,13 @@
                 .map(d => `${esc(d.en)}${d.ko ? ` <span class="ko">(${esc(d.ko)})</span>` : ''}`).join(', ');
         }
 
+        // Sides to ask about or skip: one per line WITH the reason, so "why skip
+        // the snail soup?" is answered on the card (it was starred, not porky).
+        function sideBlock(title, items) {
+            const lines = (items || []).map(i => dishLine(i, 'li')).join('');
+            return lines ? `<div class="text-sm mt-2 font-bold">${title}</div><ul class="list-square ml-5 text-sm space-y-1">${lines}</ul>` : '';
+        }
+
         // Why the judge placed it, plus the blog posts it read. Links only if http(s).
         function evidence(why, sources) {
             const links = (sources || []).filter(u => /^https?:\/\//.test(u))
@@ -376,6 +383,9 @@
             eq(dish({ en: 'Mandu', level: 'pork' }).likely, true, 'judged pork is only likely');
             eq(dish({ en: 'Jeyuk', level: 'pork', certain: true }).likely, false, 'named pork is certain');
             eq(verdictBadge('ASK'), ['badge-warn', 'ASK ?'], 'ask verdict badge');
+            eq(sideBlock('X', []), '', 'empty side block renders nothing');
+            if (!/Snail soup.*anchovy/.test(sideBlock('ASK', [{ en: 'Snail soup', ko: '다슬기해장국', why: 'anchovy broth' }])))
+                throw new Error('side block shows the reason');
             eq(sideList(['Kimchi', { en: 'Sea sandwort', ko: '세발무침' }]),
                 'Kimchi, Sea sandwort <span class="ko">(세발무침)</span>', 'sides: legacy strings and ko');
             if (/javascript:/.test(evidence('x', ['javascript:alert(1)']))) throw new Error('only http(s) source links');
@@ -559,8 +569,8 @@
                             ${meal.safe_items && meal.safe_items.length ?
                                 `<div class="text-sm mt-1">👍 ${sideList(meal.safe_items)}</div>` : ''}
                             
-                            ${meal.skip_items && meal.skip_items.length ?
-                                `<div class="text-sm mt-1 font-bold">🛑 SKIP: ${sideList(meal.skip_items)}</div>` : ''}
+                            ${sideBlock('❓ ASK AT COUNTER', meal.ask_items)}
+                            ${sideBlock('🛑 SKIP', meal.skip_items)}
                         </div>`;
                     });
                 }

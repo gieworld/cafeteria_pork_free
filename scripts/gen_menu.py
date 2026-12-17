@@ -35,7 +35,7 @@ def placeholder_day(day):
                 "name": "Set Meal",
                 "type": "package",
                 "meals": [
-                    {"time": "Lunch", "price": "", "selling_time": "", "verdict": "NONE", "main_dish": "N/A", "safe_items": [], "skip_items": [], "reason": "Analysis failed - please check manually"}
+                    {"time": "Lunch", "price": "", "selling_time": "", "verdict": "NONE", "main_dish": "N/A", "safe_items": [], "ask_items": [], "skip_items": [], "reason": "Analysis failed - please check manually"}
                 ]
             },
             {
