@@ -140,13 +140,16 @@ def extract_pork_items(menu_text):
 
 # Tried in order, each twice (ATTEMPTS_PER_MODEL). A "gemini-*" id goes to Google;
 # anything else is an OpenRouter id.
-# 2026-12-17: nvidia/nemotron-3-super-120b-a12b:free was withdrawn from the free tier
-# (OpenRouter 404), which left no working fallback. The chain is now all Gemini, so a
-# Google-wide 503 spike still fails every model at once; an OpenRouter :free model at
-# the end would cover that, but run eval_models.py on it first.
+# The last one is a different company on purpose: Gemini's "high demand" 503s hit
+# every Gemini model at once. Eval 2026-12-17 (hand-checked week of 2026-08-31):
+#   nemotron-3-ultra-550b-a55b:free  PASS, 0 starred dishes listed safe, 28/28 Korean
+#                                    names kept; slow (~8.5 min for the week)
+#   glm-5.3:free, gemma-4-31b-it:free  429 rate-limited every time
+#   (nemotron-3-super-120b-a12b:free, the old fallback, left the free tier: 404)
 # Free Gemini tier: ~5 RPM and ~20 requests/day PER MODEL. A changed menu costs one
 # week call + one pork-judge call, so a normal day stays far below that.
-MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash"]
+MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash",
+          "nvidia/nemotron-3-ultra-550b-a55b:free"]
 ATTEMPTS_PER_MODEL = 2
 
 
@@ -188,7 +191,7 @@ def _generate(model, prompt):
             "reasoning": {"effort": "low"},
             "max_tokens": 32000,
         },
-        timeout=300,  # successful free-tier weekly generations took 139-223s
+        timeout=600,  # read timeout; free-tier weeks have taken 139-508s
     )
     try:
         body = r.json()
@@ -420,7 +423,7 @@ IMPORTANT: For A La Carte and Snack Bar, EVERY safe_options / avoid entry MUST b
 
 # --- AI ANALYSIS ---
 def analyze_week(menu_data, days):
-    """Analyze all weekdays in a SINGLE Gemini call.
+    """Analyze all weekdays in a SINGLE AI call (first pass; assess_pork refines it).
 
     Returns a dict mapping day name -> per-day analysis, or None if all attempts failed.
     Days missing from the model's response are simply absent from the returned dict;
@@ -486,7 +489,6 @@ def analyze_week(menu_data, days):
             print(f"   ⚠️ Parse error on attempt {attempt + 1}/{max_retries}: {e}")
             if attempt < max_retries - 1:
                 print(f"   ⏳ Retrying in {retry_delay} seconds...")
-                import time
                 time.sleep(retry_delay)
             else:
                 print(f"   ❌ Failed to parse response after {max_retries} attempts")
@@ -498,7 +500,6 @@ def analyze_week(menu_data, days):
             if attempt < max_retries - 1:
                 wait = retry_delay * 2 if ("quota" in error_msg.lower() or "rate" in error_msg.lower()) else retry_delay
                 print(f"   ⏳ Retrying in {wait} seconds...")
-                import time
                 time.sleep(wait)
             else:
                 print(f"   ❌ Failed after {max_retries} attempts")

@@ -106,7 +106,7 @@ def main():
         print(f"   (Local file already up to date with hash {menu_hash})")
         return
 
-    # 3. Analyze ALL Weekdays (Mon-Fri) in a SINGLE Gemini call
+    # 3. Analyze ALL weekdays (Mon-Fri) in a single AI call
     # We want the dashboard to show the whole week
     days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 

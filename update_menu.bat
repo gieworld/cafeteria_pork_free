@@ -6,7 +6,7 @@ echo ========================================
 echo.
 
 echo 1. Generating Menu Data (Scraping ^& AI Analysis)...
-echo    PLEASE WAIT (This takes about 30 seconds)...
+echo    PLEASE WAIT (a changed menu takes a few minutes: two AI calls plus web search)...
 venv\Scripts\python.exe scripts/gen_menu.py
 
 if %errorlevel% neq 0 (
@@ -27,7 +27,7 @@ if %errorlevel% neq 0 (
     echo.
     echo 📝 Changes detected. Committing...
     git add data/menu_data.json
-    git commit -m "🍱 Manual Menu Update"
+    git commit -m "🍱 Menu update"
 ) else (
     echo.
     echo ✨ No new menu changes to commit.

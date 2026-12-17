@@ -44,9 +44,9 @@ if %errorlevel% == 0 (
     echo.
     echo ✅ Auto-Update ENABLED!
     rem Hourly because the site posts a new week at no fixed hour (a 9:00-only run
-rem left Monday's dashboard a week stale). An unchanged menu makes no AI call, so
-rem the repeats are free. Output goes to update.log: scheduled runs have no console.
-echo Your PC will check for menu changes every hour from 8:00 to 12:00.
+    rem left Monday's dashboard a week stale). An unchanged menu makes no AI call, so
+    rem the repeats are free. Output goes to update.log: scheduled runs have no console.
+    echo Your PC will check for menu changes every hour from 8:00 to 12:00.
     echo It will update the website automatically in the background.
 ) else (
     echo.

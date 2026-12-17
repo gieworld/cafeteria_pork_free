@@ -8,8 +8,8 @@
             flaky reference model
 
 Examples:
-    python -u scripts/eval_models.py --week=2026-08-31 nvidia/nemotron-3-super-120b-a12b:free
-    python -u scripts/eval_models.py --ref-file=data/menu_data.json nvidia/nemotron-3-super-120b-a12b:free
+    python -u scripts/eval_models.py --week=2026-08-31 nvidia/nemotron-3-ultra-550b-a55b:free
+    python -u scripts/eval_models.py --ref-file=data/menu_data.json nvidia/nemotron-3-ultra-550b-a55b:free
 
 DANGEROUS = a dish the candidate lists as safe that the reference lists as pork.
 Weeks with hand-judged TRUTH also get PASS/FAIL against reality. Starred dishes
