@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T11:21:15.436828",
-  "menu_hash": "442e9fe77d8f57bebab60ad163c12219",
-  "week_start": "2026-12-14",
+  "updated_at": "2026-12-20T08:12:19.130175",
+  "menu_hash": "8c3fe7b27433800887a37efc9206e2b9",
+  "week_start": "2026-12-21",
   "week_data": {
     "Monday": {
       "day": "Monday",
@@ -15,14 +15,14 @@
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
               "verdict": "NOT WORTH",
-              "main_dish": "Perilla Seed White Bulgogi",
-              "main_dish_ko": "들깨백불고기",
+              "main_dish": "Soy-braised pork",
+              "main_dish_ko": "돈육장조림",
               "safe_items": [
                 {
                   "en": "Mixed grain rice",
                   "ko": "잡곡밥",
                   "level": "ok",
-                  "why": "Steamed multigrain rice contains only grains and beans.",
+                  "why": "This is plain steamed rice mixed with grains and beans.",
                   "sources": [
                     "https://terms.naver.com/ncrEntry.naver?ncrDocId=fe96_9&dicId=koreanfood_200",
                     "https://terms.naver.com/entry.naver?docId=1991526&cid=48161&categoryId=48196"
@@ -30,13 +30,24 @@
                   "certain": false
                 },
                 {
-                  "en": "Baby leaf radish wraps",
-                  "ko": "어린잎쌈무",
+                  "en": "Pan-fried pollack fillet",
+                  "ko": "동태전",
                   "level": "ok",
-                  "why": "This side dish consists of pickled radish slices served with baby salad greens.",
+                  "why": "This is pan-fried pollack fish fillets coated in flour and egg.",
                   "sources": [
-                    "https://www.wikitree.co.kr/articles/1034053",
-                    "https://www.youtube.com/watch?v=tCSmybxS3SE"
+                    "https://m.cafe.daum.net/01199533001/HluH/589",
+                    "https://www.gukjenews.com/news/articleView.html?idxno=3507068"
+                  ],
+                  "certain": false
+                },
+                {
+                  "en": "Mango yogurt salad",
+                  "ko": "망고요거트샐러드",
+                  "level": "ok",
+                  "why": "This is a vegetarian salad made with mango and yogurt dressing.",
+                  "sources": [
+                    "https://www.youtube.com/watch?v=Te1CClD1VAA",
+                    "https://www.youtube.com/watch?v=iQ2kyl92XMo"
                   ],
                   "certain": false
                 },
@@ -44,64 +55,41 @@
                   "en": "Baechu kimchi",
                   "ko": "배추김치",
                   "level": "ok",
-                  "why": "Standard fermented napa cabbage kimchi contains no pork ingredients.",
+                  "why": "This is standard fermented Napa cabbage kimchi, which does not contain pork.",
                   "sources": [
                     "https://kimchi.pusan.ac.kr/kimchi/43683/subview.do",
                     "http://www.living-sense.co.kr/news/articleView.html?idxno=22407"
                   ],
                   "certain": false
-                }
-              ],
-              "skip_items": [
-                {
-                  "en": "Charcoal-grilled Vienna sausage stir-fry",
-                  "ko": "참숯비엔나볶음",
-                  "level": "pork",
-                  "why": "The name itself says pork.",
-                  "sources": [],
-                  "certain": true
                 },
                 {
-                  "en": "Chili sauce",
-                  "ko": "칠리소스",
-                  "level": "pork",
-                  "why": "It is marked and cafeteria chili sauce preparations often use minced pork.",
+                  "en": "Donut",
+                  "ko": "도너츠",
+                  "level": "ok",
+                  "why": "This is a sweet fried pastry made from flour, sugar, and milk, without pork ingredients.",
                   "sources": [
-                    "https://blog.naver.com/saeragem/220827338091",
-                    "https://m.blog.naver.com/zadoz/221888383211"
+                    "https://yeykorea.tistory.com/entry/%EC%95%84%EC%9D%B4-%EA%B0%84%EC%8B%9D-%EB%AD%90-%ED%95%B4%EC%A3%BC%EC%A7%80-%EA%B3%A0%EB%AF%BC-%EB%81%9D-%EA%BD%88%EB%B0%B0%EA%B8%B0%EB%B3%B4%EB%8B%A4-%EC%89%AC%EC%9A%B4-%EC%A7%91%EC%97%90%EC%84%9C-%EB%8F%84%EB%84%88%EC%B8%A0-%EB%A7%8C%EB%93%A4%EA%B8%B0-%F0%9F%8D%A9",
+                    "https://brunch.co.kr/@kaychang1/72"
                   ],
                   "certain": false
                 }
               ],
-              "reason": "Main dish perilla seed white bulgogi and side dishes contain pork",
+              "skip_items": [],
+              "reason": "The main meat dish is soy-braised pork, so this set meal is not recommended.",
               "site_marked": true,
-              "main_why": "It is marked and cafeteria bulgogi without beef specified is routinely made with pork.",
-              "main_sources": [
-                "https://www.instagram.com/p/DH-5dlry9iE",
-                "https://www.youtube.com/watch?v=3gMzcEm327Y"
-              ],
-              "main_certain": false,
+              "main_why": "The name itself says pork.",
+              "main_sources": [],
+              "main_certain": true,
               "main_level": "pork",
               "ask_items": [
                 {
-                  "en": "Fried eggplant",
-                  "ko": "가지튀김",
+                  "en": "Shepherd's purse soybean paste stew",
+                  "ko": "냉이된장찌개",
                   "level": "ask",
-                  "why": "Eggplant fritters can be plain vegetable slices or stuffed with minced pork.",
+                  "why": "This is a soybean paste stew with shepherd's purse greens, vegetables, and anchovy broth. Our name check or a manual correction flags it; ask to be sure.",
                   "sources": [
-                    "https://jiwonjiwon.com/entry/%EA%B0%80%EC%A7%80-%EC%9A%94%EB%A6%AC-%EB%A0%88%EC%8B%9C%ED%94%BC-5%EA%B0%80%EC%A7%80",
-                    "https://ohou.se/cards/feed?query=%EC%A4%91%EC%8B%9D%EB%8B%B9"
-                  ],
-                  "certain": false
-                },
-                {
-                  "en": "Marsh snail hangover soup",
-                  "ko": "다슬기해장국",
-                  "level": "ask",
-                  "why": "Freshwater snail soup is normally made without meat, but the cafeteria marked it with an asterisk. The cafeteria marks it * (pork); ask to be sure.",
-                  "sources": [
-                    "https://m.blog.naver.com/soonog012/220504415170",
-                    "https://blog.naver.com/PostView.nhn?blogId=zubu69&logNo=224350476143&redirect=Dlog&widgetTypeCall=true"
+                    "https://www.tiktok.com/@yam_hyemin/video/7594434871192210696",
+                    "https://blog.naver.com/ellymom81/224198066342?viewType=pc"
                   ],
                   "certain": false
                 }
@@ -114,105 +102,44 @@
           "name": "A La Carte",
           "type": "individual",
           "breakfast": {
-            "price": "1000 won",
-            "selling_time": "08:00~10:00",
-            "verdict": "NOT WORTH",
-            "main_dish": "Market-style rice soup",
-            "main_dish_ko": "장터국밥",
-            "reason": "Main dish and side dishes contain pork",
-            "site_marked": true,
-            "main_why": "It is marked and market-style soups in cafeterias often use pork cuts or pork bone broth.",
-            "main_sources": [
-              "https://m.blog.naver.com/dasomammy/224025325931",
-              "https://m.blog.naver.com/PostView.naver?blogId=keum9261&logNo=223534903573"
-            ],
-            "main_certain": false,
-            "main_level": "pork"
+            "price": "",
+            "selling_time": "",
+            "verdict": "NONE",
+            "main_dish": "Not served",
+            "main_dish_ko": "",
+            "reason": "Breakfast not served"
           },
           "selling_time": "11:00~14:00, 16:00~18:30",
           "note": "",
-          "safe_options": [
-            {
-              "en": "Chicken Cream Stew Udon",
-              "ko": "치킨크림스튜우동",
-              "site_marked": false,
-              "level": "ok",
-              "why": "This dish features chicken and udon noodles cooked in a milk or cream broth.",
-              "sources": [
-                "https://www.tiktok.com/@yummyyumtv/video/7473114097622600967",
-                "https://www.tiktok.com/@sinnaneun_chef/video/7527225620149849360"
-              ],
-              "certain": false
-            }
-          ],
+          "safe_options": [],
           "avoid": [
             {
-              "en": "Spicy sundae hangover soup",
-              "ko": "얼큰순대해장국",
+              "en": "Dongin-dong Braised Pork Ribs in Hot Pot",
+              "ko": "뚝배기동인동찜갈비",
               "site_marked": true,
               "level": "pork",
-              "why": "The name itself says pork.",
-              "sources": [],
-              "certain": true
-            },
-            {
-              "en": "Market-style rice soup",
-              "ko": "장터국밥",
-              "site_marked": true,
-              "level": "pork",
-              "why": "It is marked and market-style soups in cafeterias often use pork cuts or pork bone broth.",
+              "why": "It is marked by the cafeteria, where cafeteria adaptations of Dongindong-style spicy braised ribs commonly use pork ribs.",
               "sources": [
-                "https://m.blog.naver.com/dasomammy/224025325931",
-                "https://m.blog.naver.com/PostView.naver?blogId=keum9261&logNo=223534903573"
+                "https://ko.wikipedia.org/wiki/%EB%8F%99%EC%9D%B8%EB%8F%99_%EC%B0%9C%EA%B0%88%EB%B9%84_%EA%B3%A8%EB%AA%A9",
+                "https://www.youtube.com/watch?v=f6FGusljttU"
               ],
               "certain": false
             },
             {
-              "en": "Whole shrimp cutlet & lemon dill sauce",
-              "ko": "통살새우까스&레몬딜소스",
-              "site_marked": true,
-              "level": "pork",
-              "why": "It is marked and commercial frozen shrimp cutlet patties regularly include pork fat or lard.",
-              "sources": [
-                "https://www.youtube.com/watch?v=qLuhQiNMDT4",
-                "https://www.youtube.com/watch?v=SlxRIouhKNQ"
-              ],
-              "certain": false
-            },
-            {
-              "en": "Steamed sundae",
-              "ko": "순대찜",
+              "en": "Abiko Curry & Tornado Potato",
+              "ko": "아비꼬카레&회오리감자",
               "site_marked": false,
               "level": "pork",
-              "why": "The name itself says pork.",
-              "sources": [],
-              "certain": true
-            },
-            {
-              "en": "Stir-fried shredded potato with bacon",
-              "ko": "베이컨감자채볶음",
-              "site_marked": true,
-              "level": "pork",
-              "why": "The name itself says pork.",
-              "sources": [],
-              "certain": true
+              "why": "Japanese-style curry roux and sauces often contain meat or pork broth bases, though recipes vary.",
+              "sources": [
+                "https://m.blog.naver.com/sandychoo/222175538966",
+                "https://m.blog.naver.com/jh2y3/223935588712"
+              ],
+              "certain": false
             }
           ],
           "fixed_menu": false,
-          "ask": [
-            {
-              "en": "Fish cake bar (hotbar)",
-              "ko": "핫바",
-              "site_marked": true,
-              "level": "ask",
-              "why": "It is marked and commercial hotbar skewers routinely contain minced pork or a sausage center. The cafeteria marks it * (pork); ask to be sure.",
-              "sources": [
-                "https://namu.wiki/w/%ED%95%AB%EB%B0%94",
-                "https://www.10000recipe.com/recipe/6906583"
-              ],
-              "certain": false
-            }
-          ]
+          "ask": []
         },
         {
           "name": "Snack Bar",
@@ -221,25 +148,37 @@
           "note": "",
           "safe_options": [
             {
-              "en": "Cup Tteokbokki",
-              "ko": "컵떡볶이",
+              "en": "Udon",
+              "ko": "우동",
               "site_marked": false,
               "level": "ok",
-              "why": "Standard street-style cup tteokbokki uses rice cakes, fish cakes, and sweet-spicy sauce.",
+              "why": "Standard cafeteria udon is served in a fish- and kelp-based dashi broth with fried tofu and scallions.",
               "sources": [
-                "https://www.threads.com/@iosono_kanana/post/DXOotcHAcMW/video-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EC%98%A4%EB%9E%9C%EB%A7%8C%EC%9D%B4%EC%A3%A0-%ED%95%99%EA%B5%90-%EC%95%9E%EC%97%90%EC%84%9C-%EC%82%AC%EB%A8%B9%EB%8D%98%EA%B7%B8-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EB%A7%9B%EC%9D%B4%EC%97%90%EC%9A%94%EC%A0%80%EB%8A%94-84%EB%85%84%EC%83%9D%EC%9D%B4%EB%9D%BC-100%EC%9B%90-%EC%A3%BC%EA%B3%A0-%EB%A8%B9%EC%97%88%EB%8A%94%EB%8D%B0%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EC%96%BC%EB%A7%88%EC%97%90-%EB%93%9C%EC%85%A8%EC%96%B4%EC%9A%94%EC%9D%B4%EA%B1%B0-%EA%B0%80%EA%B2%A9-%EC%96%98%EA%B8%B0%ED%95%98%EB%A9%B4%EB%82%98%EC%9D%B4-",
-                "https://www.instagram.com/popular/%E1%84%8F%E1%85%A5%E1%86%B8-%E1%84%84%E1%85%A5%E1%86%A8%E1%84%87%E1%85%A9%E1%86%A9%E1%84%8B%E1%85%B5"
+                "https://skdesu.com/ko/%EC%9A%B0%EB%8F%99-%EC%98%A4-%EB%A7%88%EC%B9%B4%EB%A1%9C%EB%8B%88-%EB%91%90%EA%BA%BC%EC%9A%B4-%EC%9D%BC%EB%B3%B8",
+                "https://tm2jp.rosthi.com/japanese-home-cooked-udon-recipe"
+              ],
+              "certain": false
+            },
+            {
+              "en": "Sweet and Crispy Fried Chicken",
+              "ko": "닭강정",
+              "site_marked": false,
+              "level": "ok",
+              "why": "This is a deep-fried glazed dish made entirely of chicken.",
+              "sources": [
+                "https://wtable.co.kr/recipes/tn8oH3KiDgr5HiWBhjP5o4hZ",
+                "https://www.youtube.com/watch?v=YocTCuM3opE"
               ],
               "certain": false
             }
           ],
           "avoid": [
             {
-              "en": "Ramen varieties",
+              "en": "Ramen Varieties",
               "ko": "라면류",
               "site_marked": false,
               "level": "pork",
-              "why": "Standard Korean commercial instant ramen soup bases almost always contain pork extract.",
+              "why": "Instant ramyeon broth powders frequently contain pork extract or pork bone base depending on the specific product used.",
               "sources": [
                 "https://food.yorida.com/entry/집에서도-맛집처럼-기본-라면-레시피-완벽-정리",
                 "https://note0826.tistory.com/entry/%EB%9D%BC%EB%A9%B4-%EB%A7%9B%EC%9E%88%EA%B2%8C-%EB%81%93%EC%9D%B4%EB%8A%94-%EB%B2%95%EA%B3%BC-%EB%8B%A4%EC%96%91%ED%95%9C-%EC%A1%B0%EB%A6%AC-%EB%B9%84%EB%B2%95-%EC%B4%9D%EC%A0%95%EB%A6%AC"
@@ -247,32 +186,20 @@
               "certain": false
             },
             {
-              "en": "Pork cutlet varieties",
+              "en": "Pork Cutlet Varieties",
               "ko": "돈가스류",
               "site_marked": true,
               "level": "pork",
               "why": "The name itself says pork.",
               "sources": [],
               "certain": true
-            },
-            {
-              "en": "Fried skewers",
-              "ko": "후라이드꼬치",
-              "site_marked": true,
-              "level": "pork",
-              "why": "It is marked and fried cafeteria skewers are typically made of pork cutlets or mixed pork sausages.",
-              "sources": [
-                "https://cookpick.kr/kkochigui-recipe",
-                "https://www.tiktok.com/@muknolja/video/7509421699465596168"
-              ],
-              "certain": false
             }
           ],
           "fixed_menu": true,
           "ask": []
         }
       ],
-      "date": "2026-12-14"
+      "date": "2026-12-21"
     },
     "Tuesday": {
       "day": "Tuesday",
@@ -285,86 +212,89 @@
               "time": "Lunch",
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
-              "verdict": "ASK",
-              "main_dish": "Braised Pollack and Radish",
-              "main_dish_ko": "동태무조림",
+              "verdict": "NOT WORTH",
+              "main_dish": "Spicy pork bulgogi",
+              "main_dish_ko": "고추장불고기",
               "safe_items": [
                 {
-                  "en": "Mixed grain rice",
-                  "ko": "잡곡밥",
+                  "en": "Extra rice",
+                  "ko": "추가밥",
                   "level": "ok",
-                  "why": "Steamed multigrain rice contains only grains and beans.",
+                  "why": "This is an extra portion of plain steamed rice.",
                   "sources": [
-                    "https://terms.naver.com/ncrEntry.naver?ncrDocId=fe96_9&dicId=koreanfood_200",
-                    "https://terms.naver.com/entry.naver?docId=1991526&cid=48161&categoryId=48196"
+                    "https://firstpocket34.tistory.com/entry/%EB%B0%98%EC%B0%AC-%EC%97%86%EC%9D%B4%EB%8F%84-%EB%A7%9B%EC%9E%88%EA%B2%8C-%ED%98%BC%EB%B0%A5%EC%A1%B1%EC%9D%84-%EC%9C%84%ED%95%9C-%EB%B0%A5-%EB%A0%88%EC%8B%9C%ED%94%BC-7%EA%B0%80%EC%A7%80",
+                    "https://www.instagram.com/popular/%EB%B0%A5"
                   ],
                   "certain": false
                 },
                 {
-                  "en": "Seasoned spinach",
-                  "ko": "시금치무침",
+                  "en": "Red bean porridge",
+                  "ko": "동지팥죽",
                   "level": "ok",
-                  "why": "This is a simple vegetable side dish of blanched spinach seasoned with sesame oil and salt.",
+                  "why": "This is a traditional sweet or savory red bean porridge containing rice and rice cake balls.",
                   "sources": [
-                    "https://www.wikifoodie.co.kr/news/articleView.html?idxno=14580",
-                    "https://www.wikitree.co.kr/articles/1000141"
+                    "https://wellbeingbeauty.tistory.com/169",
+                    "https://www.mkhealth.co.kr/news/articleView.html?idxno=42606"
                   ],
                   "certain": false
                 },
                 {
-                  "en": "Crab meat salad",
-                  "ko": "꽃맛살샐러드",
+                  "en": "Seasoned chamnamul",
+                  "ko": "참나물겉절이",
                   "level": "ok",
-                  "why": "This is a cold salad made of crab-flavored fish surimi and mayonnaise.",
+                  "why": "This is a fresh vegetable salad made of seasoned wild pimpinella greens.",
                   "sources": [
-                    "http://m.blog.naver.com/chsiiii/221177932784",
-                    "https://m.blog.naver.com/pajere/222732293928"
+                    "http://www.mkhealth.co.kr/news/articleView.html?idxno=65569",
+                    "http://www.mkhealth.co.kr/news/articleViewAmp.html?idxno=65569"
                   ],
                   "certain": false
                 },
                 {
-                  "en": "Baechu kimchi",
-                  "ko": "배추김치",
+                  "en": "Radish water kimchi",
+                  "ko": "동치미",
                   "level": "ok",
-                  "why": "Standard fermented napa cabbage kimchi contains no pork ingredients.",
+                  "why": "This is a refreshing radish water kimchi that contains no meat or pork products.",
                   "sources": [
-                    "https://kimchi.pusan.ac.kr/kimchi/43683/subview.do",
-                    "http://www.living-sense.co.kr/news/articleView.html?idxno=22407"
+                    "https://lifeofinvestliving.tistory.com/entry/%EA%B2%A8%EC%9A%B8-%EA%B9%80%EC%9E%A5-%EB%8F%99%EC%B9%98%EB%AF%B8-%ED%99%A9%EA%B8%88%EB%A0%88%EC%8B%9C%ED%94%BC%EF%BD%9C%EC%95%84%EC%82%AD%ED%95%98%EA%B3%A0-%EC%8B%9C%EC%9B%90%ED%95%9C-%EA%B5%AD%EB%AC%BC%EA%B9%80%EC%B9%98-%EB%A7%8C%EB%93%9C%EB%8A%94-%EB%B2%95",
+                    "https://www.tiktok.com/@kyoungmik/video/7592436726161804562"
+                  ],
+                  "certain": false
+                },
+                {
+                  "en": "Orange",
+                  "ko": "오렌지",
+                  "level": "ok",
+                  "why": "This is raw fresh fruit.",
+                  "sources": [
+                    "https://sangseek.com/communities/201096",
+                    "https://ko.postposmo.com/%EA%B0%84%ED%8E%B8%ED%95%98%EA%B3%A0-%EB%A7%9B%EC%9E%88%EB%8A%94-%EA%B1%B4%EA%B0%95%ED%95%9C-%EC%98%A4%EB%A0%8C%EC%A7%80-%EC%BF%A0%ED%82%A4-%EB%A0%88%EC%8B%9C%ED%94%BC"
                   ],
                   "certain": false
                 }
               ],
-              "skip_items": [
-                {
-                  "en": "Pork red pepper paste stew",
-                  "ko": "돼지고추장찌개",
-                  "level": "pork",
-                  "why": "The name itself says pork.",
-                  "sources": [],
-                  "certain": true
-                },
-                {
-                  "en": "Curry croquette",
-                  "ko": "카레고로케",
-                  "level": "pork",
-                  "why": "Curry croquettes can be made entirely with potatoes and vegetables or include minced pork.",
-                  "sources": [
-                    "https://www.bakingschool.co.kr/recipe/recipe/recipe_view/recipe_no/9622/page/1",
-                    "https://www.10000recipe.com/recipe/6893457"
-                  ],
-                  "certain": false
-                }
-              ],
-              "reason": "Main dish braised pollack is marked as containing pork, and stew contains pork",
+              "skip_items": [],
+              "reason": "The main meat dish contains pork, so this set meal is not recommended.",
               "site_marked": true,
-              "main_why": "Braised pollack is a seafood dish, but the pork mark suggests a shared broth, seasoning, or labeling error. The cafeteria marks it * (pork); ask to be sure.",
+              "main_why": "It is marked by the cafeteria and spicy gochujang bulgogi is made with pork.",
               "main_sources": [
-                "https://wtable.co.kr/recipes/JcbpU86SDaPVUCwuet9QsTCq",
-                "https://www.youtube.com/watch?v=RLCp-WO7SL0"
+                "https://cook82.tistory.com/13",
+                "https://www.instagram.com/p/Cxeqid6J616"
               ],
               "main_certain": false,
-              "main_level": "ask",
-              "ask_items": []
+              "main_level": "pork",
+              "ask_items": [
+                {
+                  "en": "Toowoomba hand-pulled dough soup",
+                  "ko": "투움바수제비",
+                  "level": "ask",
+                  "why": "Toowoomba cream sauce recipes commonly include diced bacon, though some versions use only shrimp.",
+                  "sources": [
+                    "https://www.instagram.com/reel/DBnhMp_iXQV",
+                    "https://www.youtube.com/shorts/ypXbqOcarPg"
+                  ],
+                  "certain": false
+                }
+              ]
             }
           ],
           "fixed_menu": false
@@ -373,41 +303,20 @@
           "name": "A La Carte",
           "type": "individual",
           "breakfast": {
-            "price": "1000 won",
-            "selling_time": "08:00~10:00",
-            "verdict": "NOT WORTH",
-            "main_dish": "Bean Sprout Bulgogi Bibimbap",
-            "main_dish_ko": "콩나물불고기비빔밥",
-            "reason": "Main dish bean sprout bulgogi bibimbap contains pork",
-            "site_marked": true,
-            "main_why": "It is marked and kongnamul bulgogi is fundamentally made with thinly sliced pork.",
-            "main_sources": [
-              "https://www.82cook.com/entiz/read.php?bn=10&num=1735737",
-              "https://www.youtube.com/watch?v=WcUaglt8SZg"
-            ],
-            "main_certain": false,
-            "main_level": "pork"
+            "price": "",
+            "selling_time": "",
+            "verdict": "NONE",
+            "main_dish": "Not served",
+            "main_dish_ko": "",
+            "reason": "Breakfast not served"
           },
           "selling_time": "11:00~14:00, 16:00~18:30",
           "note": "",
-          "safe_options": [
-            {
-              "en": "Kkanpung Chicken Rice Bowl",
-              "ko": "깐풍치킨덮밥",
-              "site_marked": false,
-              "level": "ok",
-              "why": "This dish consists of rice topped with deep-fried chicken in spicy garlic sauce.",
-              "sources": [
-                "https://www.instagram.com/p/DYb0DIgzspW",
-                "https://m.blog.naver.com/narawh/222617960503"
-              ],
-              "certain": false
-            }
-          ],
+          "safe_options": [],
           "avoid": [
             {
-              "en": "Tonkotsu Ramen",
-              "ko": "돈코츠라멘",
+              "en": "Flame-Flavored Spicy Pork Rice Bowl",
+              "ko": "불향제육덮밥",
               "site_marked": true,
               "level": "pork",
               "why": "The name itself says pork.",
@@ -415,26 +324,14 @@
               "certain": true
             },
             {
-              "en": "Bean sprout bulgogi bibimbap",
-              "ko": "콩나물불고기비빔밥",
+              "en": "Warm Buckwheat Noodles with Steamed Dumplings",
+              "ko": "온메밀국수*찐만두",
               "site_marked": true,
               "level": "pork",
-              "why": "It is marked and kongnamul bulgogi is fundamentally made with thinly sliced pork.",
+              "why": "It is marked by the cafeteria and the served steamed dumplings contain minced pork.",
               "sources": [
-                "https://www.82cook.com/entiz/read.php?bn=10&num=1735737",
-                "https://www.youtube.com/watch?v=WcUaglt8SZg"
-              ],
-              "certain": false
-            },
-            {
-              "en": "Tuna salad & crackers",
-              "ko": "참치샐러드&크래커",
-              "site_marked": true,
-              "level": "pork",
-              "why": "It is marked and cafeteria tuna salad spreads frequently blend in diced ham or bacon.",
-              "sources": [
-                "https://www.kurly.com/recipe/67bc0166a8f0982ea5921347",
-                "https://m.blog.naver.com/PostView.naver?blogId=firehouse79&logNo=223299826492"
+                "https://kkikkipp2.tistory.com/entry/찐만두-레시피-초간단-집에서-만드는-법",
+                "https://record2057.tistory.com/entry/homemade-dumplings-steamed-fried-sauce"
               ],
               "certain": false
             }
@@ -449,25 +346,37 @@
           "note": "",
           "safe_options": [
             {
-              "en": "Cup Tteokbokki",
-              "ko": "컵떡볶이",
+              "en": "Udon",
+              "ko": "우동",
               "site_marked": false,
               "level": "ok",
-              "why": "Standard street-style cup tteokbokki uses rice cakes, fish cakes, and sweet-spicy sauce.",
+              "why": "Standard cafeteria udon is served in a fish- and kelp-based dashi broth with fried tofu and scallions.",
               "sources": [
-                "https://www.threads.com/@iosono_kanana/post/DXOotcHAcMW/video-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EC%98%A4%EB%9E%9C%EB%A7%8C%EC%9D%B4%EC%A3%A0-%ED%95%99%EA%B5%90-%EC%95%9E%EC%97%90%EC%84%9C-%EC%82%AC%EB%A8%B9%EB%8D%98%EA%B7%B8-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EB%A7%9B%EC%9D%B4%EC%97%90%EC%9A%94%EC%A0%80%EB%8A%94-84%EB%85%84%EC%83%9D%EC%9D%B4%EB%9D%BC-100%EC%9B%90-%EC%A3%BC%EA%B3%A0-%EB%A8%B9%EC%97%88%EB%8A%94%EB%8D%B0%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EC%96%BC%EB%A7%88%EC%97%90-%EB%93%9C%EC%85%A8%EC%96%B4%EC%9A%94%EC%9D%B4%EA%B1%B0-%EA%B0%80%EA%B2%A9-%EC%96%98%EA%B8%B0%ED%95%98%EB%A9%B4%EB%82%98%EC%9D%B4-",
-                "https://www.instagram.com/popular/%E1%84%8F%E1%85%A5%E1%86%B8-%E1%84%84%E1%85%A5%E1%86%A8%E1%84%87%E1%85%A9%E1%86%A9%E1%84%8B%E1%85%B5"
+                "https://skdesu.com/ko/%EC%9A%B0%EB%8F%99-%EC%98%A4-%EB%A7%88%EC%B9%B4%EB%A1%9C%EB%8B%88-%EB%91%90%EA%BA%BC%EC%9A%B4-%EC%9D%BC%EB%B3%B8",
+                "https://tm2jp.rosthi.com/japanese-home-cooked-udon-recipe"
+              ],
+              "certain": false
+            },
+            {
+              "en": "Sweet and Crispy Fried Chicken",
+              "ko": "닭강정",
+              "site_marked": false,
+              "level": "ok",
+              "why": "This is a deep-fried glazed dish made entirely of chicken.",
+              "sources": [
+                "https://wtable.co.kr/recipes/tn8oH3KiDgr5HiWBhjP5o4hZ",
+                "https://www.youtube.com/watch?v=YocTCuM3opE"
               ],
               "certain": false
             }
           ],
           "avoid": [
             {
-              "en": "Ramen varieties",
+              "en": "Ramen Varieties",
               "ko": "라면류",
               "site_marked": false,
               "level": "pork",
-              "why": "Standard Korean commercial instant ramen soup bases almost always contain pork extract.",
+              "why": "Instant ramyeon broth powders frequently contain pork extract or pork bone base depending on the specific product used.",
               "sources": [
                 "https://food.yorida.com/entry/집에서도-맛집처럼-기본-라면-레시피-완벽-정리",
                 "https://note0826.tistory.com/entry/%EB%9D%BC%EB%A9%B4-%EB%A7%9B%EC%9E%88%EA%B2%8C-%EB%81%93%EC%9D%B4%EB%8A%94-%EB%B2%95%EA%B3%BC-%EB%8B%A4%EC%96%91%ED%95%9C-%EC%A1%B0%EB%A6%AC-%EB%B9%84%EB%B2%95-%EC%B4%9D%EC%A0%95%EB%A6%AC"
@@ -475,32 +384,20 @@
               "certain": false
             },
             {
-              "en": "Pork cutlet varieties",
+              "en": "Pork Cutlet Varieties",
               "ko": "돈가스류",
               "site_marked": true,
               "level": "pork",
               "why": "The name itself says pork.",
               "sources": [],
               "certain": true
-            },
-            {
-              "en": "Fried skewers",
-              "ko": "후라이드꼬치",
-              "site_marked": true,
-              "level": "pork",
-              "why": "It is marked and fried cafeteria skewers are typically made of pork cutlets or mixed pork sausages.",
-              "sources": [
-                "https://cookpick.kr/kkochigui-recipe",
-                "https://www.tiktok.com/@muknolja/video/7509421699465596168"
-              ],
-              "certain": false
             }
           ],
           "fixed_menu": true,
           "ask": []
         }
       ],
-      "date": "2026-12-15"
+      "date": "2026-12-22"
     },
     "Wednesday": {
       "day": "Wednesday",
@@ -513,88 +410,79 @@
               "time": "Lunch",
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
-              "verdict": "SAFE",
-              "main_dish": "Beef Bulgogi",
-              "main_dish_ko": "소불고기",
+              "verdict": "WORTH IT",
+              "main_dish": "Clam knife-cut noodles",
+              "main_dish_ko": "바지락칼국수",
               "safe_items": [
                 {
-                  "en": "Mixed grain rice",
-                  "ko": "잡곡밥",
+                  "en": "Extra rice",
+                  "ko": "추가밥",
                   "level": "ok",
-                  "why": "Steamed multigrain rice contains only grains and beans.",
+                  "why": "This is an extra portion of plain steamed rice.",
                   "sources": [
-                    "https://terms.naver.com/ncrEntry.naver?ncrDocId=fe96_9&dicId=koreanfood_200",
-                    "https://terms.naver.com/entry.naver?docId=1991526&cid=48161&categoryId=48196"
+                    "https://firstpocket34.tistory.com/entry/%EB%B0%98%EC%B0%AC-%EC%97%86%EC%9D%B4%EB%8F%84-%EB%A7%9B%EC%9E%88%EA%B2%8C-%ED%98%BC%EB%B0%A5%EC%A1%B1%EC%9D%84-%EC%9C%84%ED%95%9C-%EB%B0%A5-%EB%A0%88%EC%8B%9C%ED%94%BC-7%EA%B0%80%EC%A7%80",
+                    "https://www.instagram.com/popular/%EB%B0%A5"
                   ],
                   "certain": false
                 },
                 {
-                  "en": "Dried pollack hangover soup",
-                  "ko": "황태해장국",
+                  "en": "Seasoned chili leaves",
+                  "ko": "고춧잎무침",
                   "level": "ok",
-                  "why": "This hangover soup is brewed using dried pollack, vegetables, and tofu without pork.",
+                  "why": "This is a simple seasoned side dish made of chili pepper leaves.",
                   "sources": [
-                    "https://www.instagram.com/reel/DTxiyuyEabr",
-                    "https://www.10000recipe.com/recipe/7077586"
+                    "https://dubu-dewang.tistory.com/273",
+                    "https://www.instagram.com/reel/Da1YqmlyvMi"
                   ],
                   "certain": false
                 },
                 {
-                  "en": "Chicken yuringi",
-                  "ko": "치킨유린기",
+                  "en": "Fresh cabbage kimchi",
+                  "ko": "배추겉절이",
                   "level": "ok",
-                  "why": "This is a Chinese-style dish made of deep-fried chicken served with a citrus soy sauce.",
+                  "why": "This is freshly seasoned cabbage kimchi made without any pork.",
                   "sources": [
-                    "https://www.youtube.com/watch?v=CvnD7khWdec",
-                    "https://www.youtube.com/watch?v=O_GbmDMipII"
-                  ],
-                  "certain": false
-                },
-                {
-                  "en": "Seasoned bean sprouts with seaweed",
-                  "ko": "콩나물김가루무침",
-                  "level": "ok",
-                  "why": "This is a plant-based side dish of seasoned bean sprouts and crushed dried seaweed.",
-                  "sources": [
-                    "https://www.youtube.com/watch?v=cLxwikfeIj8",
-                    "https://m.blog.naver.com/slyeon/223119489309"
-                  ],
-                  "certain": false
-                },
-                {
-                  "en": "Stir-fried anchovies with cranberries",
-                  "ko": "크랜베리멸치볶음",
-                  "level": "ok",
-                  "why": "This is a traditional dry side dish of stir-fried tiny anchovies and cranberries.",
-                  "sources": [
-                    "https://www.10000recipe.com/recipe/6834706",
-                    "https://blog.naver.com/kimhy004/223441190267"
-                  ],
-                  "certain": false
-                },
-                {
-                  "en": "Baechu kimchi",
-                  "ko": "배추김치",
-                  "level": "ok",
-                  "why": "Standard fermented napa cabbage kimchi contains no pork ingredients.",
-                  "sources": [
-                    "https://kimchi.pusan.ac.kr/kimchi/43683/subview.do",
-                    "http://www.living-sense.co.kr/news/articleView.html?idxno=22407"
+                    "https://backyounge.tistory.com/entry/%EB%B0%B0%EC%B6%94%EA%B2%89%EC%A0%88%EC%9D%B4-%EB%A0%88%EC%8B%9C%ED%94%BC-%EA%B3%A0%EA%B9%83%EC%A7%91-%EB%B0%94%EB%A1%9C-%EA%B7%B8-%EB%A7%9B-%EC%95%84%EC%82%AD%ED%95%A8%EC%9D%98-%EB%B9%84%EB%B0%80-%EB%A0%88%EC%8B%9C%ED%94%BC",
+                    "https://terms.naver.com/ncrEntry.naver?ncrDocId=fe97_69&dicId=world_koreanfood"
                   ],
                   "certain": false
                 }
               ],
-              "skip_items": [],
-              "reason": "All items including beef bulgogi and chicken yuringi are pork-free",
+              "skip_items": [
+                {
+                  "en": "Crispy fried dumplings",
+                  "ko": "겉바속촉군만두",
+                  "level": "pork",
+                  "why": "It is marked by the cafeteria and mandu fillings typically contain minced pork.",
+                  "sources": [
+                    "https://record2057.tistory.com/entry/homemade-dumplings-steamed-fried-sauce",
+                    "https://www.10000recipe.com/recipe/6904263"
+                  ],
+                  "certain": false
+                }
+              ],
+              "reason": "The main clam noodle soup is pork-free, but skip the fried dumplings as they contain pork.",
               "site_marked": false,
-              "main_why": "This is marinated Korean bulgogi made specifically with beef.",
+              "main_why": "This is a noodle soup made with fresh clams and seafood or vegetable broth.",
               "main_sources": [
-                "https://www.instagram.com/reel/DHTVhNqJ_rq",
-                "https://www.wikifoodie.co.kr/news/articleView.html?idxno=8984"
+                "https://withpoopoosiru.tistory.com/246",
+                "https://www.instagram.com/popular/%EB%B0%94%EC%A7%80%EB%9D%BD%EC%B9%BC%EA%B5%AD%EC%88%98-%EC%B9%BC%EB%A1%9C%EB%A6%AC"
               ],
               "main_certain": false,
               "main_level": "ok",
-              "ask_items": []
+              "ask_items": [
+                {
+                  "en": "Stir-fried fish cake, glass noodles, and garlic scapes",
+                  "ko": "잡채어묵마늘쫑볶음",
+                  "level": "ask",
+                  "why": "This is a stir-fry of garlic scapes and noodle-stuffed fish cakes, typically made without meat. Our name check or a manual correction flags it; ask to be sure.",
+                  "sources": [
+                    "https://www.10000recipe.com/recipe/7002780",
+                    "https://guna.tistory.com/entry/%EB%A7%88%EB%8A%98%EC%AB%91-%EB%B0%91%EB%B0%98%EC%B0%AC-3%EA%B0%80%EC%A7%80"
+                  ],
+                  "certain": false
+                }
+              ]
             }
           ],
           "fixed_menu": false
@@ -603,80 +491,32 @@
           "name": "A La Carte",
           "type": "individual",
           "breakfast": {
-            "price": "1000 won",
-            "selling_time": "08:00~10:00",
-            "verdict": "NOT WORTH",
-            "main_dish": "Short Rib Soup",
-            "main_dish_ko": "갈비탕",
-            "reason": "Main dish galbitang is marked with pork, and spam tofu contains pork",
-            "site_marked": true,
-            "main_why": "It is marked and cheap cafeteria versions often use pork ribs or pork-based broth.",
-            "main_sources": [
-              "https://www.instagram.com/reel/DIbO1hhpXtb",
-              "https://terms.naver.com/entry.naver?docId=5695807&categoryId=63045&cid=42701"
-            ],
-            "main_certain": false,
-            "main_level": "pork"
+            "price": "",
+            "selling_time": "",
+            "verdict": "NONE",
+            "main_dish": "Not served",
+            "main_dish_ko": "",
+            "reason": "Breakfast not served"
           },
           "selling_time": "11:00~14:00, 16:00~18:30",
           "note": "",
           "safe_options": [],
           "avoid": [
             {
-              "en": "Sliced pork belly rice bowl",
-              "ko": "대패삼겹덮밥",
+              "en": "Double Hamburg Steak Set",
+              "ko": "더블함박정식",
               "site_marked": true,
               "level": "pork",
-              "why": "The name itself says pork.",
-              "sources": [],
-              "certain": true
-            },
-            {
-              "en": "Pork kimchi stew",
-              "ko": "돼지김치찌개",
-              "site_marked": true,
-              "level": "pork",
-              "why": "The name itself says pork.",
-              "sources": [],
-              "certain": true
-            },
-            {
-              "en": "Short rib soup",
-              "ko": "갈비탕",
-              "site_marked": true,
-              "level": "pork",
-              "why": "It is marked and cheap cafeteria versions often use pork ribs or pork-based broth.",
+              "why": "It is marked by the cafeteria and hamburg steak patties are typically prepared with ground pork or a beef-pork blend.",
               "sources": [
-                "https://www.instagram.com/reel/DIbO1hhpXtb",
-                "https://terms.naver.com/entry.naver?docId=5695807&categoryId=63045&cid=42701"
+                "https://m.blog.naver.com/slds2/10184926754",
+                "https://www.youtube.com/watch?v=U-p4A55-234"
               ],
               "certain": false
-            },
-            {
-              "en": "Spam and braised tofu",
-              "ko": "스팸두부조림",
-              "site_marked": true,
-              "level": "pork",
-              "why": "The name itself says pork.",
-              "sources": [],
-              "certain": true
             }
           ],
           "fixed_menu": false,
-          "ask": [
-            {
-              "en": "Fried squid rings",
-              "ko": "오징어링튀김",
-              "site_marked": true,
-              "level": "ask",
-              "why": "Fried squid rings are seafood, but the pork mark may indicate pork fat in processed rings or a cross-contamination warning. The cafeteria marks it * (pork); ask to be sure.",
-              "sources": [
-                "https://v.daum.net/v/Ytn55GtsXY",
-                "https://lounge.kurly.com/recipe/67c688d3491a594b6da5ea4a"
-              ],
-              "certain": false
-            }
-          ]
+          "ask": []
         },
         {
           "name": "Snack Bar",
@@ -685,25 +525,37 @@
           "note": "",
           "safe_options": [
             {
-              "en": "Cup Tteokbokki",
-              "ko": "컵떡볶이",
+              "en": "Udon",
+              "ko": "우동",
               "site_marked": false,
               "level": "ok",
-              "why": "Standard street-style cup tteokbokki uses rice cakes, fish cakes, and sweet-spicy sauce.",
+              "why": "Standard cafeteria udon is served in a fish- and kelp-based dashi broth with fried tofu and scallions.",
               "sources": [
-                "https://www.threads.com/@iosono_kanana/post/DXOotcHAcMW/video-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EC%98%A4%EB%9E%9C%EB%A7%8C%EC%9D%B4%EC%A3%A0-%ED%95%99%EA%B5%90-%EC%95%9E%EC%97%90%EC%84%9C-%EC%82%AC%EB%A8%B9%EB%8D%98%EA%B7%B8-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EB%A7%9B%EC%9D%B4%EC%97%90%EC%9A%94%EC%A0%80%EB%8A%94-84%EB%85%84%EC%83%9D%EC%9D%B4%EB%9D%BC-100%EC%9B%90-%EC%A3%BC%EA%B3%A0-%EB%A8%B9%EC%97%88%EB%8A%94%EB%8D%B0%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EC%96%BC%EB%A7%88%EC%97%90-%EB%93%9C%EC%85%A8%EC%96%B4%EC%9A%94%EC%9D%B4%EA%B1%B0-%EA%B0%80%EA%B2%A9-%EC%96%98%EA%B8%B0%ED%95%98%EB%A9%B4%EB%82%98%EC%9D%B4-",
-                "https://www.instagram.com/popular/%E1%84%8F%E1%85%A5%E1%86%B8-%E1%84%84%E1%85%A5%E1%86%A8%E1%84%87%E1%85%A9%E1%86%A9%E1%84%8B%E1%85%B5"
+                "https://skdesu.com/ko/%EC%9A%B0%EB%8F%99-%EC%98%A4-%EB%A7%88%EC%B9%B4%EB%A1%9C%EB%8B%88-%EB%91%90%EA%BA%BC%EC%9A%B4-%EC%9D%BC%EB%B3%B8",
+                "https://tm2jp.rosthi.com/japanese-home-cooked-udon-recipe"
+              ],
+              "certain": false
+            },
+            {
+              "en": "Sweet and Crispy Fried Chicken",
+              "ko": "닭강정",
+              "site_marked": false,
+              "level": "ok",
+              "why": "This is a deep-fried glazed dish made entirely of chicken.",
+              "sources": [
+                "https://wtable.co.kr/recipes/tn8oH3KiDgr5HiWBhjP5o4hZ",
+                "https://www.youtube.com/watch?v=YocTCuM3opE"
               ],
               "certain": false
             }
           ],
           "avoid": [
             {
-              "en": "Ramen varieties",
+              "en": "Ramen Varieties",
               "ko": "라면류",
               "site_marked": false,
               "level": "pork",
-              "why": "Standard Korean commercial instant ramen soup bases almost always contain pork extract.",
+              "why": "Instant ramyeon broth powders frequently contain pork extract or pork bone base depending on the specific product used.",
               "sources": [
                 "https://food.yorida.com/entry/집에서도-맛집처럼-기본-라면-레시피-완벽-정리",
                 "https://note0826.tistory.com/entry/%EB%9D%BC%EB%A9%B4-%EB%A7%9B%EC%9E%88%EA%B2%8C-%EB%81%93%EC%9D%B4%EB%8A%94-%EB%B2%95%EA%B3%BC-%EB%8B%A4%EC%96%91%ED%95%9C-%EC%A1%B0%EB%A6%AC-%EB%B9%84%EB%B2%95-%EC%B4%9D%EC%A0%95%EB%A6%AC"
@@ -711,32 +563,20 @@
               "certain": false
             },
             {
-              "en": "Pork cutlet varieties",
+              "en": "Pork Cutlet Varieties",
               "ko": "돈가스류",
               "site_marked": true,
               "level": "pork",
               "why": "The name itself says pork.",
               "sources": [],
               "certain": true
-            },
-            {
-              "en": "Fried skewers",
-              "ko": "후라이드꼬치",
-              "site_marked": true,
-              "level": "pork",
-              "why": "It is marked and fried cafeteria skewers are typically made of pork cutlets or mixed pork sausages.",
-              "sources": [
-                "https://cookpick.kr/kkochigui-recipe",
-                "https://www.tiktok.com/@muknolja/video/7509421699465596168"
-              ],
-              "certain": false
             }
           ],
           "fixed_menu": true,
           "ask": []
         }
       ],
-      "date": "2026-12-16"
+      "date": "2026-12-23"
     },
     "Thursday": {
       "day": "Thursday",
@@ -750,91 +590,75 @@
               "price": "6000 won",
               "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
               "verdict": "NOT WORTH",
-              "main_dish": "Pork and Rice Soup with Spicy Seasoning Paste",
-              "main_dish_ko": "돼지국밥&다대기",
+              "main_dish": "BBQ pork ribs, french fries, and black tiger cheese shrimp",
+              "main_dish_ko": "바베큐폭립&감자튀김&블랙타이거치즈새우",
               "safe_items": [
                 {
-                  "en": "White rice",
-                  "ko": "백미밥",
+                  "en": "Curled mallow soup",
+                  "ko": "아욱국",
                   "level": "ok",
-                  "why": "Plain steamed white rice contains no pork.",
+                  "why": "This is a traditional soybean paste soup made with mallow leaves and dried shrimp or anchovy broth.",
                   "sources": [
-                    "https://www.instagram.com/p/Cym7BmdBohk",
-                    "https://m.blog.naver.com/jin5194/223266397051"
+                    "https://ppunwife.tistory.com",
+                    "https://ilovekfood.com/kfood/content/content_view.asp?mcat=1&idx=806767"
                   ],
                   "certain": false
                 },
                 {
-                  "en": "Fried vegetables",
-                  "ko": "야채튀김",
+                  "en": "Cajun chicken salad",
+                  "ko": "케이준치킨샐러드",
                   "level": "ok",
-                  "why": "These are deep-fried fritters made entirely from shredded vegetables.",
+                  "why": "This salad is topped with breaded and fried chicken tenderloins.",
                   "sources": [
-                    "https://www.youtube.com/watch?v=VMG5HYDS_4s",
-                    "https://amyzzung.tistory.com/1550"
+                    "https://www.youtube.com/watch?v=MLpCRBEczZw",
+                    "https://amyzzung.tistory.com/125"
                   ],
                   "certain": false
                 },
                 {
-                  "en": "Spicy freshwater snail salad",
-                  "ko": "우렁초무침",
+                  "en": "Cucumber pickles",
+                  "ko": "오이피클",
                   "level": "ok",
-                  "why": "This dish consists of freshwater snails tossed with fresh vegetables in a sweet and sour sauce.",
+                  "why": "This is pickled cucumber in vinegar, water, and sugar.",
                   "sources": [
-                    "https://m.cafe.daum.net/shyangg777/cmg6/10?listURI=%2Fshyangg777%2Fcmg6",
-                    "https://www.10000recipe.com/recipe/7062641"
+                    "https://terms.naver.com/entry.naver?docId=1991415",
+                    "https://m.blog.naver.com/elarpi/224383442895"
                   ],
                   "certain": false
                 },
                 {
-                  "en": "Chili and onion",
-                  "ko": "고추&양파",
+                  "en": "Strawberry brownie",
+                  "ko": "딸기브라우니",
                   "level": "ok",
-                  "why": "This is a simple raw vegetable side dish of chili peppers and onions.",
+                  "why": "This is a sweet baked dessert made of chocolate and strawberries.",
                   "sources": [
-                    "https://www.youtube.com/watch?v=m5PwiMTCwpc&vl=ko",
-                    "https://www.vegemil.co.kr/webzine/Q2_2026/sub04"
-                  ],
-                  "certain": false
-                },
-                {
-                  "en": "Kkakdugi (radish kimchi)",
-                  "ko": "깍두기",
-                  "level": "ok",
-                  "why": "Radish kimchi is made with radishes, seasonings, and seafood-based fish sauce.",
-                  "sources": [
-                    "https://rich100477.tistory.com/entry/%EA%B9%8D%EB%91%90%EA%B8%B0-%EB%A0%88%EC%8B%9C%ED%94%BC-%E2%80%93-%EC%95%84%EC%82%AD%ED%95%98%EA%B3%A0-%EC%8B%9C%EC%9B%90%ED%95%9C-%ED%95%9C%EA%B5%AD-%EC%A0%84%ED%86%B5-%EB%B0%98%EC%B0%AC",
-                    "https://moneymaniflex.tistory.com/entry/%EA%B9%80%EC%9E%A5%EC%B2%A0-%EC%95%8C%ED%86%A0%EB%9E%80-%EC%B6%94%EC%B2%9C-%EC%B4%9D%EA%B0%81%EA%B9%80%EC%B9%98-%EA%B9%8D%EB%91%90%EA%B8%B0-%EB%A0%88%EC%8B%9C%ED%94%BC-%EC%B4%9D%EC%A0%95%EB%A6%AC"
+                    "https://foodess.com/strawberry-brownies-recipe",
+                    "https://www.youtube.com/watch?v=QLJSc6Jgzzs"
                   ],
                   "certain": false
                 }
               ],
               "skip_items": [
                 {
-                  "en": "Steamed sundae with chives",
-                  "ko": "순대부추찜",
+                  "en": "Rose spaghetti",
+                  "ko": "로제스파게티",
                   "level": "pork",
-                  "why": "The name itself says pork.",
-                  "sources": [],
-                  "certain": true
-                },
-                {
-                  "en": "Ssamjang (seasoned soybean paste)",
-                  "ko": "쌈장",
-                  "level": "pork",
-                  "why": "It is marked and cafeteria ssamjang frequently incorporates minced pork for added flavor.",
+                  "why": "It is marked by the cafeteria, and rose pasta recipes commonly incorporate bacon or ham.",
                   "sources": [
-                    "https://www.wikitree.co.kr/articles/1045602",
-                    "https://v.daum.net/v/HlHNAbSglP"
+                    "https://m.blog.naver.com/limeshampoo/223418104655",
+                    "https://www.instagram.com/popular/%EC%A7%91%EC%97%90%EC%84%9C-%EC%8A%A4%ED%8C%8C%EA%B2%8C%ED%8B%B0-%EB%A7%8C%EB%93%A4%EA%B8%B0"
                   ],
                   "certain": false
                 }
               ],
-              "reason": "Main dish pork and rice soup and steamed blood sausage contain pork",
+              "reason": "The main Christmas special contains pork ribs, and the pasta also contains pork.",
               "site_marked": true,
-              "main_why": "The name itself says pork.",
-              "main_sources": [],
-              "main_certain": true,
+              "main_why": "Barbecue ribs (폭립) are made from pork ribs.",
+              "main_sources": [
+                "https://www.10000recipe.com/recipe/6870497",
+                "https://url-food.tistory.com/289"
+              ],
+              "main_certain": false,
               "main_level": "pork",
               "ask_items": []
             }
@@ -845,64 +669,38 @@
           "name": "A La Carte",
           "type": "individual",
           "breakfast": {
-            "price": "1000 won",
-            "selling_time": "08:00~10:00",
-            "verdict": "NOT WORTH",
-            "main_dish": "Black Pork Sirloin Cutlet",
-            "main_dish_ko": "블랙등심돈까스",
-            "reason": "Main dish black pork sirloin cutlet contains pork",
-            "site_marked": true,
-            "main_why": "The name itself says pork.",
-            "main_sources": [],
-            "main_certain": true,
-            "main_level": "pork"
+            "price": "",
+            "selling_time": "",
+            "verdict": "NONE",
+            "main_dish": "Not served",
+            "main_dish_ko": "",
+            "reason": "Breakfast not served"
           },
-          "selling_time": "11:00~14:00, 16:00~18:30",
+          "selling_time": "11:00~11:40",
           "note": "",
           "safe_options": [],
           "avoid": [
             {
-              "en": "Jjiggo-style rice bowl",
-              "ko": "지지고st덮밥",
+              "en": "BBQ Pork Ribs, French Fries, and Black Tiger Cheese Shrimp",
+              "ko": "바베큐폭립&감자튀김&블랙타이거치즈새우",
               "site_marked": true,
               "level": "pork",
-              "why": "It is marked and GGgo-style stir-fried cup rice typically includes bacon or pork slices.",
+              "why": "Barbecue ribs (폭립) are made from pork ribs.",
               "sources": [
-                "https://www.youtube.com/watch?v=h7q_jyCwtTg",
-                "https://m.health.chosun.com/mildang365/html/news/20260305175140.html"
+                "https://www.10000recipe.com/recipe/6870497",
+                "https://url-food.tistory.com/289"
               ],
               "certain": false
             },
             {
-              "en": "Mini bibimbap (served with soybean paste stew)",
-              "ko": "미니비빔밥",
+              "en": "Rose Spaghetti",
+              "ko": "로제스파게티",
               "site_marked": true,
               "level": "pork",
-              "why": "It is marked and cafeteria bibimbap typically includes minced pork toppings or pork-fried chili paste.",
+              "why": "It is marked by the cafeteria, and rose pasta recipes commonly incorporate bacon or ham.",
               "sources": [
-                "https://localbite.tistory.com/entry/%F0%9F%8D%9A-%EC%A7%91%EC%97%90%EC%84%9C-%EC%89%BD%EA%B2%8C-%EB%A7%8C%EB%93%9C%EB%8A%94-%EB%B9%84%EB%B9%94%EB%B0%A5-%EB%A0%88%EC%8B%9C%ED%94%BC-%ED%99%A9%EA%B8%88%EB%B9%84%EC%9C%A8-%EC%96%91%EB%85%90%EC%9E%A5-%EA%B3%B5%EA%B0%9C-%F0%9F%8D%9A",
-                "https://omune.de/ko/blog/bibimbap-das-perfekte-koreanische-reisgericht-fuer-jeden-tag"
-              ],
-              "certain": false
-            },
-            {
-              "en": "Black pork sirloin cutlet",
-              "ko": "블랙등심돈까스",
-              "site_marked": true,
-              "level": "pork",
-              "why": "The name itself says pork.",
-              "sources": [],
-              "certain": true
-            },
-            {
-              "en": "Stir-fried fish cakes with boiled egg",
-              "ko": "어묵볶이&삶은계란",
-              "site_marked": true,
-              "level": "pork",
-              "why": "It is marked and cafeteria tteokbokki-style dishes commonly mix in mini pork sausages.",
-              "sources": [
-                "https://www.tiktok.com/@hyeya_tv/video/7484597982558424327",
-                "https://simcook1.tistory.com/157"
+                "https://m.blog.naver.com/limeshampoo/223418104655",
+                "https://www.instagram.com/popular/%EC%A7%91%EC%97%90%EC%84%9C-%EC%8A%A4%ED%8C%8C%EA%B2%8C%ED%8B%B0-%EB%A7%8C%EB%93%A4%EA%B8%B0"
               ],
               "certain": false
             }
@@ -917,25 +715,37 @@
           "note": "",
           "safe_options": [
             {
-              "en": "Cup Tteokbokki",
-              "ko": "컵떡볶이",
+              "en": "Udon",
+              "ko": "우동",
               "site_marked": false,
               "level": "ok",
-              "why": "Standard street-style cup tteokbokki uses rice cakes, fish cakes, and sweet-spicy sauce.",
+              "why": "Standard cafeteria udon is served in a fish- and kelp-based dashi broth with fried tofu and scallions.",
               "sources": [
-                "https://www.threads.com/@iosono_kanana/post/DXOotcHAcMW/video-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EC%98%A4%EB%9E%9C%EB%A7%8C%EC%9D%B4%EC%A3%A0-%ED%95%99%EA%B5%90-%EC%95%9E%EC%97%90%EC%84%9C-%EC%82%AC%EB%A8%B9%EB%8D%98%EA%B7%B8-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EB%A7%9B%EC%9D%B4%EC%97%90%EC%9A%94%EC%A0%80%EB%8A%94-84%EB%85%84%EC%83%9D%EC%9D%B4%EB%9D%BC-100%EC%9B%90-%EC%A3%BC%EA%B3%A0-%EB%A8%B9%EC%97%88%EB%8A%94%EB%8D%B0%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EC%96%BC%EB%A7%88%EC%97%90-%EB%93%9C%EC%85%A8%EC%96%B4%EC%9A%94%EC%9D%B4%EA%B1%B0-%EA%B0%80%EA%B2%A9-%EC%96%98%EA%B8%B0%ED%95%98%EB%A9%B4%EB%82%98%EC%9D%B4-",
-                "https://www.instagram.com/popular/%E1%84%8F%E1%85%A5%E1%86%B8-%E1%84%84%E1%85%A5%E1%86%A8%E1%84%87%E1%85%A9%E1%86%A9%E1%84%8B%E1%85%B5"
+                "https://skdesu.com/ko/%EC%9A%B0%EB%8F%99-%EC%98%A4-%EB%A7%88%EC%B9%B4%EB%A1%9C%EB%8B%88-%EB%91%90%EA%BA%BC%EC%9A%B4-%EC%9D%BC%EB%B3%B8",
+                "https://tm2jp.rosthi.com/japanese-home-cooked-udon-recipe"
+              ],
+              "certain": false
+            },
+            {
+              "en": "Sweet and Crispy Fried Chicken",
+              "ko": "닭강정",
+              "site_marked": false,
+              "level": "ok",
+              "why": "This is a deep-fried glazed dish made entirely of chicken.",
+              "sources": [
+                "https://wtable.co.kr/recipes/tn8oH3KiDgr5HiWBhjP5o4hZ",
+                "https://www.youtube.com/watch?v=YocTCuM3opE"
               ],
               "certain": false
             }
           ],
           "avoid": [
             {
-              "en": "Ramen varieties",
+              "en": "Ramen Varieties",
               "ko": "라면류",
               "site_marked": false,
               "level": "pork",
-              "why": "Standard Korean commercial instant ramen soup bases almost always contain pork extract.",
+              "why": "Instant ramyeon broth powders frequently contain pork extract or pork bone base depending on the specific product used.",
               "sources": [
                 "https://food.yorida.com/entry/집에서도-맛집처럼-기본-라면-레시피-완벽-정리",
                 "https://note0826.tistory.com/entry/%EB%9D%BC%EB%A9%B4-%EB%A7%9B%EC%9E%88%EA%B2%8C-%EB%81%93%EC%9D%B4%EB%8A%94-%EB%B2%95%EA%B3%BC-%EB%8B%A4%EC%96%91%ED%95%9C-%EC%A1%B0%EB%A6%AC-%EB%B9%84%EB%B2%95-%EC%B4%9D%EC%A0%95%EB%A6%AC"
@@ -943,32 +753,20 @@
               "certain": false
             },
             {
-              "en": "Pork cutlet varieties",
+              "en": "Pork Cutlet Varieties",
               "ko": "돈가스류",
               "site_marked": true,
               "level": "pork",
               "why": "The name itself says pork.",
               "sources": [],
               "certain": true
-            },
-            {
-              "en": "Fried skewers",
-              "ko": "후라이드꼬치",
-              "site_marked": true,
-              "level": "pork",
-              "why": "It is marked and fried cafeteria skewers are typically made of pork cutlets or mixed pork sausages.",
-              "sources": [
-                "https://cookpick.kr/kkochigui-recipe",
-                "https://www.tiktok.com/@muknolja/video/7509421699465596168"
-              ],
-              "certain": false
             }
           ],
           "fixed_menu": true,
           "ask": []
         }
       ],
-      "date": "2026-12-17"
+      "date": "2026-12-24"
     },
     "Friday": {
       "day": "Friday",
@@ -979,91 +777,14 @@
           "meals": [
             {
               "time": "Lunch",
-              "price": "6000 won",
-              "selling_time": "11:40~13:30 (also 11:00~11:40 at the A La Carte hall)",
-              "verdict": "ASK",
-              "main_dish": "Smoked Duck and Vegetable Steam",
-              "main_dish_ko": "훈제오리야채찜",
-              "safe_items": [
-                {
-                  "en": "Mixed grain rice",
-                  "ko": "잡곡밥",
-                  "level": "ok",
-                  "why": "Steamed multigrain rice contains only grains and beans.",
-                  "sources": [
-                    "https://terms.naver.com/ncrEntry.naver?ncrDocId=fe96_9&dicId=koreanfood_200",
-                    "https://terms.naver.com/entry.naver?docId=1991526&cid=48161&categoryId=48196"
-                  ],
-                  "certain": false
-                },
-                {
-                  "en": "Spicy Cheongyang mussel soup",
-                  "ko": "청양홍합탕",
-                  "level": "ok",
-                  "why": "This is a seafood soup made from boiled mussels and spicy chili peppers.",
-                  "sources": [
-                    "https://www.instagram.com/popular/%E1%84%92%E1%85%A9%E1%86%BC%E1%84%92%E1%85%A1%E1%86%B8%E1%84%90%E1%85%A1%E1%86%BC",
-                    "https://amyzzung.tistory.com/420"
-                  ],
-                  "certain": false
-                },
-                {
-                  "en": "Spicy shirataki noodles",
-                  "ko": "비빔실곤약",
-                  "level": "ok",
-                  "why": "Spicy mixed konjac noodles are prepared with vegetables and chili sauce.",
-                  "sources": [
-                    "https://m.blog.naver.com/sanchna/221020424163",
-                    "https://www.youtube.com/watch?v=QwsI6S2gQNI"
-                  ],
-                  "certain": false
-                },
-                {
-                  "en": "Honey cheese tomato",
-                  "ko": "꿀치즈토마토",
-                  "level": "ok",
-                  "why": "This is a fresh salad made only of tomatoes, cheese, and honey.",
-                  "sources": [
-                    "https://mealsplan.org/recipes/standard/%EA%BF%80%EC%B9%98%EC%A6%88%ED%86%A0%EB%A7%88%ED%86%A0",
-                    "https://www.instagram.com/popular/%EA%BF%80%EC%B9%98%EC%A6%88%ED%86%A0%EB%A7%88%ED%86%A0"
-                  ],
-                  "certain": false
-                },
-                {
-                  "en": "Baechu kimchi",
-                  "ko": "배추김치",
-                  "level": "ok",
-                  "why": "Standard fermented napa cabbage kimchi contains no pork ingredients.",
-                  "sources": [
-                    "https://kimchi.pusan.ac.kr/kimchi/43683/subview.do",
-                    "http://www.living-sense.co.kr/news/articleView.html?idxno=22407"
-                  ],
-                  "certain": false
-                }
-              ],
-              "skip_items": [
-                {
-                  "en": "Neobiani with seasoned sea sandwort greens",
-                  "ko": "너비아니&세발무침",
-                  "level": "pork",
-                  "why": "It is marked and cafeteria neobiani patties are processed meats commonly mixed with pork.",
-                  "sources": [
-                    "https://www.youtube.com/watch?v=R5wQkfAERzM",
-                    "https://www.10000recipe.com/recipe/6932315"
-                  ],
-                  "certain": false
-                }
-              ],
-              "reason": "Main dish smoked duck is marked as containing pork, and neobiani patty contains pork",
-              "site_marked": true,
-              "main_why": "Steamed duck and vegetables contains no pork normally, so the asterisk may indicate added sausages or a mistake. The cafeteria marks it * (pork); ask to be sure.",
-              "main_sources": [
-                "https://www.tiktok.com/@healingcook/video/7365857295999307016",
-                "https://www.instagram.com/reel/DKzMlI_zsW8"
-              ],
-              "main_certain": false,
-              "main_level": "ask",
-              "ask_items": []
+              "price": "",
+              "selling_time": "",
+              "verdict": "NONE",
+              "main_dish": "Not served",
+              "main_dish_ko": "",
+              "safe_items": [],
+              "skip_items": [],
+              "reason": "Closed for Christmas"
             }
           ],
           "fixed_menu": false
@@ -1072,139 +793,32 @@
           "name": "A La Carte",
           "type": "individual",
           "breakfast": {
-            "price": "1000 won",
-            "selling_time": "08:00~10:00",
-            "verdict": "NOT WORTH",
-            "main_dish": "Pork Neck Kimchi Stew",
-            "main_dish_ko": "목살김치찌개",
-            "reason": "Main dish pork neck kimchi stew and meat pancakes contain pork",
-            "site_marked": true,
-            "main_why": "The name itself says pork.",
-            "main_sources": [],
-            "main_certain": true,
-            "main_level": "pork"
+            "price": "",
+            "selling_time": "",
+            "verdict": "NONE",
+            "main_dish": "Not served",
+            "main_dish_ko": "",
+            "reason": "Breakfast not served"
           },
-          "selling_time": "11:00~14:00, 16:00~18:30",
-          "note": "",
+          "selling_time": "",
+          "note": "Closed for Christmas",
           "safe_options": [],
-          "avoid": [
-            {
-              "en": "Pork kimchi rice bowl",
-              "ko": "돈육김치덮밥",
-              "site_marked": true,
-              "level": "pork",
-              "why": "The name itself says pork.",
-              "sources": [],
-              "certain": true
-            },
-            {
-              "en": "King dumpling hot pot",
-              "ko": "왕만두전골",
-              "site_marked": false,
-              "level": "pork",
-              "why": "Korean king dumplings (wangmandu) are traditionally and commercially filled with minced pork.",
-              "sources": [
-                "https://store.emart.com/detectLife/detectLife_detail.do?YY_MM=1711&FILE_NM=02_01",
-                "https://m.blog.naver.com/love_ull/223912261339"
-              ],
-              "certain": false
-            },
-            {
-              "en": "Pork neck kimchi stew",
-              "ko": "목살김치찌개",
-              "site_marked": true,
-              "level": "pork",
-              "why": "The name itself says pork.",
-              "sources": [],
-              "certain": true
-            },
-            {
-              "en": "Meat pancakes",
-              "ko": "육전",
-              "site_marked": true,
-              "level": "pork",
-              "why": "It is marked and cheap cafeterias routinely use pork cuts rather than beef to make meat pancakes.",
-              "sources": [
-                "https://www.wikifoodie.co.kr/news/articleView.html?idxno=541",
-                "https://sourmong.tistory.com/43"
-              ],
-              "certain": false
-            },
-            {
-              "en": "Seaweed roll and rice cake gangjeong",
-              "ko": "김말이떡강정",
-              "site_marked": true,
-              "level": "pork",
-              "why": "It is marked and cafeteria-style tteokgangjeong often includes mini pork sausages.",
-              "sources": [
-                "https://blog.naver.com/ivory27/220701699485",
-                "https://blog.naver.com/lkhone1/221238705056?viewType=pc"
-              ],
-              "certain": false
-            }
-          ],
+          "avoid": [],
           "fixed_menu": false,
           "ask": []
         },
         {
           "name": "Snack Bar",
           "type": "individual",
-          "selling_time": "11:00~14:00, 16:00~18:30",
-          "note": "",
-          "safe_options": [
-            {
-              "en": "Cup Tteokbokki",
-              "ko": "컵떡볶이",
-              "site_marked": false,
-              "level": "ok",
-              "why": "Standard street-style cup tteokbokki uses rice cakes, fish cakes, and sweet-spicy sauce.",
-              "sources": [
-                "https://www.threads.com/@iosono_kanana/post/DXOotcHAcMW/video-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EC%98%A4%EB%9E%9C%EB%A7%8C%EC%9D%B4%EC%A3%A0-%ED%95%99%EA%B5%90-%EC%95%9E%EC%97%90%EC%84%9C-%EC%82%AC%EB%A8%B9%EB%8D%98%EA%B7%B8-%EC%BB%B5%EB%96%A1%EB%B3%B6%EC%9D%B4-%EB%A7%9B%EC%9D%B4%EC%97%90%EC%9A%94%EC%A0%80%EB%8A%94-84%EB%85%84%EC%83%9D%EC%9D%B4%EB%9D%BC-100%EC%9B%90-%EC%A3%BC%EA%B3%A0-%EB%A8%B9%EC%97%88%EB%8A%94%EB%8D%B0%EC%97%AC%EB%9F%AC%EB%B6%84%EC%9D%80-%EC%96%BC%EB%A7%88%EC%97%90-%EB%93%9C%EC%85%A8%EC%96%B4%EC%9A%94%EC%9D%B4%EA%B1%B0-%EA%B0%80%EA%B2%A9-%EC%96%98%EA%B8%B0%ED%95%98%EB%A9%B4%EB%82%98%EC%9D%B4-",
-                "https://www.instagram.com/popular/%E1%84%8F%E1%85%A5%E1%86%B8-%E1%84%84%E1%85%A5%E1%86%A8%E1%84%87%E1%85%A9%E1%86%A9%E1%84%8B%E1%85%B5"
-              ],
-              "certain": false
-            }
-          ],
-          "avoid": [
-            {
-              "en": "Ramen varieties",
-              "ko": "라면류",
-              "site_marked": false,
-              "level": "pork",
-              "why": "Standard Korean commercial instant ramen soup bases almost always contain pork extract.",
-              "sources": [
-                "https://food.yorida.com/entry/집에서도-맛집처럼-기본-라면-레시피-완벽-정리",
-                "https://note0826.tistory.com/entry/%EB%9D%BC%EB%A9%B4-%EB%A7%9B%EC%9E%88%EA%B2%8C-%EB%81%93%EC%9D%B4%EB%8A%94-%EB%B2%95%EA%B3%BC-%EB%8B%A4%EC%96%91%ED%95%9C-%EC%A1%B0%EB%A6%AC-%EB%B9%84%EB%B2%95-%EC%B4%9D%EC%A0%95%EB%A6%AC"
-              ],
-              "certain": false
-            },
-            {
-              "en": "Pork cutlet varieties",
-              "ko": "돈가스류",
-              "site_marked": true,
-              "level": "pork",
-              "why": "The name itself says pork.",
-              "sources": [],
-              "certain": true
-            },
-            {
-              "en": "Fried skewers",
-              "ko": "후라이드꼬치",
-              "site_marked": true,
-              "level": "pork",
-              "why": "It is marked and fried cafeteria skewers are typically made of pork cutlets or mixed pork sausages.",
-              "sources": [
-                "https://cookpick.kr/kkochigui-recipe",
-                "https://www.tiktok.com/@muknolja/video/7509421699465596168"
-              ],
-              "certain": false
-            }
-          ],
+          "selling_time": "",
+          "note": "Closed for Christmas",
+          "safe_options": [],
+          "avoid": [],
           "fixed_menu": true,
           "ask": []
         }
       ],
-      "date": "2026-12-18"
+      "date": "2026-12-25"
     }
   }
 }
