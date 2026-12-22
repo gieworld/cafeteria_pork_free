@@ -135,6 +135,9 @@ def extract_pork_items(menu_text):
     Skips the two asterisk uses that are NOT pork flags:
       - wrapped on both sides, e.g. "*개강특식*" (semester-opening special) = decoration
       - eligibility footnotes, e.g. "*재학생만 해당" (enrolled students only)
+      - glued between two names, e.g. "콩나물밥*달래장" = "A with B". Past menus have
+        rice, a fried egg and sauces after it (*미니밥, *후라이, *양념장), so it can't
+        mean pork (confirmed with the user 2026-12-22).
     """
     items = []
     # The closing star only counts as decoration when the wrapped text ENDS there.
@@ -143,7 +146,7 @@ def extract_pork_items(menu_text):
     # ponytail: the two footnote literals below are today's exact wording; a reworded
     # footnote leaks one non-dish into the list, which is fail-safe here (an extra
     # name in `avoid`, never a missing one). Generalize only if it actually happens.
-    for token, trailing_star in re.findall(r"\*([^\s*]+)(\*(?=\s|$))?", menu_text):
+    for token, trailing_star in re.findall(r"(?<![가-힣A-Za-z0-9)\]])\*([^\s*]+)(\*(?=\s|$))?", menu_text):
         if trailing_star:
             continue
         name = token.strip("()[]{}<>,.·:;&/")
@@ -363,6 +366,7 @@ ASTERISK PORK MARKER (how to read the raw data yourself):
 - These asterisks are NOT pork markers - ignore them:
   - text wrapped in asterisks on BOTH sides, e.g. "*개강특식*" (semester-opening special) or "*종강특식*". That is decoration, NOT a pork flag. The dishes in such a meal must be judged by name like any other.
   - eligibility footnotes, e.g. "*재학생만 해당" (enrolled students only).
+  - a "*" glued BETWEEN two names, e.g. "온메밀국수*찐만두" = "buckwheat noodles WITH dumplings". It is ONE menu item: list it once, with the full name in `ko` (keep this inner "*"), never split it. It is pork-free only if every part is.
 - WARNING: the absence of "*" does NOT guarantee pork-free. Pork can appear WITHOUT a "*", especially inside the "일품정식(...)" set-meal parentheses. So still apply the name rules below to every un-starred item.
 
 PORK DETECTION RULES (apply by dish name, in addition to the * marker):
@@ -622,6 +626,7 @@ Levels:
   (processed patty, ham, pork broth, mixed meat, ...).
 - "ask": recipes commonly differ (some with pork, some without), or the evidence is thin or conflicting.
 - "ok": the dish is normally made without any pork.
+"A*B" and "A&B" are one item served together: grade it by its worst part.
 Judge the cheap cafeteria version, not a restaurant one. Use the snippets as evidence; when they are
 off-topic, use general knowledge and lean to "ask".
 
@@ -663,6 +668,22 @@ def _final_level(starred, prior_pork, judged, correction=None):
     if (starred or prior_pork) and level == "ok":
         level = "ask"
     return level
+
+
+def _grade(name, en, starred, prior_pork, judged, corrections):
+    """_final_level, but "A*B" / "A&B" is only as good as its worst part.
+
+    Corrections match inside a name, so on a combo "핫바 is safe" would clear
+    하이라이스*핫바 whole, and 소불고기 (longer) would outvote the 만두 next to it.
+    """
+    parts = [x for x in re.split(r"[*&]", name or "") if x]
+    if len(parts) < 2:
+        return _final_level(starred, prior_pork, judged, _correction_for(en, name, corrections))
+    found = [_correction_for("", x, corrections) for x in parts] + [_correction_for(en, "", corrections)]
+    if all(c and c.get("status") == "safe" for c in found[:-1]):
+        return _final_level(starred, prior_pork, judged, found[0])
+    levels = [_final_level(starred, prior_pork, judged, c) for c in found if c and c.get("status") != "safe"]
+    return min(levels + [_final_level(starred, prior_pork, judged)], key=LEVELS.index)
 
 
 def assess_pork(week, pork_items):
@@ -720,7 +741,7 @@ def assess_pork(week, pork_items):
         starred = dishes.get(name, (False, []))[0]
         if any(w in (name or "") for w in PORK_WORDS):
             return "pork", "The name itself says pork.", [], True
-        level = _final_level(starred, prior_pork, j.get("level"), _correction_for(en, name, corrections))
+        level = _grade(name, en, starred, prior_pork, j.get("level"), corrections)
         why = str(j.get("why") or "")
         if starred and level != "pork":
             why += " The cafeteria marks it * (pork); ask to be sure."
@@ -792,7 +813,7 @@ def menu_cells(menu_text):
 
 def _combos(cell):
     """Tokens glued with an inner "*": "온메밀국수*찐만두". Not "A/*B" or "정식(*B)"."""
-    return [t.strip("*") for t in cell.split() if re.search(r"[^\s*/(,]\*[^\s*]", t)]
+    return [t.strip("*") for t in cell.split() if re.search(r"[가-힣A-Za-z0-9)\]]\*[^\s*]", t)]
 
 
 # Printed on almost every tray, so sharing them says nothing: labels, rice, kimchi.
@@ -815,7 +836,8 @@ def apply_sold_together(week, menu_text):
     """Fix verdicts on dishes graded alone but sold with something else. Run last.
 
     1. The AI split "온메밀국수*찐만두" and called the noodles safe, though the counter
-       sells them with dumplings. Half of a combo is "ask" at most.
+       sells them with dumplings. Half of a combo is "ask" unless every other half
+       was listed and is fine too (콩나물밥*달래장).
     2. On special days the A La Carte hall serves the Set Meal tray. Its sides were
        listed as if they could be ordered alone; now the hall just points to the tray.
     """
@@ -825,8 +847,15 @@ def apply_sold_together(week, menu_text):
         for c in cafes:
             combos = _combos(cells.get((c.get("name"), day), ""))
 
-            def combo_of(ko):
-                return next((x for x in combos if ko and ko != x and any(ko in part for part in x.split("*"))), None)
+            fine = [d["ko"] for h in [c] + c.get("meals", []) for key in ("safe_options", "safe_items")
+                    for d in h.get(key, []) if isinstance(d, dict) and d.get("ko")]
+            fine += [m["main_dish_ko"] for m in c.get("meals", [])
+                     if m.get("verdict") in ("SAFE", "WORTH IT") and m.get("main_dish_ko")]
+
+            def combo_of(ko, combos=combos, fine=fine):
+                """The combo `ko` was split from, if some other part of it isn't fine."""
+                return next((x for x in combos if ko and ko != x and any(ko in part for part in x.split("*"))
+                             and not all(any(f in part for f in fine) for part in x.split("*"))), None)
 
             holders = [(c, "safe_options", "ask")] + [(m, "safe_items", "ask_items") for m in c.get("meals", [])]
             for holder, ok_key, ask_key in holders:
@@ -1007,6 +1036,21 @@ if __name__ == "__main__":
     thu["safe_options"], thu["ask"] = [dish("오이피클")], [dish("일품정식(석식)")]
     apply_sold_together(week, raw)
     assert not thu["safe_options"] and len(thu["ask"]) == 1 and thu["note"].startswith("Also serves"), thu
+
+    # A glued "*" means "with": no pork mark, both halves graded, the worst wins
+    assert extract_pork_items("콩나물밥*달래장 *제육덮밥 정식(*돈사태찜) *육전*밥") == ["제육덮밥", "돈사태찜", "육전"]
+    cs = load_corrections()
+    grade = lambda name, judged="ok": _grade(name, "", False, False, judged, cs)  # noqa: E731
+    assert grade("콩나물밥*달래장") == "ok" and grade("온메밀국수*찐만두") == "pork"
+    assert grade("하이라이스*핫바", "ask") == "ask", "a safe half must not clear the other half"
+    assert grade("소불고기*만두") == "pork" and grade("소불고기&만두") == "pork"
+    assert grade("소불고기*핫바", "pork") == "ok", "every half corrected to safe"
+    raw = "--- A La Carte ---\n월(12.21)\n일품요리 콩나물밥*달래장\n"
+    week = {"Monday": {"cafeterias": [{"name": "A La Carte", "type": "individual",
+                                       "safe_options": [dish("콩나물밥"), dish("달래장")]}]}}
+    assert len(apply_sold_together(week, raw)["Monday"]["cafeterias"][0]["safe_options"]) == 2, "both halves fine"
+    week["Monday"]["cafeterias"][0]["safe_options"].pop()
+    assert not apply_sold_together(week, raw)["Monday"]["cafeterias"][0]["safe_options"], "unlisted half -> ask"
 
     # Retry order: primary twice, then fallback twice (the fallback used to get one shot)
     import time as _time

@@ -339,9 +339,9 @@
             {
               "en": "Steamed Dumplings",
               "ko": "찐만두",
-              "site_marked": true,
+              "site_marked": false,
               "level": "pork",
-              "why": "Steamed dumplings are typically filled with minced pork and vegetables, matching the cafeteria's pork mark.",
+              "why": "Steamed dumplings are typically filled with minced pork and vegetables.",
               "sources": [
                 "https://record2057.tistory.com/entry/homemade-dumplings-steamed-fried-sauce",
                 "https://url-food.tistory.com/218"
