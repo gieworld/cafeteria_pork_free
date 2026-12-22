@@ -161,6 +161,24 @@
             "reason": "Duck is not pork (bare 오리 is not used as a key: it also matches 오리지널)",
             "added_by": "admin",
             "date": "2026-12-17"
+        },
+        {
+            "dish": "tteokgalbi",
+            "ko": "떡갈비",
+            "cafeteria": "all",
+            "status": "suspicious",
+            "reason": "Traditionally beef, but cafeteria patties are often processed meat mixed with pork",
+            "added_by": "admin",
+            "date": "2026-12-22"
+        },
+        {
+            "dish": "neobiani",
+            "ko": "너비아니",
+            "cafeteria": "all",
+            "status": "suspicious",
+            "reason": "Traditionally sliced beef, but cafeteria versions are often processed patties mixed with pork",
+            "added_by": "admin",
+            "date": "2026-12-22"
         }
     ],
     "notes": [
