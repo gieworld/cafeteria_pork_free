@@ -795,6 +795,18 @@ def _combos(cell):
     return [t.strip("*") for t in cell.split() if re.search(r"[^\s*/(,]\*[^\s*]", t)]
 
 
+# Printed on almost every tray, so sharing them says nothing: labels, rice, kimchi.
+_NOT_TELLING = {"조식", "중식", "석식", "일품요리", "백미밥", "잡곡밥", "추가밥", "기장밥",
+                "배추김치", "배추겉절이", "깍두기"}
+
+
+def _shared_dishes(cell_a, cell_b):
+    """Telling dish tokens printed in both cells (no labels, staples, times, [notices])."""
+    words = lambda cell: {t.strip("*") for t in re.sub(r"\[[^\]]*\]", " ", cell).split()  # noqa: E731
+                          if re.search(r"[가-힣]{2}", t) and "운영" not in t}
+    return (words(cell_a) & words(cell_b)) - _NOT_TELLING
+
+
 _TRAY_NOTE = {"SAFE": "pork-free", "WORTH IT": "main dish is fine, skip or ask about some sides",
               "ASK": "ask about the main dish", "NOT WORTH": "main dish contains pork"}
 
@@ -833,17 +845,19 @@ def apply_sold_together(week, menu_text):
                 elif m.get("verdict") == "SAFE" and m.get("ask_items"):
                     m["verdict"] = "WORTH IT"
 
-        trays = [m for c in cafes for m in c.get("meals", []) if m.get("verdict") in _TRAY_NOTE]
+        # Compared on the raw text, so it holds however the AI listed the two halls.
+        trays = [(c.get("name"), m) for c in cafes for m in c.get("meals", []) if m.get("verdict") in _TRAY_NOTE]
         for c in cafes:
             if c.get("type") != "individual":
                 continue
-            sold = {d.get("ko") for key in ("safe_options", "ask", "avoid") for d in c.get(key, [])}
-            for m in trays:
-                tray = {m.get("main_dish_ko")} | {d.get("ko") for key in ("safe_items", "ask_items", "skip_items")
-                                                  for d in m.get(key, []) if isinstance(d, dict)}
-                if len(sold) > 1 and sold <= tray - {None, ""}:
-                    c["safe_options"], c["ask"], c["avoid"] = [], [], []
-                    c["note"] = f"Only the Set Meal tray today: {_TRAY_NOTE[m['verdict']]}"
+            for name, m in trays:
+                shared = _shared_dishes(cells.get((c.get("name"), day), ""), cells.get((name, day), ""))
+                if len(shared) < 3:  # one dish in common is a coincidence, three is the tray
+                    continue
+                for key in ("safe_options", "ask", "avoid"):
+                    c[key] = [d for d in c.get(key, []) if not any(d.get("ko") and d["ko"] in t for t in shared)]
+                rest = any(c[key] for key in ("safe_options", "ask", "avoid"))
+                c["note"] = f"{'Also serves' if rest else 'Only'} the Set Meal tray today: {_TRAY_NOTE[m['verdict']]}"
     return week
 
 
@@ -988,6 +1002,11 @@ if __name__ == "__main__":
     assert [d["ko"] for d in mon["safe_options"]] == ["우동"] and [d["ko"] for d in mon["ask"]] == ["온메밀국수"], mon
     thu = week["Thursday"]["cafeterias"][1]
     assert not thu["safe_options"] and not thu["avoid"] and "contains pork" in thu["note"], thu
+    assert not _shared_dishes("중식 백미밥 갈비탕 배추김치", "중식 백미밥 소불고기 배추김치"), "staples are not a shared tray"
+    # ... even when the AI listed the tray only partly, next to a dish really sold alone
+    thu["safe_options"], thu["ask"] = [dish("오이피클")], [dish("일품정식(석식)")]
+    apply_sold_together(week, raw)
+    assert not thu["safe_options"] and len(thu["ask"]) == 1 and thu["note"].startswith("Also serves"), thu
 
     # Retry order: primary twice, then fallback twice (the fallback used to get one shot)
     import time as _time
