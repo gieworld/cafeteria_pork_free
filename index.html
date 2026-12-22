@@ -197,6 +197,7 @@
 
         <!-- Navigation (Tabs) -->
         <nav class="flex p-3 pb-0 border-b-2 border-black bg-gray-100 overflow-x-auto">
+            <button onclick="switchTab('Week')" id="tab-Week" class="retro-tab">WEEK</button>
             <button onclick="switchTab('Monday')" id="tab-Monday" class="retro-tab">MON</button>
             <button onclick="switchTab('Tuesday')" id="tab-Tuesday" class="retro-tab">TUE</button>
             <button onclick="switchTab('Wednesday')" id="tab-Wednesday" class="retro-tab">WED</button>
@@ -271,7 +272,7 @@
 
         function switchTab(day) {
             // Update Tabs
-            days.forEach(d => {
+            ['Week', ...days].forEach(d => {
                 const btn = document.getElementById(`tab-${d}`);
                 if (d === day) {
                     btn.classList.add('active');
@@ -280,7 +281,8 @@
                 }
             });
 
-            renderMenu(day);
+            if (day === 'Week') renderWeek();
+            else renderMenu(day);
         }
 
         // Every value rendered below travels scraped Korean HTML -> LLM free text ->
@@ -408,6 +410,15 @@
             eq(nowBox({ ...day, date: '1999-01-01' }, at(12)), '', 'box shows only on today');
             eq(nowBox(day, at(15)), '<div class="alert-box mb-4 text-center">NOTHING SERVING RIGHT NOW</div>', 'closed at 15:00');
 
+            // WEEK tab: an ask/pork main must never carry the "can eat" thumb
+            const wk = verdict => weekRows({ cafeterias: [{ name: 'Set Meal', type: 'package', meals: [
+                { verdict, main_dish: 'Main', skip_items: [{ en: 'Ham' }], ask_items: [{ en: 'Soup' }] }] }] });
+            if (!/👍 Main/.test(wk('WORTH IT')) || !/🛑 skip Ham/.test(wk('WORTH IT'))) throw new Error('week: edible tray lists skips');
+            if (/👍/.test(wk('ASK')) || !/❓ Main/.test(wk('ASK'))) throw new Error('week: ask main is not edible');
+            if (/👍/.test(wk('NOT WORTH')) || !/🛑 Main/.test(wk('NOT WORTH'))) throw new Error('week: pork main is not edible');
+            if (!/nothing pork-free/.test(weekRows({ cafeterias: [{ name: 'A', type: 'individual', safe_options: [], avoid: [{ en: 'Ham' }] }] })))
+                throw new Error('week: a pork-only counter says so');
+
             return 'index.html self-check OK';
         }
 
@@ -457,6 +468,55 @@
                 <div class="font-bold mb-1">▶ SERVING NOW</div>
                 ${lines.map(l => `<div class="text-sm">${l}</div>`).join('')}
             </div>`;
+        }
+
+        // One day of the WEEK tab: what can be eaten, and what to ask about. Pork
+        // dishes are left to the day tab, except sides to skip on an edible tray.
+        function weekRows(dayData) {
+            const rows = [];
+            const row = (who, body) => rows.push(
+                `<div class="py-1"><b>${esc(who)}</b> ${body}</div>`);
+            const list = (icon, items) => {
+                const names = sideList(items);
+                return names ? `<div class="ml-4">${icon} ${names}</div>` : '';
+            };
+            // A tray or breakfast: badge from the verdict, then its main dish.
+            const tray = (who, m) => {
+                if (m.verdict === 'NONE') return row(who, `— ${esc(m.reason || 'Not served')}`);
+                const [cls, text] = verdictBadge(m.verdict);
+                const main = [{ en: m.main_dish, ko: m.main_dish_ko }];
+                const edible = m.verdict === 'SAFE' || m.verdict === 'WORTH IT';
+                row(who, `<span class="badge ${cls}">${text}</span>`
+                    + list(edible ? '👍' : m.verdict === 'ASK' ? '❓' : '🛑', main)
+                    + (edible ? list('❓', m.ask_items) : '')
+                    + (edible || m.verdict === 'ASK' ? list('🛑 skip', m.skip_items) : ''));
+            };
+            (dayData.cafeterias || []).forEach(cafe => {
+                if (cafe.type === 'package') {
+                    (cafe.meals || []).forEach(m => tray(cafe.name, m));
+                    return;
+                }
+                const bkf = cafe.breakfast;
+                if (bkf && bkf.verdict !== 'NONE') tray(`${cafe.name} breakfast`, bkf);
+                const body = list('👍', cafe.safe_options) + list('❓', cafe.ask);
+                row(cafe.name, (cafe.note ? `— ${esc(cafe.note)}` : body ? '' : '— nothing pork-free') + body);
+            });
+            return rows.join('');
+        }
+
+        function renderWeek() {
+            const todayISO = new Date().toLocaleDateString('en-CA');
+            document.getElementById('content').innerHTML =
+                `<div class="text-sm text-center mb-3">👍 can eat · ❓ ask at counter · 🛑 pork</div>`
+                + days.filter(d => menuData[d]).map(d => {
+                    const v = menuData[d];
+                    return `<section class="mac-window mb-4">
+                        <button onclick="switchTab('${d}')" class="w-full text-left bg-black text-white px-2 py-1">
+                            ${d.toUpperCase()}${v.date ? ` · ${fmtDate(v.date)}` : ''}${v.date === todayISO ? ' · TODAY' : ''} <span style="float:right">details ▸</span>
+                        </button>
+                        <div class="p-3">${weekRows(v)}</div>
+                    </section>`;
+                }).join('');
         }
 
         function renderMenu(day) {

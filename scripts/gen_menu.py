@@ -123,6 +123,7 @@ def main():
     # 3c. Second pass: search each dish and grade it pork / ask / ok
     print("\n🔎 Checking each dish's pork likelihood (web search + AI judge)...")
     judged = halal_lib.assess_pork(analysis, halal_lib.extract_pork_items(full_menu))
+    halal_lib.apply_sold_together(analysis, full_menu)
 
     week_data = {}
     success_count = 0

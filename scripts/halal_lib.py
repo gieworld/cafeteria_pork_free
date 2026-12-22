@@ -770,6 +770,83 @@ def assess_pork(week, pork_items):
     return ok
 
 
+# --- SOLD TOGETHER (no AI) ---
+def menu_cells(menu_text):
+    """{(cafeteria, day): raw cell text} from fetch_all_menus() output."""
+    cells, cafe, cols = {}, None, []
+    for line in menu_text.splitlines():
+        head = re.match(r"--- (.+) ---$", line)
+        if head:
+            cafe, cols = head.group(1), []
+            continue
+        row = line.split(" | ")
+        found = [re.match(r"\s*([월화수목금토일])(?:요일)?\s*\(", c) for c in row]
+        if any(found):
+            cols = [_KO_DAY_NAMES[m.group(1)] if m else None for m in found]
+            continue
+        for day, text in zip(cols, row):
+            if day:
+                cells[(cafe, day)] = cells.get((cafe, day), "") + " " + text
+    return cells
+
+
+def _combos(cell):
+    """Tokens glued with an inner "*": "온메밀국수*찐만두". Not "A/*B" or "정식(*B)"."""
+    return [t.strip("*") for t in cell.split() if re.search(r"[^\s*/(,]\*[^\s*]", t)]
+
+
+_TRAY_NOTE = {"SAFE": "pork-free", "WORTH IT": "main dish is fine, skip or ask about some sides",
+              "ASK": "ask about the main dish", "NOT WORTH": "main dish contains pork"}
+
+
+def apply_sold_together(week, menu_text):
+    """Fix verdicts on dishes graded alone but sold with something else. Run last.
+
+    1. The AI split "온메밀국수*찐만두" and called the noodles safe, though the counter
+       sells them with dumplings. Half of a combo is "ask" at most.
+    2. On special days the A La Carte hall serves the Set Meal tray. Its sides were
+       listed as if they could be ordered alone; now the hall just points to the tray.
+    """
+    cells = menu_cells(menu_text)
+    for day, data in week.items():
+        cafes = data.get("cafeterias", [])
+        for c in cafes:
+            combos = _combos(cells.get((c.get("name"), day), ""))
+
+            def combo_of(ko):
+                return next((x for x in combos if ko and ko != x and any(ko in part for part in x.split("*"))), None)
+
+            holders = [(c, "safe_options", "ask")] + [(m, "safe_items", "ask_items") for m in c.get("meals", [])]
+            for holder, ok_key, ask_key in holders:
+                for d in list(holder.get(ok_key, [])):
+                    combo = combo_of(d.get("ko")) if isinstance(d, dict) else None
+                    if combo:
+                        holder[ok_key].remove(d)
+                        d["level"] = "ask"
+                        d["why"] = f"Sold as one item ({combo}); ask if you can get it without the rest."
+                        holder.setdefault(ask_key, []).append(d)
+            for m in c.get("meals", []) + [c.get("breakfast") or {}]:
+                combo = combo_of(m.get("main_dish_ko"))
+                if combo and m.get("verdict") in ("SAFE", "WORTH IT"):
+                    m["verdict"], m["main_level"] = "ASK", "ask"
+                    m["main_why"] = f"Served as one item ({combo}); ask what comes with it."
+                elif m.get("verdict") == "SAFE" and m.get("ask_items"):
+                    m["verdict"] = "WORTH IT"
+
+        trays = [m for c in cafes for m in c.get("meals", []) if m.get("verdict") in _TRAY_NOTE]
+        for c in cafes:
+            if c.get("type") != "individual":
+                continue
+            sold = {d.get("ko") for key in ("safe_options", "ask", "avoid") for d in c.get(key, [])}
+            for m in trays:
+                tray = {m.get("main_dish_ko")} | {d.get("ko") for key in ("safe_items", "ask_items", "skip_items")
+                                                  for d in m.get(key, []) if isinstance(d, dict)}
+                if len(sold) > 1 and sold <= tray - {None, ""}:
+                    c["safe_options"], c["ask"], c["avoid"] = [], [], []
+                    c["note"] = f"Only the Set Meal tray today: {_TRAY_NOTE[m['verdict']]}"
+    return week
+
+
 if __name__ == "__main__":
     # Self-check for the two bits of real parsing logic: `python scripts/halal_lib.py`
     sample = """월(08.31) | 화(09.01) | 수(09.02)
@@ -893,6 +970,24 @@ if __name__ == "__main__":
     assert names("ask_items") == ["다슬기해장국"], tray["ask_items"]
     assert names("skip_items") == ["돼지찌개"] and tray["verdict"] == "WORTH IT", tray
     assert _final_level(False, False, None) == "ok" and _final_level(True, False, None) == "pork"
+
+    # Sold together: half a combo is "ask"; a tray served in the other hall is not a la carte
+    raw = ("--- Set Meal ---\n월(12.21) | 목(12.24)\n중식 잡곡밥 | 중식 아욱국 *바베큐폭립 오이피클\n\n"
+           "--- A La Carte ---\n월(12.21) | 목(12.24)\n일품요리 온메밀국수*찐만두 우동 *돈가스류/*카츠동 | 일품요리 아욱국 *바베큐폭립 오이피클\n")
+    assert _combos(menu_cells(raw)[("A La Carte", "Monday")]) == ["온메밀국수*찐만두"], menu_cells(raw)
+    dish = lambda ko: {"en": ko, "ko": ko, "level": "ok"}  # noqa: E731
+    week = apply_sold_together({
+        "Monday": {"cafeterias": [{"name": "A La Carte", "type": "individual",
+                                   "safe_options": [dish("온메밀국수"), dish("우동")], "avoid": [dish("찐만두")]}]},
+        "Thursday": {"cafeterias": [
+            {"name": "Set Meal", "type": "package", "meals": [{
+                "verdict": "NOT WORTH", "main_dish_ko": "바베큐폭립", "safe_items": [dish("아욱국"), dish("오이피클")]}]},
+            {"name": "A La Carte", "type": "individual", "note": "",
+             "safe_options": [dish("아욱국"), dish("오이피클")], "avoid": [dish("바베큐폭립")]}]}}, raw)
+    mon = week["Monday"]["cafeterias"][0]
+    assert [d["ko"] for d in mon["safe_options"]] == ["우동"] and [d["ko"] for d in mon["ask"]] == ["온메밀국수"], mon
+    thu = week["Thursday"]["cafeterias"][1]
+    assert not thu["safe_options"] and not thu["avoid"] and "contains pork" in thu["note"], thu
 
     # Retry order: primary twice, then fallback twice (the fallback used to get one shot)
     import time as _time
